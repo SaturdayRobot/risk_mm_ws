@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the original C++ coupled backend against the actual selected world."""
+"""Run the current C++ coupled port against the actual selected world."""
 import argparse
 from datetime import datetime
 import hashlib
@@ -8,13 +8,45 @@ import math
 import os
 from pathlib import Path
 import subprocess
-import tempfile
+import sys
 from zoneinfo import ZoneInfo
 
 from ament_index_python.packages import get_package_prefix, get_package_share_directory as share
 import yaml
 from mm_model.description import load_model
 from mm_model.identity import robot_signature
+from start_gazebo import check_static_consumers
+
+
+def planning_identity_overrides(args):
+    """Use the same explicit planning identity fields as gazebo.launch.py."""
+    result = {}
+    if args.arm_sampling:
+        result['search.manipulator_reachable_sampling'] = args.arm_sampling == 'reachable'
+    for name, key, divisor in (
+            ('arm_extension_fraction', 'search.manipulator_extension_fraction', 1.),
+            ('arm_soft_margin_m', 'optimization.safe_margin_mani', 1.),
+            ('arm_search_budget_ms', 'search.max_mani_search_time', 1000.)):
+        value = getattr(args, name)
+        if value is not None:
+            result[key] = value / divisor
+    return result
+
+
+def ros_boundary_parameters(params):
+    """Record subnormal derivative values that the ROS YAML parser rejects."""
+    serialized = dict(params)
+    changes = []
+    for key in ('probe.start_velocity', 'probe.start_acceleration', 'probe.start_jerk'):
+        if key not in params:
+            continue
+        serialized[key] = list(params[key])
+        for index, value in enumerate(params[key]):
+            if 0. < abs(value) < sys.float_info.min:
+                serialized[key][index] = 0.0
+                changes.append({'parameter': key, 'index': index,
+                                'original': value, 'serialized': 0.0})
+    return serialized, changes
 
 
 def main():
@@ -47,10 +79,12 @@ def main():
     parser.add_argument('--world-metadata-file',type=Path,help='matching world metadata including SHA256 and bounded-space semantics')
     parser.add_argument('--arm-sampling',choices=['global','reachable'],help='explicit proposal policy comparison within the original manipulator sampler')
     parser.add_argument('--arm-extension-fraction',type=float,help='sampler expansion speed fraction in (0,1]; joint limits stay unchanged')
+    parser.add_argument('--base-search-budget-ms',type=float,help='explicit original chassis search wall budget; no geometric threshold change')
     parser.add_argument('--arm-search-budget-ms',type=float,help='explicit manipulator search wall budget; all physical limits remain unchanged')
     parser.add_argument('--arm-soft-margin-m',type=float,help='explicit arm obstacle cost margin; source/public hard geometry unchanged')
     parser.add_argument('--mesh-workers',type=int,choices=range(1,5),help='bounded full-mesh batch workers; every sample remains checked')
     parser.add_argument('--compare-self-collision',action='store_true',help='compare exact indexed boolean queries against original neighbour-list reference before planning')
+    parser.add_argument('--skip-time-scaling-regression',action='store_true',help='task acceptance only; omit the separate tightened-limit uniform-scaling fixture, retaining all task hard checks')
     args = parser.parse_args()
     if bool(args.world_file)!=bool(args.world_metadata_file):
         raise ValueError('--world-file and --world-metadata-file must be provided together')
@@ -73,12 +107,17 @@ def main():
     derived['mm.planning_frame_yaw_in_base_rad'] = yaml.safe_load(
         (bringup / 'config/manual_control.yaml').read_text())['control_frame_yaw_in_base_rad']
     params.update(derived)
+    if args.skip_time_scaling_regression:params['probe.run_time_scaling_regression']=False
     params['probe.compare_self_collision']=bool(args.compare_self_collision)
     if args.mesh_workers is not None: params['validation.mesh_workers']=args.mesh_workers
     if args.arm_soft_margin_m is not None:
         if not math.isfinite(args.arm_soft_margin_m) or args.arm_soft_margin_m<0.:
             raise ValueError('arm soft margin must be finite and nonnegative')
         params['optimization.safe_margin_mani']=args.arm_soft_margin_m
+    if args.base_search_budget_ms is not None:
+        if not math.isfinite(args.base_search_budget_ms) or args.base_search_budget_ms<=0.:
+            raise ValueError('base search budget must be positive finite milliseconds')
+        params['search.max_search_time']=args.base_search_budget_ms/1000.
     if args.arm_search_budget_ms is not None:
         if not math.isfinite(args.arm_search_budget_ms) or args.arm_search_budget_ms<=0.:
             raise ValueError('arm search budget must be positive finite milliseconds')
@@ -159,7 +198,7 @@ def main():
         'robot_urdf_file': str(model),
         'robot_srdf_file': str(Path(share('rangermini_moveit_config')) / 'config/rangermini_xarm6.srdf'),
         'task_start': start, 'task_goal': goal,
-        'model_signature': robot_signature(model, [bringup / ('config/' + name) for name in ('robot.yaml', 'remani.yaml', 'simulation_collision.yaml', 'coupled_execution.yaml', 'manual_control.yaml')] + [Path(share('rangermini_moveit_config')) / 'config/rangermini_xarm6.srdf'], model_data=derived),
+        'model_signature': robot_signature(model, [bringup / ('config/' + name) for name in ('robot.yaml', 'remani.yaml', 'simulation_collision.yaml', 'coupled_execution.yaml', 'manual_control.yaml', 'arm_first.yaml')] + [Path(share('rangermini_moveit_config')) / 'config/rangermini_xarm6.srdf'], model_data=dict(derived, **planning_identity_overrides(args))),
         'report_file': str(folder / 'candidate.yaml')})
     executable = Path(get_package_prefix('risk_mm_runtime')) / 'lib/risk_mm_runtime/coupled_probe'
     report = {'status': 'failed', 'scope': 'current REMANI port with robot-model/numerical adaptations, complete static world fixture; no execution',
@@ -180,25 +219,32 @@ def main():
               'minimum_turning_radius_m': args.minimum_turning_radius,
               'external_four_wheel_validation': bool(args.external_four_wheel_validation),
               'model_signature': params['model_signature'],
+              'planning_identity_overrides': planning_identity_overrides(args),
               'world_file':str(world_file),'world_metadata_file':str(world_metadata),
               'arm_sampling':args.arm_sampling or 'configured_default',
               'arm_extension_fraction':params.get('search.manipulator_extension_fraction',.3),
               'arm_search_budget_ms':1000.*params['search.max_mani_search_time'],
+              'base_search_budget_ms':1000.*params['search.max_search_time'],
               'arm_soft_margin_m':params['optimization.safe_margin_mani'],
               'mesh_workers':params.get('validation.mesh_workers',4),
               'world_sha256':world_identity}
     try:
-        with tempfile.TemporaryDirectory(prefix='risk_mm_coupled_') as temporary:
-            path = Path(temporary) / 'params.yaml'
-            path.write_text(yaml.safe_dump({'/**': {'ros__parameters': params}}))
-            (folder/'params.yaml').write_bytes(path.read_bytes())
-            with (folder / 'planning.log').open('w') as log:
-                result = subprocess.run([str(executable), '--ros-args', '--params-file', str(path)],
-                    env=dict(os.environ, ROS_DOMAIN_ID=str(args.domain), ROS_LOCALHOST_ONLY='1'),
-                    stdout=log, stderr=subprocess.STDOUT, timeout=args.timeout_s)
+        report['build_consistency'] = check_static_consumers(ws, [('risk_mm_runtime', ['coupled_probe'])])
+        path = folder / 'params.yaml'
+        serialized, changes = ros_boundary_parameters(params)
+        report['ros_boundary_float_canonicalization'] = {
+            'rule': 'only nonzero subnormal boundary derivatives become floating zero',
+            'minimum_normal_float': sys.float_info.min, 'changes': changes}
+        path.write_text(yaml.safe_dump({'/**': {'ros__parameters': serialized}}))
+        with (folder / 'planning.log').open('w') as log:
+            result = subprocess.run([str(executable), '--ros-args', '--params-file', str(path)],
+                env=dict(os.environ, ROS_DOMAIN_ID=str(args.domain), ROS_LOCALHOST_ONLY='1'),
+                stdout=log, stderr=subprocess.STDOUT, timeout=args.timeout_s)
         report['returncode'] = result.returncode
         if (folder / 'candidate.yaml').exists():
-            report.update(yaml.safe_load((folder / 'candidate.yaml').read_text()))
+            loader=getattr(yaml,'CSafeLoader',yaml.SafeLoader)
+            report.update(yaml.load((folder / 'candidate.yaml').read_text(),Loader=loader))
+            report['candidate_report_yaml_loader']=loader.__name__
         else:
             report['reason'] = 'C++ backend exited before producing its report; see planning.log'
         if result.returncode:

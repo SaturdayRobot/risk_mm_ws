@@ -1,7 +1,9 @@
 #include "risk_mm_runtime/world_scene.hpp"
+#include "risk_mm_runtime/scene_grid.hpp"
 #include "remani_adapter/planner.hpp"
 #include "risk_mm_runtime/validation.hpp"
 #include "risk_mm_runtime/time_scaling.hpp"
+#include "risk_mm_runtime/arm_first.hpp"
 #include <optimizer/four_wheel_constraint.hpp>
 #include <mm_model/wheel_kinematics.hpp>
 #include <nav_msgs/msg/odometry.hpp>
@@ -106,7 +108,10 @@ int main(int argc,char **argv) {
     std::string world,metadata;
     node->get_parameter("world_file",world);node->get_parameter("world_metadata_file",metadata);
     risk_mm::WorldScene scene(world,metadata);
+    risk_mm::configureSceneGrid(scene,*node);
     auto map=std::make_shared<GridMap>();map->initMap(node);
+    Eigen::Vector3d grid_origin,grid_size;map->getRegion(grid_origin,grid_size);
+    for(int axis=0;axis<3;++axis){report["grid_origin"].push_back(grid_origin[axis]);report["grid_size"].push_back(grid_size[axis]);}
     auto odom=node->create_publisher<nav_msgs::msg::Odometry>("grid_map/odom",10);
     nav_msgs::msg::Odometry state;state.header.frame_id="world";state.pose.pose.orientation.w=1.;
     auto start=std::chrono::steady_clock::now();
@@ -116,8 +121,86 @@ int main(int argc,char **argv) {
     }
     std_msgs::msg::Header header;header.frame_id="world";header.stamp=node->now();
     auto cloud=scene.cloud(map->getResolution(),header);
+    report["complete_cloud_points"]=cloud->width;
     if(!map->replaceCompleteSnapshot(cloud))throw std::runtime_error("complete world snapshot rejected");
     auto model=std::make_shared<remani_planner::MMConfig>();model->setParam(node,map);
+    risk_mm::bindStaticEquipmentRefinement(scene,map,model,*node);
+    std::string source_states_file;node->get_parameter_or("probe.source_states_file",source_states_file,std::string{});
+    if(!source_states_file.empty()) {
+      const auto input=YAML::LoadFile(source_states_file);
+      std::string urdf;node->get_parameter("robot_urdf_file",urdf);
+      if(input["world_sha256"].as<std::string>()!=scene.signature() ||
+         input["urdf_sha256"].as<std::string>()!=risk_mm::content_sha256(urdf))
+        throw std::runtime_error("source state preflight identity mismatch");
+      const auto entries=input["states"];
+      if(!entries.IsSequence() || entries.size()==0)throw std::runtime_error("source state preflight needs explicit states");
+      double yaw;node->get_parameter("mm.planning_frame_yaw_in_base_rad",yaw);
+      size_t accepted=0;
+      for(const auto &entry:entries) {
+        const auto p=entry["position"].as<std::vector<double>>();
+        if(p.size()!=9 || !std::all_of(p.begin(),p.end(),[](double x){return std::isfinite(x);}))
+          throw std::runtime_error("invalid source preflight state");
+        Eigen::Vector3d base(p[0],p[1],std::remainder(p[2]+yaw,2.*M_PI));Eigen::VectorXd arm(6);
+        for(int j=0;j<6;++j)arm[j]=p[j+3];int type=0;
+        const bool valid=!model->checkcollision(base,arm,false,type);
+        YAML::Node row;row["id"]=entry["id"];row["valid"]=valid;row["collision_type"]=type;
+        if(!valid && type==1) {
+          Eigen::Matrix4d transform;model->CarState2T(base,transform);transform=transform*model->getTq0();
+          std::vector<Eigen::Matrix4d> joints,gradients;model->getJointTrans(arm,joints,gradients);
+          double minimum=std::numeric_limits<double>::infinity();const auto links=model->getLinkPoint();
+          for(size_t link=0;link<links.size();++link) {
+            transform=transform*joints[link];
+            for(int point=0;point<links[link].cols();++point) {
+              const Eigen::Vector3d xyz=(transform*links[link].col(point)).head<3>();
+              const double distance=map->getPreciseDistance(xyz);
+              if(distance<minimum) {minimum=distance;row["minimum_link_index"]=link;
+                YAML::Node where;for(int axis=0;axis<3;++axis)where.push_back(xyz[axis]);row["minimum_world_point"]=where;}
+            }
+          }
+          row["minimum_environment_distance_m"]=minimum;
+        }
+        report["states"].push_back(row);accepted+=valid;
+      }
+      report["scope"]="current source collision preflight with static equipment refinement; independent complete mesh and path checks remain required";
+      const auto counts=model->equipmentRefinementCounts();report["source_car_refinement_queries"]=counts.first;report["source_car_refinement_clearances"]=counts.second;
+      const auto arm_counts=model->armEquipmentRefinementCounts();report["source_arm_refinement_queries"]=arm_counts.first;report["source_arm_refinement_clearances"]=arm_counts.second;
+      report["accepted_states"]=accepted;report["rejected_states"]=entries.size()-accepted;
+      report["world_signature"]=scene.signature();report["status"]="completed";
+      std::ofstream file(output);file<<report<<'\n';rclcpp::shutdown();return 0;
+    }
+    std::string collision_gradient_input;node->get_parameter_or("probe.collision_gradient_input_file",collision_gradient_input,std::string{});
+    if(!collision_gradient_input.empty()){
+      const auto input=YAML::LoadFile(collision_gradient_input);
+      std::string signature;node->get_parameter("model_signature",signature);
+      if(input["world_signature"].as<std::string>()!=scene.signature() || input["model_signature"].as<std::string>()!=signature)
+        throw std::runtime_error("collision gradient replay identity mismatch");
+      remani_planner::PolyTrajOptimizer diagnostic;diagnostic.setParam(node,map,model);
+      double yaw;node->get_parameter("mm.planning_frame_yaw_in_base_rad",yaw);
+      double maximum=0.,index_error=0.;
+      const auto points=input["optimized_candidate_points"];
+      if(!points.IsSequence() || points.size()<2)throw std::runtime_error("missing collision diagnostic states");
+      for(bool external:{false,true}){
+        diagnostic.setExternalKinematicValidation(external);
+        for(int sample=0;sample<12;++sample){
+          const size_t index=(points.size()-1)*sample/11;
+          const auto values=points[index]["position"].as<std::vector<double>>();
+          if(values.size()!=9)throw std::runtime_error("invalid collision diagnostic state");
+          Eigen::VectorXd p(8),v=Eigen::VectorXd::Zero(8);
+          for(int j=0;j<8;++j)p[j]=values[j<2?j:j+1];
+          for(int direction:{-1,1}){
+            v[0]=direction*.15*std::cos(values[2]+yaw);v[1]=direction*.15*std::sin(values[2]+yaw);
+            const double error=diagnostic.checkCollisionCostGradient(p,v,direction);
+            const double parity=diagnostic.checkCollisionCostIndex(p,v);
+            YAML::Node row;row["four_wheel"]=external;row["sample_index"]=index;row["direction"]=direction;row["gradient_relative_error"]=error;row["index_relative_error"]=parity;
+            report["checks"].push_back(row);maximum=std::max(maximum,error);index_error=std::max(index_error,parity);
+          }
+        }
+      }
+      report["scope"]="finite-difference collision objective gradient and exhaustive/index parity, no planning or execution";
+      report["maximum_gradient_relative_error"]=maximum;report["maximum_index_relative_error"]=index_error;
+      if(maximum>1e-4 || index_error>1e-10)throw std::runtime_error("collision objective gradient or index parity failed");
+      report["status"]="passed";std::ofstream file(output);file<<report<<'\n';file.close();rclcpp::shutdown();return 0;
+    }
     std::string source_replay;node->get_parameter_or("probe.source_geometry_input_file",source_replay,std::string{});
     if(!source_replay.empty()) {
       const auto input=YAML::LoadFile(source_replay);
@@ -264,6 +347,37 @@ int main(int argc,char **argv) {
     if(mesh_workers<1 || mesh_workers>4)throw std::runtime_error("mesh workers must be in 1..4");
     auto mesh=std::make_shared<risk_mm::MeshScene>(scene,urdf,srdf,limits.collision_padding,mesh_workers);
     report["mesh_workers"]=mesh_workers;
+    int arm_first_replays=0;node->get_parameter_or("probe.arm_first_replays",arm_first_replays,0);
+    if(arm_first_replays>0){
+      if(arm_first_replays>1000)throw std::invalid_argument("excessive ARM_FIRST replay count");
+      risk_mm::ArmFirstSettings settings;std::vector<double> stow;
+      if(!node->get_parameter("probe.arm_first_stow",stow)||stow.size()!=6)
+        throw std::invalid_argument("explicit unique stow required for ARM_FIRST replay");
+      std::copy(stow.begin(),stow.end(),settings.stow.begin());
+      planner.setExternalKinematicValidation(true);
+      risk_mm::ArmFirstPlanner arm_planner(mesh,urdf,srdf,planner,settings);
+      risk_mm::RobotFeedback feedback;feedback.valid=true;feedback.model_signature=task.model_signature;
+      feedback.position=task.start;feedback.steer=task.start_steer;feedback.wheel_position=task.start_wheel_position;
+      node->get_parameter_or("probe.base_z",feedback.base_z,0.);
+      node->get_parameter_or("probe.base_roll",feedback.roll,0.);
+      node->get_parameter_or("probe.base_pitch",feedback.pitch,0.);
+      report["scope"]="frozen ARM_FIRST repeated planning and sampled validation; no execution";
+      report["requested_replays"]=arm_first_replays;report["completed_replays"]=0;
+      const auto begin=std::chrono::steady_clock::now();
+      for(int repeat=0;repeat<arm_first_replays;++repeat){
+        auto candidate=arm_planner.plan(task,feedback,limits);
+        YAML::Node row;row["index"]=repeat;row["validated"]=candidate.validated;row["failure"]=candidate.failure;
+        row["planning_wall_s"]=candidate.planning_wall_s;row["validation_wall_s"]=candidate.validation_wall_s;
+        report["replays"].push_back(row);report["completed_replays"]=repeat+1;
+        if(!output.empty()){std::ofstream file(output);file<<report<<'\n';}
+        if(!candidate.validated)throw std::runtime_error("ARM_FIRST replay rejected: "+candidate.failure);
+        RCLCPP_INFO(node->get_logger(),"ARM_FIRST offline replay %d/%d passed",repeat+1,arm_first_replays);
+      }
+      report["wall_s"]=std::chrono::duration<double>(std::chrono::steady_clock::now()-begin).count();
+      report["status"]="passed";
+      if(!output.empty()){std::ofstream file(output);file<<report<<'\n';}
+      rclcpp::shutdown();return 0;
+    }
     std::string reason;
     if(!mesh->valid(task.start,task.start_steer,task.start_wheel_position,reason))throw std::runtime_error("start: "+reason);
     report["start_geometry_valid"]=true;
@@ -337,6 +451,7 @@ int main(int argc,char **argv) {
     report["planning_frame_geometry_invariant_passed"]=true;
     report["planning_frame_yaw_in_base_rad"]=planning_yaw;
     remani_planner::PolyTrajOptimizer cost_reference;cost_reference.setParam(node,map,model);
+    cost_reference.setExternalKinematicValidation(external_kinematics);
     double cost_error=0.;
     for(int sample=0;sample<12;++sample) {
       Eigen::VectorXd p(8),v=Eigen::VectorXd::Zero(8);
@@ -347,8 +462,18 @@ int main(int argc,char **argv) {
     }
     report["collision_cost_index_relative_error"]=cost_error;
     if(cost_error>1e-10)throw std::runtime_error("collision cost/gradient index parity failed");
+    std::string candidate_profile;node->get_parameter_or("coupled_time_scaling.profile",candidate_profile,std::string{});
+    if(candidate_profile=="through"){
+      double maximum;node->get_parameter_or("coupled_time_scaling.max_scale",maximum,3.);
+      planner.setCandidateTimeCheck([limits,maximum](const risk_mm::Plan &candidate){
+        risk_mm::TimeAdaptation timing;std::string reason;
+        return static_cast<bool>(risk_mm::adaptCandidateTime(candidate,limits,maximum,"through",timing,reason,true));
+      });
+    }
     const auto response_begin=std::chrono::steady_clock::now();
     auto plan=planner.plan(task);
+    const auto geometry_counts=model->equipmentRefinementCounts();report["source_car_refinement_queries"]=geometry_counts.first;report["source_car_refinement_clearances"]=geometry_counts.second;
+    const auto arm_geometry_counts=model->armEquipmentRefinementCounts();report["source_arm_refinement_queries"]=arm_geometry_counts.first;report["source_arm_refinement_clearances"]=arm_geometry_counts.second;
     report["source_validation"]=plan.source_validation;
     for(const auto &point:plan.diagnostic_search_path) {
       YAML::Node sample;for(double value:point)sample.push_back(value);

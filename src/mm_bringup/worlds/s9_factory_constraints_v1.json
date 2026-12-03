@@ -1,0 +1,4722 @@
+{
+  "version": "tobacco_constraint_workshop_v1",
+  "world_sha256": "cfed4f367e8c1ff3d58be455b981d76b7d04e1959ae6c718d7cbbe6103927676",
+  "parent_world_sha256": "c09abef3973639843653fc9cf4da37a05c9c97ee14792aa87f0896f8979ce576",
+  "map_bounds": [
+    -31,
+    31,
+    -21,
+    21,
+    0,
+    3
+  ],
+  "dimensions_m": [
+    60,
+    40
+  ],
+  "engineering_assumptions": "relative arrangement reconstructed from user-supplied tobacco utility-workshop layout and occupancy schematic; no source dimensions supplied; 60x40m is an explicit engineering scale, not a measured site claim; service cabinets, gauges and support clearances are declared engineering work-area additions, not surveyed equipment details",
+  "layout_source": "user-provided tobacco-industry utility workshop schematic in conversation 2026-11-30; equipment codes retained; exact equipment internals unspecified",
+  "equipment": [
+    {
+      "name": "tobacco_ZS_1",
+      "code": "ZS-1",
+      "row": 1,
+      "origin": [
+        -25,
+        13.6,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_7",
+      "code": "ZS-7",
+      "row": 1,
+      "origin": [
+        -20,
+        13.6,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_6",
+      "code": "ZS-6",
+      "row": 1,
+      "origin": [
+        -16.8,
+        13.6,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_8",
+      "code": "ZS-8",
+      "row": 1,
+      "origin": [
+        -11.7,
+        13.6,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_4",
+      "code": "ZS-4",
+      "row": 1,
+      "origin": [
+        -3.7,
+        13.6,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_5",
+      "code": "ZS-5",
+      "row": 1,
+      "origin": [
+        2.0,
+        13.6,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_2",
+      "code": "ZS-2",
+      "row": 1,
+      "origin": [
+        8.4,
+        13.6,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_FY_1_1",
+      "code": "FY-1-1",
+      "row": 1,
+      "origin": [
+        15.0,
+        13.6,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_FY_2_1",
+      "code": "FY-2-1",
+      "row": 1,
+      "origin": [
+        23,
+        13.6,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_1_2",
+      "code": "ZS-1-2",
+      "row": 2,
+      "origin": [
+        -25,
+        6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_7_2",
+      "code": "ZS-7-2",
+      "row": 2,
+      "origin": [
+        -19,
+        6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_6_2",
+      "code": "ZS-6-2",
+      "row": 2,
+      "origin": [
+        -13,
+        6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_8_2",
+      "code": "ZS-8-2",
+      "row": 2,
+      "origin": [
+        -7,
+        6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_4_2",
+      "code": "ZS-4-2",
+      "row": 2,
+      "origin": [
+        -1,
+        6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_5_2",
+      "code": "ZS-5-2",
+      "row": 2,
+      "origin": [
+        5,
+        6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_2_2",
+      "code": "ZS-2-2",
+      "row": 2,
+      "origin": [
+        11,
+        6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_FY_1_2",
+      "code": "FY-1-2",
+      "row": 2,
+      "origin": [
+        17,
+        6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_FY_2_2",
+      "code": "FY-2-2",
+      "row": 2,
+      "origin": [
+        23,
+        6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_11_1",
+      "code": "ZS-11-1",
+      "row": 3,
+      "origin": [
+        -25,
+        0.0,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_10_1",
+      "code": "ZS-10-1",
+      "row": 3,
+      "origin": [
+        -19,
+        0.0,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_aux_separator",
+      "code": "aux-separator",
+      "row": 3,
+      "origin": [
+        -13,
+        0.0,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_HJ_2_1",
+      "code": "HJ-2-1",
+      "row": 3,
+      "origin": [
+        -7,
+        0.0,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_HJ_1_1",
+      "code": "HJ-1-1",
+      "row": 3,
+      "origin": [
+        1,
+        0.0,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_3_1",
+      "code": "ZS-3-1",
+      "row": 3,
+      "origin": [
+        11,
+        0.0,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_9_1",
+      "code": "ZS-9-1",
+      "row": 3,
+      "origin": [
+        22,
+        0.0,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_11_2",
+      "code": "ZS-11-2",
+      "row": 4,
+      "origin": [
+        -25,
+        -6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_10_2",
+      "code": "ZS-10-2",
+      "row": 4,
+      "origin": [
+        -19,
+        -6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZC_1_2",
+      "code": "ZC-1-2",
+      "row": 4,
+      "origin": [
+        -13,
+        -6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_HJ_2_2",
+      "code": "HJ-2-2",
+      "row": 4,
+      "origin": [
+        -7,
+        -6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_HJ_1_2",
+      "code": "HJ-1-2",
+      "row": 4,
+      "origin": [
+        1,
+        -6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZS_3_2",
+      "code": "ZS-3-2",
+      "row": 4,
+      "origin": [
+        12,
+        -6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_fan",
+      "code": "fan",
+      "row": 4,
+      "origin": [
+        23,
+        -6.8,
+        0
+      ],
+      "kind": "schematic equipment housing; exact device internals unspecified"
+    },
+    {
+      "name": "tobacco_ZC_1_1",
+      "code": "ZC-1-1",
+      "row": 5,
+      "origin": [
+        -22,
+        -14,
+        0
+      ],
+      "kind": "bottom auxiliary unit"
+    },
+    {
+      "name": "tobacco_bottom_unit_A",
+      "code": "bottom-unit-A",
+      "row": 5,
+      "origin": [
+        -8,
+        -14,
+        0
+      ],
+      "kind": "coupled lower unit as drawn; no exact machine-type attribution"
+    },
+    {
+      "name": "tobacco_bottom_unit_B",
+      "code": "bottom-unit-B",
+      "row": 5,
+      "origin": [
+        5,
+        -14,
+        0
+      ],
+      "kind": "coupled lower unit as drawn; no exact machine-type attribution"
+    }
+  ],
+  "reused_equipment": [],
+  "bottlenecks": [
+    {
+      "id": "tobacco_cross_beam_aisle3",
+      "center": [
+        -5,
+        -3.4
+      ],
+      "travel_axis": "x",
+      "span_m": 3.4,
+      "bottom_m": 2.05,
+      "kind": "main-aisle overhead beam"
+    },
+    {
+      "id": "tobacco_cable_tray_aisle5",
+      "center": [
+        9,
+        10.2
+      ],
+      "travel_axis": "x",
+      "span_m": 3.2,
+      "bottom_m": 1.9,
+      "kind": "suspended utility tray"
+    },
+    {
+      "id": "tobacco_low_service_branch",
+      "center": [
+        -1.5,
+        -11.9
+      ],
+      "travel_axis": "y",
+      "span_m": 2.6,
+      "bottom_m": 1.34,
+      "kind": "local coupled-unit maintenance approach"
+    }
+  ],
+  "aisle_centers_y": [
+    -17.8,
+    -10.3,
+    -3.4,
+    3.4,
+    10.2,
+    17.3
+  ],
+  "zones": [
+    {
+      "name": "row_1_equipment",
+      "bounds": [
+        -27,
+        26,
+        12.4,
+        14.799999999999999
+      ]
+    },
+    {
+      "name": "row_2_equipment",
+      "bounds": [
+        -27,
+        26,
+        5.6,
+        8.0
+      ]
+    },
+    {
+      "name": "row_3_equipment",
+      "bounds": [
+        -27,
+        26,
+        -1.2,
+        1.2
+      ]
+    },
+    {
+      "name": "row_4_equipment",
+      "bounds": [
+        -27,
+        26,
+        -8.0,
+        -5.6
+      ]
+    },
+    {
+      "name": "coupled_lower_units",
+      "bounds": [
+        -12,
+        9,
+        -16,
+        -12
+      ]
+    }
+  ],
+  "evaluation_tasks": [
+    {
+      "id": "long_aisle",
+      "start": [
+        26,
+        -3.4,
+        3.141592653589793
+      ],
+      "goal": [
+        -26,
+        -3.4,
+        3.141592653589793
+      ],
+      "purpose": "52m aisle with equipment protrusions and overhead structures"
+    },
+    {
+      "id": "row_change",
+      "start": [
+        -20,
+        10.2,
+        3.141592653589793
+      ],
+      "goal": [
+        -20,
+        3.4,
+        0
+      ],
+      "purpose": "equipment-row bypass with heading reversal"
+    },
+    {
+      "id": "lateral_duct",
+      "start": [
+        18,
+        -3.4,
+        3.141592653589793
+      ],
+      "goal": [
+        10,
+        -3.4,
+        3.141592653589793
+      ],
+      "purpose": "arm-height lateral service duct"
+    },
+    {
+      "id": "low_service",
+      "start": [
+        -1.5,
+        -10.3,
+        -1.5707963267948966
+      ],
+      "goal": [
+        -1.5,
+        -12.7,
+        -1.5707963267948966
+      ],
+      "purpose": "joined lower-unit service access and low suspended tray"
+    }
+  ],
+  "patrol_origin_control": [
+    26.0,
+    -17.8,
+    3.141592653589793
+  ],
+  "patrol_waypoints_control": [
+    {
+      "id": "bottom_entry_inspect",
+      "base": [
+        12.0,
+        -17.8,
+        3.141592653589793
+      ],
+      "arm": [
+        0.0,
+        -0.56,
+        -1.02,
+        -0.13249348115,
+        -1.50566988238,
+        -1.25102699388
+      ],
+      "label": "bottom_entry_inspect",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "bottom_link_inspect",
+      "base": [
+        -2.0,
+        -17.8,
+        3.141592653589793
+      ],
+      "arm": [
+        0.0,
+        -0.56,
+        -1.02,
+        -0.13249348115,
+        -1.50566988238,
+        -1.25102699388
+      ],
+      "label": "bottom_link_inspect",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "bottom_aux_inspect",
+      "base": [
+        -18.0,
+        -17.8,
+        3.141592653589793
+      ],
+      "arm": [
+        0.0,
+        -0.56,
+        -1.02,
+        -0.13249348115,
+        -1.50566988238,
+        -1.25102699388
+      ],
+      "label": "bottom_aux_inspect",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "lower_transfer",
+      "base": [
+        -13.0,
+        -10.3,
+        0.0
+      ],
+      "arm": [
+        0.0,
+        -0.56,
+        -1.02,
+        -0.13249348115,
+        -1.50566988238,
+        -1.25102699388
+      ],
+      "label": "lower_transfer",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "lower_approach",
+      "base": [
+        -1.5,
+        -9.4,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -2.483704423746831,
+        -1.304844863743755,
+        -0.15750424613695937,
+        1.6075578122730372,
+        -0.5487464690232178,
+        -1.1144818882771452
+      ],
+      "label": "lower_approach",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "lower_valve",
+      "base": [
+        -1.5,
+        -10.944874780989863,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -2.483704423746831,
+        -1.304844863743755,
+        -0.15750424613695937,
+        1.6075578122730372,
+        -0.5487464690232178,
+        -1.1144818882771452
+      ],
+      "label": "lower_valve",
+      "description": "约束驱动移动巡检，采图不触发停车。",
+      "observation_id": "lower_valve"
+    },
+    {
+      "id": "under_tray_gauge",
+      "base": [
+        -2.729693683269167,
+        -12.636886141292054,
+        3.15699624070824
+      ],
+      "arm": [
+        -1.506577610688692,
+        0.6028110876299615,
+        -1.8725776893434476,
+        1.7105329451873754,
+        -1.67297,
+        -0.8944091737655567
+      ],
+      "label": "under_tray_gauge",
+      "description": "约束驱动移动巡检，采图不触发停车。",
+      "observation_id": "under_tray_gauge"
+    },
+    {
+      "id": "lower_rear_panel",
+      "base": [
+        -5.881449299973972,
+        -11.54884848514024,
+        3.154728515641486
+      ],
+      "arm": [
+        0.29382485658704416,
+        -0.2535464565574391,
+        -1.9488655533107513,
+        0.3647447484671004,
+        -0.35858634037552306,
+        -0.3707410310012
+      ],
+      "label": "lower_rear_panel",
+      "description": "约束驱动移动巡检，采图不触发停车。",
+      "observation_id": "lower_rear_panel"
+    },
+    {
+      "id": "lower_exit",
+      "base": [
+        -13.0,
+        -10.3,
+        3.141592653589793
+      ],
+      "arm": [
+        0.29382485658704416,
+        -0.2535464565574391,
+        -1.9488655533107513,
+        0.3647447484671004,
+        -0.35858634037552306,
+        -0.3707410310012
+      ],
+      "label": "lower_exit",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row4_west_approach",
+      "base": [
+        -27.0,
+        -11.0,
+        1.5707963267948966
+      ],
+      "arm": [
+        0.29382485658704416,
+        -0.2535464565574391,
+        -1.9488655533107513,
+        0.3647447484671004,
+        -0.35858634037552306,
+        -0.3707410310012
+      ],
+      "label": "row4_west_approach",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row4_gap_1",
+      "base": [
+        -22.1,
+        -6.8,
+        1.5707963267948966
+      ],
+      "arm": [
+        0.29382485658704416,
+        -0.2535464565574391,
+        -1.9488655533107513,
+        0.3647447484671004,
+        -0.35858634037552306,
+        -0.3707410310012
+      ],
+      "label": "row4_gap_1",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row4_gap_2",
+      "base": [
+        -16.0,
+        -6.8,
+        -1.5707963267948966
+      ],
+      "arm": [
+        0.29382485658704416,
+        -0.2535464565574391,
+        -1.9488655533107513,
+        0.3647447484671004,
+        -0.35858634037552306,
+        -0.3707410310012
+      ],
+      "label": "row4_gap_2",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row4_gap_3",
+      "base": [
+        -10.2,
+        -6.8,
+        1.5707963267948966
+      ],
+      "arm": [
+        0.29382485658704416,
+        -0.2535464565574391,
+        -1.9488655533107513,
+        0.3647447484671004,
+        -0.35858634037552306,
+        -0.3707410310012
+      ],
+      "label": "row4_gap_3",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row4_gap_4",
+      "base": [
+        -3.35,
+        -6.8,
+        -1.5707963267948966
+      ],
+      "arm": [
+        0.29382485658704416,
+        -0.2535464565574391,
+        -1.9488655533107513,
+        0.3647447484671004,
+        -0.35858634037552306,
+        -0.3707410310012
+      ],
+      "label": "row4_gap_4",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row4_gap_5",
+      "base": [
+        6.6,
+        -6.8,
+        1.5707963267948966
+      ],
+      "arm": [
+        0.29382485658704416,
+        -0.2535464565574391,
+        -1.9488655533107513,
+        0.3647447484671004,
+        -0.35858634037552306,
+        -0.3707410310012
+      ],
+      "label": "row4_gap_5",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "duct_entry",
+      "base": [
+        12.0,
+        -4.8,
+        0.0
+      ],
+      "arm": [
+        -0.6998767861489914,
+        -0.6002650101872864,
+        -0.2072028186914849,
+        -0.607807435340656,
+        -1.5380057586770357,
+        0.805836955505483
+      ],
+      "label": "duct_entry",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "duct_low_gauge",
+      "base": [
+        14.3,
+        -4.8,
+        0.0
+      ],
+      "arm": [
+        -0.6998767861489914,
+        -0.6002650101872864,
+        -0.2072028186914849,
+        -0.607807435340656,
+        -1.5380057586770357,
+        0.805836955505483
+      ],
+      "label": "duct_low_gauge",
+      "description": "约束驱动移动巡检，采图不触发停车。",
+      "observation_id": "duct_low_gauge"
+    },
+    {
+      "id": "duct_upper_instrument",
+      "base": [
+        16.0,
+        -4.8,
+        0.0
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "duct_upper_instrument",
+      "description": "约束驱动移动巡检，采图不触发停车。",
+      "observation_id": "duct_upper_instrument"
+    },
+    {
+      "id": "duct_exit",
+      "base": [
+        18.0,
+        -4.8,
+        0.0
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "duct_exit",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row4_gap_6",
+      "base": [
+        18.0,
+        -6.8,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row4_gap_6",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row4_east_transfer",
+      "base": [
+        27.0,
+        -10.3,
+        1.5707963267948966
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row4_east_transfer",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row3_east_approach",
+      "base": [
+        27.0,
+        -3.4,
+        3.141592653589793
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row3_east_approach",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row3_gap_1",
+      "base": [
+        16.6,
+        0.0,
+        1.5707963267948966
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row3_gap_1",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row3_gap_2",
+      "base": [
+        6.6,
+        0.0,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row3_gap_2",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row3_gap_3",
+      "base": [
+        -3.35,
+        0.0,
+        1.5707963267948966
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row3_gap_3",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row3_gap_4",
+      "base": [
+        -10.35,
+        0.0,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row3_gap_4",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row3_gap_5",
+      "base": [
+        -15.65,
+        0.0,
+        1.5707963267948966
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row3_gap_5",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row3_gap_6",
+      "base": [
+        -22.35,
+        0.0,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row3_gap_6",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row3_west_transfer",
+      "base": [
+        -27.0,
+        -3.4,
+        1.5707963267948966
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row3_west_transfer",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row2_west_approach",
+      "base": [
+        -27.0,
+        3.4,
+        0.0
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row2_west_approach",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row2_gap_1",
+      "base": [
+        -22.0,
+        6.8,
+        1.5707963267948966
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row2_gap_1",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row2_gap_2",
+      "base": [
+        -16.0,
+        6.8,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row2_gap_2",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row2_gap_3",
+      "base": [
+        -10.0,
+        6.8,
+        1.5707963267948966
+      ],
+      "arm": [
+        -0.23893223057989865,
+        -0.5174196229674256,
+        -1.7607267903689026,
+        0.9716151295456487,
+        0.32220902630310916,
+        -0.50991430553061
+      ],
+      "label": "row2_gap_3",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "upper_entry",
+      "base": [
+        -10.3,
+        4.55,
+        0.0
+      ],
+      "arm": [
+        -0.2596609852372459,
+        -0.9584874286163564,
+        -0.3314862040262591,
+        -1.106223966745173,
+        -0.46527238755341305,
+        -1.8365398729507056
+      ],
+      "label": "upper_entry",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "upper_low_gauge",
+      "base": [
+        -9.398561067483454,
+        4.570727016866314,
+        -0.08777932380396222
+      ],
+      "arm": [
+        -0.2596609852372459,
+        -0.9584874286163564,
+        -0.3314862040262591,
+        -1.106223966745173,
+        -0.46527238755341305,
+        -1.8365398729507056
+      ],
+      "label": "upper_low_gauge",
+      "description": "约束驱动移动巡检，采图不触发停车。",
+      "observation_id": "upper_low_gauge"
+    },
+    {
+      "id": "upper_device_panel",
+      "base": [
+        -7.35,
+        4.65,
+        0.0
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "upper_device_panel",
+      "description": "约束驱动移动巡检，采图不触发停车。",
+      "observation_id": "upper_device_panel"
+    },
+    {
+      "id": "upper_exit",
+      "base": [
+        -4.3,
+        4.65,
+        0.0
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "upper_exit",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "upper_main_aisle_merge",
+      "base": [
+        -2.0,
+        10.2,
+        0.0
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "upper_main_aisle_merge",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row2_gap_4",
+      "base": [
+        2.0,
+        6.8,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "row2_gap_4",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row2_gap_5",
+      "base": [
+        14.0,
+        6.8,
+        1.5707963267948966
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "row2_gap_5",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row2_east_transfer",
+      "base": [
+        27.0,
+        10.2,
+        1.5707963267948966
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "row2_east_transfer",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row1_east_approach",
+      "base": [
+        27.0,
+        17.3,
+        3.141592653589793
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "row1_east_approach",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row1_gap_1",
+      "base": [
+        19.0,
+        13.6,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "row1_gap_1",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row1_gap_2",
+      "base": [
+        11.4,
+        13.6,
+        1.5707963267948966
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "row1_gap_2",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row1_gap_3",
+      "base": [
+        5.4,
+        13.6,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "row1_gap_3",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row1_gap_4",
+      "base": [
+        -0.85,
+        13.6,
+        1.5707963267948966
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "row1_gap_4",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row1_gap_5",
+      "base": [
+        -7.3,
+        13.6,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "row1_gap_5",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row1_gap_6",
+      "base": [
+        -14.5,
+        13.6,
+        1.5707963267948966
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "row1_gap_6",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "row1_gap_7",
+      "base": [
+        -22.0,
+        13.6,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "row1_gap_7",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "west_return_upper",
+      "base": [
+        -27.0,
+        10.2,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "west_return_upper",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "west_return_middle",
+      "base": [
+        -27.0,
+        -2.0,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "west_return_middle",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "west_return_lower",
+      "base": [
+        -27.0,
+        -10.3,
+        -1.5707963267948966
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "west_return_lower",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "exit_turn",
+      "base": [
+        -27.0,
+        -17.8,
+        0.0
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "exit_turn",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "return_bottom_west",
+      "base": [
+        -12.0,
+        -17.8,
+        0.0
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "return_bottom_west",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "return_bottom_middle",
+      "base": [
+        2.0,
+        -17.8,
+        0.0
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "return_bottom_middle",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "return_bottom_east",
+      "base": [
+        16.0,
+        -17.8,
+        0.0
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "return_bottom_east",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    },
+    {
+      "id": "entry_return_approach",
+      "base": [
+        24.0,
+        -17.8,
+        0.0
+      ],
+      "arm": [
+        -0.2210625336101334,
+        -0.3258181557296412,
+        -2.06779929244804,
+        0.9367100651105794,
+        0.2919214413932106,
+        -0.46469036542840997
+      ],
+      "label": "entry_return_approach",
+      "description": "约束驱动移动巡检，采图不触发停车。"
+    }
+  ],
+  "support_surface": {
+    "type": "horizontal_slab",
+    "size_m": [
+      64,
+      44,
+      1
+    ],
+    "top_z_m": 0.0,
+    "evidence": "reports/gazebo_headless_20261130_122423"
+  },
+  "collision_boxes": [
+    {
+      "model": "tobacco_hall",
+      "part": "ind_north_wall_collision",
+      "center": [
+        0.0,
+        19.8,
+        1.4
+      ],
+      "size": [
+        60.0,
+        0.2,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_hall",
+      "part": "ind_side_wall_-29.8_collision",
+      "center": [
+        -29.8,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2,
+        40.0,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_hall",
+      "part": "ind_side_wall_29.8_collision",
+      "center": [
+        29.8,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2,
+        40.0,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_hall",
+      "part": "ind_south_wall_-30_collision",
+      "center": [
+        -29.0,
+        -19.8,
+        1.4
+      ],
+      "size": [
+        2.0,
+        0.2,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_hall",
+      "part": "ind_south_wall_-24_collision",
+      "center": [
+        0.0,
+        -19.8,
+        1.4
+      ],
+      "size": [
+        48.0,
+        0.2,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_hall",
+      "part": "ind_south_wall_28_collision",
+      "center": [
+        29.0,
+        -19.8,
+        1.4
+      ],
+      "size": [
+        2.0,
+        0.2,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_hall",
+      "part": "ind_column_-28.8_-18.5_collision",
+      "center": [
+        -28.8,
+        -18.5,
+        1.4
+      ],
+      "size": [
+        0.28,
+        0.28,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_hall",
+      "part": "ind_column_-28.8_-7_collision",
+      "center": [
+        -28.8,
+        -7.0,
+        1.4
+      ],
+      "size": [
+        0.28,
+        0.28,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_hall",
+      "part": "ind_column_-28.8_7_collision",
+      "center": [
+        -28.8,
+        7.0,
+        1.4
+      ],
+      "size": [
+        0.28,
+        0.28,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_hall",
+      "part": "ind_column_-28.8_18.5_collision",
+      "center": [
+        -28.8,
+        18.5,
+        1.4
+      ],
+      "size": [
+        0.28,
+        0.28,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_hall",
+      "part": "ind_column_28.8_-18.5_collision",
+      "center": [
+        28.8,
+        -18.5,
+        1.4
+      ],
+      "size": [
+        0.28,
+        0.28,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_hall",
+      "part": "ind_column_28.8_-7_collision",
+      "center": [
+        28.8,
+        -7.0,
+        1.4
+      ],
+      "size": [
+        0.28,
+        0.28,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_hall",
+      "part": "ind_column_28.8_7_collision",
+      "center": [
+        28.8,
+        7.0,
+        1.4
+      ],
+      "size": [
+        0.28,
+        0.28,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_hall",
+      "part": "ind_column_28.8_18.5_collision",
+      "center": [
+        28.8,
+        18.5,
+        1.4
+      ],
+      "size": [
+        0.28,
+        0.28,
+        2.8
+      ]
+    },
+    {
+      "model": "tobacco_ZS_1",
+      "part": "ind_plinth_collision",
+      "center": [
+        -25.0,
+        13.6,
+        0.12
+      ],
+      "size": [
+        3.6,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_1",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -25.0,
+        13.6,
+        0.88
+      ],
+      "size": [
+        3.48,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_1",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -25.0,
+        13.6,
+        1.67
+      ],
+      "size": [
+        3.52,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_1",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -23.848,
+        12.11,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_7",
+      "part": "ind_plinth_collision",
+      "center": [
+        -20.0,
+        13.6,
+        0.12
+      ],
+      "size": [
+        1.6,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_7",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -20.0,
+        13.6,
+        0.88
+      ],
+      "size": [
+        1.48,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_7",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -20.0,
+        13.6,
+        1.67
+      ],
+      "size": [
+        1.52,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_7",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -19.488,
+        12.11,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_6",
+      "part": "ind_plinth_collision",
+      "center": [
+        -16.8,
+        13.6,
+        0.12
+      ],
+      "size": [
+        1.6,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_6",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -16.8,
+        13.6,
+        0.88
+      ],
+      "size": [
+        1.48,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_6",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -16.8,
+        13.6,
+        1.67
+      ],
+      "size": [
+        1.52,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_6",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -16.288,
+        12.11,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_8",
+      "part": "ind_plinth_collision",
+      "center": [
+        -11.7,
+        13.6,
+        0.12
+      ],
+      "size": [
+        4.0,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_8",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -11.7,
+        13.6,
+        0.88
+      ],
+      "size": [
+        3.88,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_8",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -11.7,
+        13.6,
+        1.67
+      ],
+      "size": [
+        3.92,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_8",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -10.42,
+        12.11,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_4",
+      "part": "ind_plinth_collision",
+      "center": [
+        -3.7,
+        13.6,
+        0.12
+      ],
+      "size": [
+        3.2,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_4",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -3.7,
+        13.6,
+        0.88
+      ],
+      "size": [
+        3.08,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_4",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -3.7,
+        13.6,
+        1.67
+      ],
+      "size": [
+        3.12,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_4",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -2.676,
+        12.11,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_5",
+      "part": "ind_plinth_collision",
+      "center": [
+        2.0,
+        13.6,
+        0.12
+      ],
+      "size": [
+        3.2,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_5",
+      "part": "ind_enclosure_collision",
+      "center": [
+        2.0,
+        13.6,
+        0.88
+      ],
+      "size": [
+        3.08,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_5",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        2.0,
+        13.6,
+        1.67
+      ],
+      "size": [
+        3.12,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_5",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        3.024,
+        12.11,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        8.4,
+        13.6,
+        0.12
+      ],
+      "size": [
+        2.5,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        8.4,
+        13.6,
+        0.88
+      ],
+      "size": [
+        2.38,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        8.4,
+        13.6,
+        1.67
+      ],
+      "size": [
+        2.42,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        9.200000000000001,
+        12.11,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_FY_1_1",
+      "part": "ind_plinth_collision",
+      "center": [
+        15.0,
+        13.6,
+        0.12
+      ],
+      "size": [
+        4.2,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_FY_1_1",
+      "part": "ind_enclosure_collision",
+      "center": [
+        15.0,
+        13.6,
+        0.88
+      ],
+      "size": [
+        4.08,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_FY_1_1",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        15.0,
+        13.6,
+        1.67
+      ],
+      "size": [
+        4.12,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_FY_1_1",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        16.344,
+        12.11,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_FY_1_1",
+      "part": "ind_side_service_tray_collision",
+      "center": [
+        17.48,
+        13.85,
+        1.14
+      ],
+      "size": [
+        0.76,
+        0.72,
+        0.2
+      ]
+    },
+    {
+      "model": "tobacco_FY_1_1",
+      "part": "ind_side_nozzle_collision",
+      "center": [
+        17.28,
+        13.25,
+        0.92
+      ],
+      "size": [
+        0.36,
+        0.18,
+        0.18
+      ]
+    },
+    {
+      "model": "tobacco_FY_2_1",
+      "part": "ind_plinth_collision",
+      "center": [
+        23.0,
+        13.6,
+        0.12
+      ],
+      "size": [
+        4.2,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_FY_2_1",
+      "part": "ind_enclosure_collision",
+      "center": [
+        23.0,
+        13.6,
+        0.88
+      ],
+      "size": [
+        4.08,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_FY_2_1",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        23.0,
+        13.6,
+        1.67
+      ],
+      "size": [
+        4.12,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_FY_2_1",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        24.344,
+        12.11,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_1_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        -25.0,
+        6.8,
+        0.12
+      ],
+      "size": [
+        2.8,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_1_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -25.0,
+        6.8,
+        0.88
+      ],
+      "size": [
+        2.68,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_1_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -25.0,
+        6.8,
+        1.67
+      ],
+      "size": [
+        2.72,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_1_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -24.104,
+        5.31,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_7_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        -19.0,
+        6.8,
+        0.12
+      ],
+      "size": [
+        2.8,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_7_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -19.0,
+        6.8,
+        0.88
+      ],
+      "size": [
+        2.68,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_7_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -19.0,
+        6.8,
+        1.67
+      ],
+      "size": [
+        2.72,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_7_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -18.104,
+        5.31,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_6_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        -13.0,
+        6.8,
+        0.12
+      ],
+      "size": [
+        2.8,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_6_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -13.0,
+        6.8,
+        0.88
+      ],
+      "size": [
+        2.68,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_6_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -13.0,
+        6.8,
+        1.67
+      ],
+      "size": [
+        2.72,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_6_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -12.104,
+        5.31,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_8_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        -7.0,
+        6.8,
+        0.12
+      ],
+      "size": [
+        3.8,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_8_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -7.0,
+        6.8,
+        0.88
+      ],
+      "size": [
+        3.68,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_8_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -7.0,
+        6.8,
+        1.67
+      ],
+      "size": [
+        3.72,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_8_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -5.784,
+        5.31,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_8_2",
+      "part": "ind_side_service_tray_collision",
+      "center": [
+        -4.720000000000001,
+        7.05,
+        1.14
+      ],
+      "size": [
+        0.76,
+        0.72,
+        0.2
+      ]
+    },
+    {
+      "model": "tobacco_ZS_8_2",
+      "part": "ind_side_nozzle_collision",
+      "center": [
+        -4.92,
+        6.45,
+        0.92
+      ],
+      "size": [
+        0.36,
+        0.18,
+        0.18
+      ]
+    },
+    {
+      "model": "tobacco_ZS_8_2",
+      "part": "ind_inspection_panel_collision",
+      "center": [
+        -7.0,
+        5.39,
+        1.6
+      ],
+      "size": [
+        0.24,
+        0.18,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_4_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        -1.0,
+        6.8,
+        0.12
+      ],
+      "size": [
+        3.8,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_4_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -1.0,
+        6.8,
+        0.88
+      ],
+      "size": [
+        3.68,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_4_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -1.0,
+        6.8,
+        1.67
+      ],
+      "size": [
+        3.72,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_4_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        0.21599999999999997,
+        5.31,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_5_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        5.0,
+        6.8,
+        0.12
+      ],
+      "size": [
+        3.8,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_5_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        5.0,
+        6.8,
+        0.88
+      ],
+      "size": [
+        3.68,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_5_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        5.0,
+        6.8,
+        1.67
+      ],
+      "size": [
+        3.72,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_5_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        6.216,
+        5.31,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_2_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        11.0,
+        6.8,
+        0.12
+      ],
+      "size": [
+        2.8,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_2_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        11.0,
+        6.8,
+        0.88
+      ],
+      "size": [
+        2.68,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_2_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        11.0,
+        6.8,
+        1.67
+      ],
+      "size": [
+        2.72,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_2_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        11.896,
+        5.31,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_FY_1_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        17.0,
+        6.8,
+        0.12
+      ],
+      "size": [
+        3.8,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_FY_1_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        17.0,
+        6.8,
+        0.88
+      ],
+      "size": [
+        3.68,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_FY_1_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        17.0,
+        6.8,
+        1.67
+      ],
+      "size": [
+        3.72,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_FY_1_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        18.216,
+        5.31,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_FY_2_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        23.0,
+        6.8,
+        0.12
+      ],
+      "size": [
+        3.8,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_FY_2_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        23.0,
+        6.8,
+        0.88
+      ],
+      "size": [
+        3.68,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_FY_2_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        23.0,
+        6.8,
+        1.67
+      ],
+      "size": [
+        3.72,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_FY_2_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        24.216,
+        5.31,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_11_1",
+      "part": "ind_plinth_collision",
+      "center": [
+        -25.0,
+        0.0,
+        0.12
+      ],
+      "size": [
+        2.8,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_11_1",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -25.0,
+        0.0,
+        0.88
+      ],
+      "size": [
+        2.68,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_11_1",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -25.0,
+        0.0,
+        1.67
+      ],
+      "size": [
+        2.72,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_11_1",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -24.104,
+        -1.49,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_10_1",
+      "part": "ind_plinth_collision",
+      "center": [
+        -19.0,
+        0.0,
+        0.12
+      ],
+      "size": [
+        4.2,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_10_1",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -19.0,
+        0.0,
+        0.88
+      ],
+      "size": [
+        4.08,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_10_1",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -19.0,
+        0.0,
+        1.67
+      ],
+      "size": [
+        4.12,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_10_1",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -17.656,
+        -1.49,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_aux_separator",
+      "part": "ind_plinth_collision",
+      "center": [
+        -13.0,
+        0.0,
+        0.12
+      ],
+      "size": [
+        2.8,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_aux_separator",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -13.0,
+        0.0,
+        0.88
+      ],
+      "size": [
+        2.68,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_aux_separator",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -13.0,
+        0.0,
+        1.67
+      ],
+      "size": [
+        2.72,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_aux_separator",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -12.104,
+        -1.49,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_HJ_2_1",
+      "part": "ind_plinth_collision",
+      "center": [
+        -7.0,
+        0.0,
+        0.12
+      ],
+      "size": [
+        4.2,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_HJ_2_1",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -7.0,
+        0.0,
+        0.88
+      ],
+      "size": [
+        4.08,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_HJ_2_1",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -7.0,
+        0.0,
+        1.67
+      ],
+      "size": [
+        4.12,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_HJ_2_1",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -5.656,
+        -1.49,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_HJ_1_1",
+      "part": "ind_plinth_collision",
+      "center": [
+        1.0,
+        0.0,
+        0.12
+      ],
+      "size": [
+        5.6,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_HJ_1_1",
+      "part": "ind_enclosure_collision",
+      "center": [
+        1.0,
+        0.0,
+        0.88
+      ],
+      "size": [
+        5.48,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_HJ_1_1",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        1.0,
+        0.0,
+        1.67
+      ],
+      "size": [
+        5.52,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_HJ_1_1",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        2.792,
+        -1.49,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_HJ_1_1",
+      "part": "ind_side_service_tray_collision",
+      "center": [
+        4.18,
+        0.25,
+        1.14
+      ],
+      "size": [
+        0.76,
+        0.72,
+        0.2
+      ]
+    },
+    {
+      "model": "tobacco_HJ_1_1",
+      "part": "ind_side_nozzle_collision",
+      "center": [
+        3.98,
+        -0.35,
+        0.92
+      ],
+      "size": [
+        0.36,
+        0.18,
+        0.18
+      ]
+    },
+    {
+      "model": "tobacco_ZS_3_1",
+      "part": "ind_plinth_collision",
+      "center": [
+        11.0,
+        0.0,
+        0.12
+      ],
+      "size": [
+        5.0,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_3_1",
+      "part": "ind_enclosure_collision",
+      "center": [
+        11.0,
+        0.0,
+        0.88
+      ],
+      "size": [
+        4.88,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_3_1",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        11.0,
+        0.0,
+        1.67
+      ],
+      "size": [
+        4.92,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_3_1",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        12.6,
+        -1.49,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_9_1",
+      "part": "ind_plinth_collision",
+      "center": [
+        22.0,
+        0.0,
+        0.12
+      ],
+      "size": [
+        4.6,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_9_1",
+      "part": "ind_enclosure_collision",
+      "center": [
+        22.0,
+        0.0,
+        0.88
+      ],
+      "size": [
+        4.48,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_9_1",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        22.0,
+        0.0,
+        1.67
+      ],
+      "size": [
+        4.52,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_9_1",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        23.472,
+        -1.49,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_11_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        -25.0,
+        -6.8,
+        0.12
+      ],
+      "size": [
+        2.8,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_11_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -25.0,
+        -6.8,
+        0.88
+      ],
+      "size": [
+        2.68,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_11_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -25.0,
+        -6.8,
+        1.67
+      ],
+      "size": [
+        2.72,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_11_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -24.104,
+        -8.29,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_10_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        -19.0,
+        -6.8,
+        0.12
+      ],
+      "size": [
+        3.4,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_10_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -19.0,
+        -6.8,
+        0.88
+      ],
+      "size": [
+        3.28,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_10_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -19.0,
+        -6.8,
+        1.67
+      ],
+      "size": [
+        3.32,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_10_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -17.912,
+        -8.29,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZC_1_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        -13.0,
+        -6.8,
+        0.12
+      ],
+      "size": [
+        3.4,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZC_1_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -13.0,
+        -6.8,
+        0.88
+      ],
+      "size": [
+        3.28,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZC_1_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -13.0,
+        -6.8,
+        1.67
+      ],
+      "size": [
+        3.32,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZC_1_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -11.911999999999999,
+        -8.29,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_HJ_2_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        -7.0,
+        -6.8,
+        0.12
+      ],
+      "size": [
+        4.2,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_HJ_2_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -7.0,
+        -6.8,
+        0.88
+      ],
+      "size": [
+        4.08,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_HJ_2_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -7.0,
+        -6.8,
+        1.67
+      ],
+      "size": [
+        4.12,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_HJ_2_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -5.656,
+        -8.29,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_HJ_1_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        1.0,
+        -6.8,
+        0.12
+      ],
+      "size": [
+        5.6,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_HJ_1_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        1.0,
+        -6.8,
+        0.88
+      ],
+      "size": [
+        5.48,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_HJ_1_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        1.0,
+        -6.8,
+        1.67
+      ],
+      "size": [
+        5.52,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_HJ_1_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        2.792,
+        -8.29,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_3_2",
+      "part": "ind_plinth_collision",
+      "center": [
+        12.0,
+        -6.8,
+        0.12
+      ],
+      "size": [
+        5.2,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZS_3_2",
+      "part": "ind_enclosure_collision",
+      "center": [
+        12.0,
+        -6.8,
+        0.88
+      ],
+      "size": [
+        5.08,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZS_3_2",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        12.0,
+        -6.8,
+        1.67
+      ],
+      "size": [
+        5.12,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZS_3_2",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        13.664,
+        -8.29,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZS_3_2",
+      "part": "ind_side_service_tray_collision",
+      "center": [
+        14.98,
+        -6.55,
+        1.14
+      ],
+      "size": [
+        0.76,
+        0.72,
+        0.2
+      ]
+    },
+    {
+      "model": "tobacco_ZS_3_2",
+      "part": "ind_side_nozzle_collision",
+      "center": [
+        14.78,
+        -7.1499999999999995,
+        0.92
+      ],
+      "size": [
+        0.36,
+        0.18,
+        0.18
+      ]
+    },
+    {
+      "model": "tobacco_fan",
+      "part": "ind_plinth_collision",
+      "center": [
+        23.0,
+        -6.8,
+        0.12
+      ],
+      "size": [
+        2.8,
+        2.8,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_fan",
+      "part": "ind_enclosure_collision",
+      "center": [
+        23.0,
+        -6.8,
+        0.88
+      ],
+      "size": [
+        2.68,
+        2.68,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_fan",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        23.0,
+        -6.8,
+        1.67
+      ],
+      "size": [
+        2.72,
+        2.72,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_fan",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        23.896,
+        -8.29,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_ZC_1_1",
+      "part": "ind_plinth_collision",
+      "center": [
+        -22.0,
+        -14.0,
+        0.12
+      ],
+      "size": [
+        4.0,
+        2.1,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_ZC_1_1",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -22.0,
+        -14.0,
+        0.88
+      ],
+      "size": [
+        3.88,
+        1.98,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_ZC_1_1",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -22.0,
+        -14.0,
+        1.67
+      ],
+      "size": [
+        3.92,
+        2.02,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_ZC_1_1",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -20.72,
+        -15.14,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_bottom_unit_A",
+      "part": "ind_plinth_collision",
+      "center": [
+        -8.0,
+        -14.0,
+        0.12
+      ],
+      "size": [
+        7.0,
+        3.2,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_bottom_unit_A",
+      "part": "ind_enclosure_collision",
+      "center": [
+        -8.0,
+        -14.0,
+        0.88
+      ],
+      "size": [
+        6.88,
+        3.08,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_bottom_unit_A",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        -8.0,
+        -14.0,
+        1.67
+      ],
+      "size": [
+        6.92,
+        3.12,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_bottom_unit_A",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        -5.76,
+        -15.69,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_bottom_unit_A",
+      "part": "ind_drive_motor_collision",
+      "center": [
+        -9.7,
+        -13.75,
+        1.9
+      ],
+      "size": [
+        1.4,
+        1.15,
+        0.45
+      ]
+    },
+    {
+      "model": "tobacco_bottom_unit_A",
+      "part": "ind_rear_service_panel_collision",
+      "center": [
+        -6.3,
+        -12.39,
+        1.55
+      ],
+      "size": [
+        0.24,
+        0.04,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_bottom_unit_B",
+      "part": "ind_plinth_collision",
+      "center": [
+        5.0,
+        -14.0,
+        0.12
+      ],
+      "size": [
+        7.0,
+        3.2,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_bottom_unit_B",
+      "part": "ind_enclosure_collision",
+      "center": [
+        5.0,
+        -14.0,
+        0.88
+      ],
+      "size": [
+        6.88,
+        3.08,
+        1.52
+      ]
+    },
+    {
+      "model": "tobacco_bottom_unit_B",
+      "part": "ind_upper_lid_collision",
+      "center": [
+        5.0,
+        -14.0,
+        1.67
+      ],
+      "size": [
+        6.92,
+        3.12,
+        0.1
+      ]
+    },
+    {
+      "model": "tobacco_bottom_unit_B",
+      "part": "ind_operator_panel_collision",
+      "center": [
+        7.24,
+        -15.69,
+        1.15
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_bottom_unit_B",
+      "part": "ind_drive_motor_collision",
+      "center": [
+        3.3,
+        -13.75,
+        1.9
+      ],
+      "size": [
+        1.4,
+        1.15,
+        0.45
+      ]
+    },
+    {
+      "model": "tobacco_bottom_connection",
+      "part": "ind_cross_link_collision",
+      "center": [
+        -1.5,
+        -14.0,
+        0.6
+      ],
+      "size": [
+        6.3,
+        1.15,
+        1.2
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_fire_valve_header_collision",
+      "center": [
+        0.0,
+        18.9,
+        2.6
+      ],
+      "size": [
+        56.0,
+        0.42,
+        0.4
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_fire_valve_-25_collision",
+      "center": [
+        -25.0,
+        18.9,
+        2.55
+      ],
+      "size": [
+        0.55,
+        0.66,
+        0.5
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_overhead_pipe_-25_collision",
+      "center": [
+        -25.0,
+        2.6,
+        2.66
+      ],
+      "size": [
+        0.18,
+        31.8,
+        0.18
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_fire_valve_-13_collision",
+      "center": [
+        -13.0,
+        18.9,
+        2.55
+      ],
+      "size": [
+        0.55,
+        0.66,
+        0.5
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_overhead_pipe_-13_collision",
+      "center": [
+        -13.0,
+        2.6,
+        2.66
+      ],
+      "size": [
+        0.18,
+        31.8,
+        0.18
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_fire_valve_-1_collision",
+      "center": [
+        -1.0,
+        18.9,
+        2.55
+      ],
+      "size": [
+        0.55,
+        0.66,
+        0.5
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_overhead_pipe_-1_collision",
+      "center": [
+        -1.0,
+        2.6,
+        2.66
+      ],
+      "size": [
+        0.18,
+        31.8,
+        0.18
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_fire_valve_11_collision",
+      "center": [
+        11.0,
+        18.9,
+        2.55
+      ],
+      "size": [
+        0.55,
+        0.66,
+        0.5
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_overhead_pipe_11_collision",
+      "center": [
+        11.0,
+        2.6,
+        2.66
+      ],
+      "size": [
+        0.18,
+        31.8,
+        0.18
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_fire_valve_23_collision",
+      "center": [
+        23.0,
+        18.9,
+        2.55
+      ],
+      "size": [
+        0.55,
+        0.66,
+        0.5
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_overhead_pipe_23_collision",
+      "center": [
+        23.0,
+        2.6,
+        2.66
+      ],
+      "size": [
+        0.18,
+        31.8,
+        0.18
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_exhaust_riser_-15_collision",
+      "center": [
+        28.9,
+        -15.0,
+        1.3
+      ],
+      "size": [
+        0.28,
+        0.38,
+        2.6
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_exhaust_riser_-6_collision",
+      "center": [
+        28.9,
+        -6.0,
+        1.3
+      ],
+      "size": [
+        0.28,
+        0.38,
+        2.6
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_exhaust_riser_3_collision",
+      "center": [
+        28.9,
+        3.0,
+        1.3
+      ],
+      "size": [
+        0.28,
+        0.38,
+        2.6
+      ]
+    },
+    {
+      "model": "tobacco_services",
+      "part": "ind_exhaust_riser_12_collision",
+      "center": [
+        28.9,
+        12.0,
+        1.3
+      ],
+      "size": [
+        0.28,
+        0.38,
+        2.6
+      ]
+    },
+    {
+      "model": "tobacco_cross_beam_aisle3",
+      "part": "ind_suspended_body_collision",
+      "center": [
+        -5.0,
+        -3.4,
+        2.17
+      ],
+      "size": [
+        0.45,
+        3.4,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_cross_beam_aisle3",
+      "part": "ind_hanger_-1_collision",
+      "center": [
+        -5.0,
+        -5.22,
+        2.475
+      ],
+      "size": [
+        0.08,
+        0.08,
+        0.85
+      ]
+    },
+    {
+      "model": "tobacco_cross_beam_aisle3",
+      "part": "ind_hanger_1_collision",
+      "center": [
+        -5.0,
+        -1.5799999999999998,
+        2.475
+      ],
+      "size": [
+        0.08,
+        0.08,
+        0.85
+      ]
+    },
+    {
+      "model": "tobacco_cable_tray_aisle5",
+      "part": "ind_suspended_body_collision",
+      "center": [
+        9.0,
+        10.2,
+        2.02
+      ],
+      "size": [
+        0.45,
+        3.2,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_cable_tray_aisle5",
+      "part": "ind_hanger_-1_collision",
+      "center": [
+        9.0,
+        8.479999999999999,
+        2.4
+      ],
+      "size": [
+        0.08,
+        0.08,
+        1.0
+      ]
+    },
+    {
+      "model": "tobacco_cable_tray_aisle5",
+      "part": "ind_hanger_1_collision",
+      "center": [
+        9.0,
+        11.92,
+        2.4
+      ],
+      "size": [
+        0.08,
+        0.08,
+        1.0
+      ]
+    },
+    {
+      "model": "tobacco_low_service_branch",
+      "part": "ind_suspended_body_collision",
+      "center": [
+        -1.5,
+        -11.9,
+        1.46
+      ],
+      "size": [
+        2.6,
+        0.9,
+        0.24
+      ]
+    },
+    {
+      "model": "tobacco_low_service_branch",
+      "part": "ind_hanger_-1_collision",
+      "center": [
+        -2.92,
+        -11.9,
+        2.16
+      ],
+      "size": [
+        0.08,
+        0.08,
+        1.48
+      ]
+    },
+    {
+      "model": "tobacco_low_service_branch",
+      "part": "ind_hanger_1_collision",
+      "center": [
+        -0.08000000000000007,
+        -11.9,
+        2.16
+      ],
+      "size": [
+        0.08,
+        0.08,
+        1.48
+      ]
+    },
+    {
+      "model": "tobacco_horizontal_duct",
+      "part": "ind_equipment_mount_collision",
+      "center": [
+        14.3,
+        -6.7,
+        0.9
+      ],
+      "size": [
+        0.22,
+        0.26,
+        1.8
+      ]
+    },
+    {
+      "model": "tobacco_horizontal_duct",
+      "part": "ind_lateral_duct_collision",
+      "center": [
+        0.0,
+        0.0,
+        1.525
+      ],
+      "size": [
+        0.72,
+        3.4,
+        0.25
+      ]
+    },
+    {
+      "model": "constraint_lower_service_furniture",
+      "part": "ind_left_service_cabinet_collision",
+      "center": [
+        -3.275,
+        -10.75,
+        0.65
+      ],
+      "size": [
+        2.45,
+        1.5,
+        1.3
+      ]
+    },
+    {
+      "model": "constraint_lower_service_furniture",
+      "part": "ind_right_service_cabinet_collision",
+      "center": [
+        0.275,
+        -10.75,
+        0.65
+      ],
+      "size": [
+        2.45,
+        1.5,
+        1.3
+      ]
+    },
+    {
+      "model": "constraint_lower_service_furniture",
+      "part": "ind_left_valve_plate_collision",
+      "center": [
+        -2.06,
+        -10.85,
+        1.08
+      ],
+      "size": [
+        0.04,
+        0.2,
+        0.2
+      ]
+    },
+    {
+      "model": "constraint_lower_service_furniture",
+      "part": "ind_under_tray_gauge_plate_collision",
+      "center": [
+        -2.65,
+        -11.49,
+        1.08
+      ],
+      "size": [
+        0.2,
+        0.04,
+        0.2
+      ]
+    },
+    {
+      "model": "constraint_duct_service_skid",
+      "part": "ind_instrument_cabinet_collision",
+      "center": [
+        14.1,
+        -3.875,
+        0.675
+      ],
+      "size": [
+        5.8,
+        0.55,
+        1.35
+      ]
+    },
+    {
+      "model": "constraint_duct_service_skid",
+      "part": "ind_lower_pipe_guard_collision",
+      "center": [
+        15.85,
+        -5.55,
+        0.4
+      ],
+      "size": [
+        2.5,
+        0.3,
+        0.8
+      ]
+    },
+    {
+      "model": "constraint_duct_service_skid",
+      "part": "ind_duct_gauge_plate_collision",
+      "center": [
+        14.65,
+        -4.13,
+        1.1
+      ],
+      "size": [
+        0.2,
+        0.04,
+        0.2
+      ]
+    },
+    {
+      "model": "constraint_duct_service_skid",
+      "part": "ind_upper_instrument_riser_collision",
+      "center": [
+        16.35,
+        -3.9,
+        1.48
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.5
+      ]
+    },
+    {
+      "model": "constraint_duct_service_skid",
+      "part": "ind_upper_instrument_plate_collision",
+      "center": [
+        16.35,
+        -4.13,
+        1.55
+      ],
+      "size": [
+        0.2,
+        0.04,
+        0.2
+      ]
+    },
+    {
+      "model": "constraint_upper_service_skid",
+      "part": "ind_service_skid_collision",
+      "center": [
+        -7.4,
+        3.6,
+        0.55
+      ],
+      "size": [
+        3.2,
+        0.7,
+        1.1
+      ]
+    },
+    {
+      "model": "constraint_upper_service_skid",
+      "part": "ind_low_gauge_plate_collision",
+      "center": [
+        -8.9,
+        3.97,
+        1.08
+      ],
+      "size": [
+        0.2,
+        0.04,
+        0.2
+      ]
+    },
+    {
+      "model": "constraint_upper_cable_crossing",
+      "part": "ind_suspended_body_collision",
+      "center": [
+        -8.9,
+        4.65,
+        1.46
+      ],
+      "size": [
+        0.45,
+        1.8,
+        0.24
+      ]
+    },
+    {
+      "model": "constraint_upper_cable_crossing",
+      "part": "ind_hanger_-1_collision",
+      "center": [
+        -8.9,
+        3.6300000000000003,
+        2.12
+      ],
+      "size": [
+        0.08,
+        0.08,
+        1.56
+      ]
+    },
+    {
+      "model": "constraint_upper_cable_crossing",
+      "part": "ind_hanger_1_collision",
+      "center": [
+        -8.9,
+        5.67,
+        2.12
+      ],
+      "size": [
+        0.08,
+        0.08,
+        1.56
+      ]
+    }
+  ],
+  "external_mesh_dependencies": [],
+  "generator": "scripts/worlds/build_factory_constraints.py",
+  "generator_sha256": "569d957b3bc5e80ebea6bb63f40eaf25e9ddc1641517d9c752902ef3f3f2f9ef",
+  "constraint_work_areas": [
+    {
+      "id": "lower_service",
+      "passage_width_m": 1.1,
+      "tray_bottom_m": 1.34,
+      "purpose": "valve and gauge inspection before and under the suspended tray; open rear service pocket"
+    },
+    {
+      "id": "duct_dogleg",
+      "passage_width_m": 1.25,
+      "duct_bottom_m": 1.4,
+      "purpose": "approach a low gauge under the duct, then restore the higher observation line"
+    },
+    {
+      "id": "upper_service",
+      "passage_width_m": 1.35,
+      "crossing_bottom_m": 1.34,
+      "purpose": "low skid gauge followed by a higher device panel; observation constraints change along the work aisle"
+    }
+  ],
+  "constraint_design_status": "engineering scene; preflight and path feasibility must be reported separately",
+  "inspection_observations": [
+    {
+      "id": "lower_valve",
+      "base_control": [
+        -1.5,
+        -10.85,
+        -1.5707963267948966
+      ],
+      "target": [
+        -2.04,
+        -10.85,
+        1.08
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "standoff_m": 0.45,
+      "patch_half_size_m": 0.05,
+      "base_region_half_width_m": [
+        0.0,
+        0.12
+      ],
+      "heading_tolerance_rad": 0.0,
+      "standoff_tolerance_m": 0.06,
+      "incidence_max_rad": 0.2
+    },
+    {
+      "id": "under_tray_gauge",
+      "base_control": [
+        -2.65,
+        -12.65,
+        3.141592653589793
+      ],
+      "target": [
+        -2.65,
+        -11.51,
+        1.08
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "standoff_m": 0.6,
+      "patch_half_size_m": 0.05,
+      "base_region_half_width_m": [
+        0.08,
+        0.15
+      ],
+      "heading_tolerance_rad": 0.05,
+      "standoff_tolerance_m": 0.06,
+      "incidence_max_rad": 0.2
+    },
+    {
+      "id": "lower_rear_panel",
+      "base_control": [
+        -5.9,
+        -11.4,
+        3.141592653589793
+      ],
+      "target": [
+        -6.3,
+        -12.37,
+        1.55
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "standoff_m": 0.7,
+      "patch_half_size_m": 0.05,
+      "base_region_half_width_m": [
+        0.15,
+        0.15
+      ],
+      "heading_tolerance_rad": 0.1,
+      "standoff_tolerance_m": 0.06,
+      "incidence_max_rad": 0.2
+    },
+    {
+      "id": "duct_low_gauge",
+      "base_control": [
+        14.3,
+        -4.8,
+        0.0
+      ],
+      "target": [
+        14.65,
+        -4.15,
+        1.1
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "standoff_m": 0.65,
+      "patch_half_size_m": 0.05,
+      "base_region_half_width_m": [
+        0.15,
+        0.15
+      ],
+      "heading_tolerance_rad": 0.1,
+      "standoff_tolerance_m": 0.06,
+      "incidence_max_rad": 0.2
+    },
+    {
+      "id": "duct_upper_instrument",
+      "base_control": [
+        16.0,
+        -4.8,
+        0.0
+      ],
+      "target": [
+        16.35,
+        -4.15,
+        1.55
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "standoff_m": 0.65,
+      "patch_half_size_m": 0.05,
+      "base_region_half_width_m": [
+        0.15,
+        0.15
+      ],
+      "heading_tolerance_rad": 0.1,
+      "standoff_tolerance_m": 0.06,
+      "incidence_max_rad": 0.2
+    },
+    {
+      "id": "upper_low_gauge",
+      "base_control": [
+        -9.25,
+        4.55,
+        0.0
+      ],
+      "target": [
+        -8.9,
+        3.99,
+        1.08
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "standoff_m": 0.56,
+      "patch_half_size_m": 0.05,
+      "base_region_half_width_m": [
+        0.15,
+        0.15
+      ],
+      "heading_tolerance_rad": 0.1,
+      "standoff_tolerance_m": 0.06,
+      "incidence_max_rad": 0.2
+    },
+    {
+      "id": "upper_device_panel",
+      "base_control": [
+        -7.35,
+        4.65,
+        0.0
+      ],
+      "target": [
+        -7.0,
+        5.3,
+        1.6
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "standoff_m": 0.65,
+      "patch_half_size_m": 0.05,
+      "base_region_half_width_m": [
+        0.15,
+        0.15
+      ],
+      "heading_tolerance_rad": 0.1,
+      "standoff_tolerance_m": 0.06,
+      "incidence_max_rad": 0.2
+    }
+  ],
+  "constraint_patrol_status": "task states checked; trajectories and execution checked separately",
+  "patrol_file_sha256": "48040e2096342efbf6ded93c8919dcf6631c9243e41596cb2e0c31ceeaad118c"
+}

@@ -13,11 +13,20 @@
 | [模型知识](robot_model.md) | 当前 URDF、坐标、关节、相机、姿态与世界资源 |
 | [配置知识](configuration.md) | 配置责任、源码快照、加载顺序、限速层级与硬编码限制 |
 | [结构设计](../../docs/architecture.md) | 模块边界、Task/Plan/Trajectory 契约及数据流 |
+| [几何误差标定账本](../../docs/geometry_margin_calibration.md) | S0-B原球表面差异保留；新增18个collision实体包络及C++环境下界，16种全关节状态、40对独立距离及63项专项通过，原padding表面保护已补。已加入声明状态集合的位移收紧并通过专项；实测辨识/保持/自碰撞预测待补，原点集和硬阈值未改 |
+| [烟草动力车间与完整巡检](../../docs/tobacco_factory_patrol.md) | 用户布局图相对重建、六过道有序巡检、三维管线/横突/悬梁和地图尺度修正；整路线实际状态见进度 |
+| [工业车间与场景泛化](../../docs/industrial_workshop_generalization.md) | 原s6四区工业几何升级、完整碰撞同步、冻结开发/留出套件与统一规划测试；实际结果及剩余范围见进度 |
+| [复杂世界、快速运动与移动采图](../../docs/complex_world_fast_capture.md) | 新开发世界、同步限速、独立C++采图、复现命令及逐项实测；完整高速第二段失败仍保留，不当作整任务完成 |
 | [碰撞配置](../../docs/robot_collision_configuration.md) | 三种碰撞表示、忽略对、接触参数和验证边界 |
+| [共同进度时标](../../docs/shared_progress_timing.md) | 七次共同进度的实际极值/单调时长推导与独立2050组检查；曲线机器人仍须公共验证，当前实际范围见进度 |
 | [算法来源](../../docs/provenance.md) | 锁定 REMANI、原版与物理适配的差别、patch 与许可 |
 | [第三章研究设计](../../docs/chapter3_research_design.md) | 第三章拟用同一边界的两模式配对结果估计联合失效，并在任务失约约束下优化切换时机。含原始文献、算例、采样和消融设计，第四章负责连续运动。当前为研究设计 |
-| [论文 Word 修订稿](../../docs/references/基于环境风险的移动机械臂自适应协同避障研究_初稿.docx) · [全文实验与程序实施计划](../../docs/chapter3_program_plan.md) | 当前论文以风险估计、时机决策、事件监督和运动反馈形成闭环；Markdown 初稿为前一阶段理论稿 |
-| [第三章正文初稿](../../docs/chapter3_draft.md) | 论文理论与方案。由联合失效概率界推导两个决策边界下的切换条件，配套采样与消融计划见研究设计报告 |
+| [第三、四章Word正文](../../docs/references/第三章与第四章_学位论文正文稿.docx) · [Markdown](../../docs/references/第三章与第四章_学位论文正文稿.md) · [PDF](../../docs/references/第三章与第四章_学位论文正文稿.pdf) | 最新两章方法正文，第三章7节、第四章6节。必要分析融入方法，无独立性质证明或求解章节。已按初稿格式合入[整篇Word](../../docs/references/基于环境风险的移动机械臂自适应协同避障研究_初稿.docx)，整篇117页、118项目录及99条文献；[合入前初稿](../../reports/thesis_merge_20261127_01/原初稿_合入前备份.docx)备份保留。其他章节原文未改，实验结果待后续验证 |
+| [第三至五章程序与仿真实验执行手册](../../docs/references/第三至五章_程序与仿真实验执行手册.md) | 依据最新正文和审查，按S0—S6组织基线/几何、固定A、集合辨识、转换预测、切换控制、规划消融及留出整任务；含源码落点、验收条件、六类场景、真实命令范围和原始数据要求。已开始S0，实际通过/未通过和剩余条件见当前进度；工具与命令不能替代新控制方法完成 |
+| [第三、四章研究闭合与仿真补齐](../../docs/references/第三四章_研究闭合与仿真补齐审查.md) | 最新源码与原始报告审查，六项理论条件、八项补齐任务、六类机制场景和实际开工顺序；指出夹具ODE与生产DART差异，未开展运行修改 |
+| [第三章完整理论文稿](../../docs/chapter3_draft.md) | 按学位论文行文整为7节，含风险裕度、集合辨识/滤波、安全转换预测与控制，必要条件随方法阐述。39式、16条来源；与references中的两章合并稿第三章同步 |
+| [第三章近期文献与方法依据](../../docs/chapter3_literature_basis.md) | 成熟算法选择、2024—2026相关研究与预印本版本、可借鉴内容和车臂转换证书的拟融合关系；不将文献效果作为本平台结果 |
+| [第三章最新理论主线](../../docs/chapter3_predictive_switching_design.md) | 按用户明确的环境表征、安全转换预测和切换控制三部分，设计混合预测反馈与证明链。理论主线已有完整Markdown推导稿，平台条件待标定与验证 |
 | [当前进度与方案](../current_work_progress.md) | 唯一动态进度账本；顶部快照、当前方案、每次改动及实际效果 |
 | [协作规则](../collaboration.md) | 分工、文件归属、共享资源、集成和交接格式 |
 
@@ -33,7 +42,7 @@
 | 完整世界、公共验证、时间映射、执行和巡检 | `src/runtime/risk_mm_runtime` |
 | C++ GUI、仿真驱动、launch 和参数 | `src/mm_bringup` |
 | ROS 消息与服务 | `src/common/risk_mm_interfaces` |
-| 唯一缩回配置与已有研究内核 | `src/rangermini_moveit_config`、`src/risk_mm`；完整在线 ARM_FIRST 未完成 |
+| 唯一缩回配置与已有研究内核 | `src/rangermini_moveit_config`、`src/risk_mm`；新正式A在`risk_mm_runtime/src/arm_first.cpp`，实测范围见进度 |
 | 验收入口、原始报告 | `scripts/validation`、`reports` |
 
 实际 COUPLED 数据流：GUI/服务 → 运行层冻结 Task/模型/地图/限速 → REMANI 候选 → 明确配置的时间处理与公共验证 → 执行器 → 同一 Gazebo 驱动适配器 → 实测反馈。规划器不直接控制机器人，GUI 不代替验证器判断可执行性。
@@ -43,6 +52,8 @@
 | 接口 | 作用与边界 |
 | --- | --- |
 | `/coupled/plan`，PlanCoupled | 九维目标＋任务/模型/地图身份＋三项速度；接受请求后仍需生成和验证候选 |
+| `/arm_first/plan`与`/arm_first/execute` | 显式固定A两阶段任务，与C共享驱动/所有权，唯一stow；当前从实测停稳状态接入 |
+| `/arm_first/status`，CoupledStatus | A阶段/身份/候选/验证/实际开始与完成；通用`/coupled/status`也发布当前选定模式 |
 | `/coupled/execute`，ExecutePlan | 执行同编号的有效已验证单目标，重新检查环境、实测起态和执行所有权 |
 | `/coupled/start_patrol`，StartPatrol | 从实测起态启动配置的巡检任务，后续自动规划/验证/执行；实际验收范围见进度 |
 | `/simulation/stop`，Trigger | 保持运动、作废待执行代号；不等同退出进程 |
@@ -69,3 +80,11 @@
 RViz显示接口：Gazebo的独立C++ `inspection_visualization` 将实际规划ESDF、世界、已验证Path和实测里程计展示为 `/inspection/global_costmap`、`local_costmap`、`validated_route`、`active_path`、`measured_path` 及marker话题。它是只读显示层；地图归一化与话题含义见[配置知识](configuration.md#rviz巡检显示层)。
 
 静态链接构建事实（DEV-32）：REMANI/运行库默认.a，修改库必须串行重建并安装包括mm_bringup在内的消费者；仅重建coupled_probe不更新simulation_runtime。start_gazebo --check-build只检查、不启动/停止服务；正常启动也检查CMake实际.a依赖与ELF Build ID/时间关系，将库SHA记入code_identity。缺少build证据或库更新但前端未重链拒绝启动。配置一致和源/ELF各自快照不能替代链接一致。
+
+- [完整静态场景近场距离精化](../../docs/static_equipment_refinement.md)：已知几何条件、网格接受集合变化、未知拒绝及独立检查范围。
+
+- [论文方法与程序仿真对应及后续实施方案](../../docs/references/论文方法与程序仿真对应及后续实施方案.md)：两章逐节实现核对、理论与代码几何表示差异、控制器计算条件、实验职责及上下文恢复。
+
+- [实测同基座臂姿几何对照](../../scripts/validation/audit_patrol_arm_geometry.py)：从完成任务中按固定ROS-time bin取移动帧，保留实测根姿态/轮态及完整库身份；不测试固定臂其他路径，不作连续安全或实测速率保证。
+
+- C++响应辨识与条件预测计算：`risk_mm_runtime/response_model.hpp`及`response_identification`，验证入口`test_response_identification.py`。区分经验留出覆盖、顺序参数集合一致性、保持判据与完整第三章控制器；实际范围见当前进度。

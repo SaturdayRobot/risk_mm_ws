@@ -11,7 +11,7 @@ struct PatrolState {
   size_t planned{0},visited{0},total{0},planning_stops{0};
   double last_planning_ms{0};
 };
-// One validated segment ahead. Planning runs independently of the actuator;
+// At most two validated segments ahead. Planning runs independently of the actuator;
 // the executor changes segments at a common p/v/a boundary without a stop.
 class Patrol {
   struct Result {

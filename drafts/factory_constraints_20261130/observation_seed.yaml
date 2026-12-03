@@ -1,0 +1,12 @@
+world_file: /home/ubuntu/risk_mm_ws/src/mm_bringup/worlds/s8_factory_hall_v1.world
+world_metadata_file: /home/ubuntu/risk_mm_ws/src/mm_bringup/worlds/s8_factory_hall_v1.json
+robot_urdf_file: /home/ubuntu/risk_mm_ws/src/description/rangermini_description/urdf/rangermini_xarm6.urdf
+robot_srdf_file: /home/ubuntu/risk_mm_ws/src/rangermini_moveit_config/config/rangermini_xarm6.srdf
+seed_arm: [0.0, -0.56, -1.02, -0.13249348115, -1.50566988238, -1.25102699388]
+probes:
+- id: display
+  base_model: [0.0, -3.4, 0.0]
+  arm: [0.0, -0.56, -1.02, -0.13249348115, -1.50566988238, -1.25102699388]
+- id: stow
+  base_model: [0.0, -3.4, 0.0]
+  arm: [0.0, -0.76, -1.62, -0.06, 1.11, 0.02]

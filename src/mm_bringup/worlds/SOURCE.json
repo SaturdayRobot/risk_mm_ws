@@ -16,5 +16,12 @@
       "local": "src/mm_bringup/worlds/s6_factory_inspection_v1_layout.png",
       "sha256": "609dbb6e098a864a2ce316af763ded95a37cd0249ab46af10f6590cd29e97a81"
     }
-  ]
+  ],
+  "local_revision": {
+    "version": "factory_inspection_v1.1_industrial",
+    "world_sha256": "a49a33a47ad503e2dc60871b26ee98f968ee7aa66d9afbd5df13ee2fa5887945",
+    "parent_world_sha256": "14afd312fd0c3f870eb5829357d349eccee3f273721fb382476627fea6632d48",
+    "generator": "scripts/worlds/upgrade_factory.py",
+    "asset_policy": "missing external warehouse visuals replaced with local composite primitives; original copy records retained"
+  }
 }

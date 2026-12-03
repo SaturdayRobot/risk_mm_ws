@@ -228,7 +228,7 @@ namespace remani_planner{
           // std::cout << "q_near_1: " << q_near_1->node_state << std::endl;
           // std::cout << "q_new_1: " << q_new_1->node_state << std::endl;
           // int temp_test = 0;
-          while( !((q_new->state - q_new_1->state).norm() < 1.0e-2 && fabs(q_new->yaw - q_new_1->yaw) < 1.0e-2) ){
+          while( !((q_new->state - q_new_1->state).norm() < 1.0e-2 && std::abs(std::remainder(q_new->yaw - q_new_1->yaw,2*M_PI)) < 1.0e-2) ){
             q_new_2 = steer(q_new_1, q_new->state, q_new->yaw, time_resolution_);
             // std::cout << "q_new_1: " << q_new_1->state.transpose() << " " << q_new_1->yaw << std::endl;
             // std::cout << "q_new: " << q_new->state.transpose() << " " << q_new->yaw << std::endl;
@@ -282,6 +282,7 @@ namespace remani_planner{
         }
       }
     }
+    RCLCPP_INFO(rclcpp::get_logger("remani"), "coupled_repair found=%d roots=%d/%d loops=%d nodes=%zu wall_ms=%.3f", have_path_,start_num,end_num,loop,node_pool_.size(),(rclcpp::Clock(RCL_STEADY_TIME).now()-time_1).seconds()*1000.);
     int count_1_posi = 0, count_1_negi = 0, count_2_posi = 0, count_2_negi = 0;
     for(auto it = node_pool_.begin(); it != node_pool_.end(); ++it){
       if(it->second->children.size() == 0 && it->second->node_state == PathNodeRRT::IN_TREE && it->second->singul == 1){
@@ -391,7 +392,7 @@ namespace remani_planner{
     for(auto it = node_pool_.begin(); it != node_pool_.end(); ++it){
       node = it->second;
       if((flag && node->node_state == PathNodeRRT::NODE_STATE::IN_TREE) || (!flag && node->node_state == PathNodeRRT::NODE_STATE::IN_ANTI_TREE)){
-        if(((fabs(yaw - node->yaw) > 1.0e-2) || ((s - node->state).norm() > 1.0e-2)) && estimateHeuristic(s, yaw, node->state, node->yaw) < min_dis){
+        if(((std::abs(std::remainder(yaw - node->yaw,2*M_PI)) > 1.0e-2) || ((s - node->state).norm() > 1.0e-2)) && estimateHeuristic(s, yaw, node->state, node->yaw) < min_dis){
           min_dis = estimateHeuristic(s, yaw, node->state, node->yaw);
           q_near = node;
         }
@@ -652,7 +653,7 @@ namespace remani_planner{
     // for(int i = 0; i < manipulator_dof_; ++i){
     //   ret += calAngleErr(s1(mobile_base_dof_ + i), s2(mobile_base_dof_ + i));
     // }
-    ret += sqrt((s1 - s2).squaredNorm() + (yaw1 - yaw2) * (yaw1 - yaw2));
+    ret += sqrt((s1 - s2).squaredNorm() + std::pow(std::remainder(yaw1-yaw2,2*M_PI),2));
     // ret = (s1-s2).norm();
     return ret;
   }
@@ -667,9 +668,9 @@ namespace remani_planner{
     for(int i = 0; i < traj_dim_; ++i){
       k = round(s(i) * 100.0);
       string s(std::to_string(k));
-      ret += s;
+      ret += s + ":";
     }
-    ret += std::to_string(round(yaw * 100.0));
+    ret += std::to_string(round(std::remainder(yaw,2*M_PI) * 100.0));
     return ret;
   }
   
@@ -743,12 +744,10 @@ namespace remani_planner{
     // std::cout << "end radius: " << sample_end_radius_ << std::endl;
     // std::cout << "c min: " << c_min_ << std::endl;
 
-    for(int i = 0; i < start_num; ++i)
-      for(int j = 0; j < end_num; ++j)
-        for(int k = 0; k < mobile_base_dof_; ++k){
-          max_size_[k] = max(start_pt_list[i][k] + fabs(end_pt_list[j][k] - start_pt_list[i][k]) + 20.0, max_size_[k]);
-          min_size_[k] = min(start_pt_list[i][k] - fabs(end_pt_list[j][k] - start_pt_list[i][k]) - 20.0, min_size_[k]);
-        }
+    const auto bounds=mm_config_->baseSamplingBounds();
+    for(int k=0;k<mobile_base_dof_;++k){
+      min_size_[k]=bounds.first[k];max_size_[k]=bounds.second[k];
+    }
   }
 
   double RrtPlanning::calAngleErr(double angle1, double angle2){
@@ -821,7 +820,7 @@ namespace remani_planner{
     int check_num_theta = ceil(max_delta_theta / 0.01);
     int piece_num_temp = std::max(check_num_car, check_num_theta);
     piece_num_temp = std::max(piece_num_temp, 10);
-    for(int i = 0; i < piece_num_temp; ++i){
+    for(int i = 0; i <= piece_num_temp; ++i){
       double temp_i = (double)i / (double)piece_num_temp;
       dubins_curve_->interpolate(from(), to(), temp_i, s());// 获得对应长度的中间点
       reals = s.reals();
@@ -935,11 +934,16 @@ namespace remani_planner{
         from[0] = node->parent->state[0]; from[1] = node->parent->state[1]; from[2] = node->parent->yaw;
         to[0] = node->state[0]; to[1] = node->state[1]; to[2] = node->yaw;
 
+        const int direction=node->singul;
+        if(direction==-1){
+          from[2]=std::remainder(from[2]+M_PI,2*M_PI);
+          to[2]=std::remainder(to[2]+M_PI,2*M_PI);
+        }
         for(int i = 1; i < rel; ++i){
           dubins_curve_->interpolate(from(), to(), (double)i / rel, s());
           temp_state.tail(manipulator_dof_) = temp->state.tail(manipulator_dof_) + (node->state.tail(manipulator_dof_) - temp->state.tail(manipulator_dof_)) * (double)i / (double)rel;
           temp_state[0] = s[0]; temp_state[1] = s[1];
-          if(node->singul == 1)
+          if(direction == 1)
             temp_yaw = s[2];
           else{
             temp_yaw = s[2] + M_PI;
@@ -983,6 +987,11 @@ namespace remani_planner{
     reverse(yaw_list.begin(), yaw_list.end());
     reverse(t_list.begin(), t_list.end());
     return true;
+  }
+
+  void RrtPlanning::setTurningRadius(double radius){
+    if(!std::isfinite(radius) || radius<=0.)throw std::invalid_argument("turning radius must be positive");
+    dubins_curve_=std::make_shared<ompl::base::DubinsStateSpace>(radius);
   }
 
   double RrtPlanning::getTime(PathNodeRRTPtr &pre_node, PathNodeRRTPtr &cur_node){
@@ -1092,7 +1101,9 @@ namespace remani_planner{
     nh->get_parameter_or("mm.manipulator_dof", manipulator_dof_, -1);
     nh->get_parameter_or("mm.manipulator_thickness", mani_thickness_, 0.1);
 
-    dubins_curve_ = std::make_shared<ompl::base::DubinsStateSpace>(0.1);
+    double turning_radius;
+    nh->get_parameter_or("search.min_turning_radius",turning_radius,0.1);
+    setTurningRadius(turning_radius);
     traj_dim_ = mobile_base_dof_ + manipulator_dof_;
 
     for(int i = 0; i < mobile_base_dof_; ++i){

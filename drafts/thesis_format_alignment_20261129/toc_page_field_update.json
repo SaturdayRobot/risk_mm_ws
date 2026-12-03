@@ -1,0 +1,65 @@
+{
+  "docx": "docs/references/基于环境风险的移动机械臂自适应协同避障研究_格式对齐版.docx",
+  "rendered_pdf_text": "drafts/thesis_format_alignment_20261129/formatted_v2_all.txt",
+  "page_count": 108,
+  "toc_pagenumber_fields_updated": 118,
+  "front_matter_roman_start": [
+    {
+      "title": "摘要",
+      "physical_pdf_page": 7,
+      "displayed_page": "VI",
+      "old_cached_page": "6"
+    },
+    {
+      "title": "Abstract",
+      "physical_pdf_page": 8,
+      "displayed_page": "VII",
+      "old_cached_page": "7"
+    },
+    {
+      "title": "主要符号与缩略语",
+      "physical_pdf_page": 9,
+      "displayed_page": "VIII",
+      "old_cached_page": "8"
+    }
+  ],
+  "body_start": {
+    "title": "第1章 绪论",
+    "physical_pdf_page": 11,
+    "displayed_page": "1",
+    "old_cached_page": "10"
+  },
+  "last_toc_entries": [
+    {
+      "title": "附录A 模型约定与复现版本登记",
+      "physical_pdf_page": 103,
+      "displayed_page": "93",
+      "old_cached_page": "112"
+    },
+    {
+      "title": "附录B 公式与实现核查",
+      "physical_pdf_page": 105,
+      "displayed_page": "95",
+      "old_cached_page": "114"
+    },
+    {
+      "title": "附录C 待补图表与实验数据字段",
+      "physical_pdf_page": 106,
+      "displayed_page": "96",
+      "old_cached_page": "115"
+    },
+    {
+      "title": "致谢",
+      "physical_pdf_page": 107,
+      "displayed_page": "97",
+      "old_cached_page": "116"
+    },
+    {
+      "title": "攻读学位期间的研究成果",
+      "physical_pdf_page": 108,
+      "displayed_page": "98",
+      "old_cached_page": "117"
+    }
+  ],
+  "unmatched": []
+}

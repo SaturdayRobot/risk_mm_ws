@@ -94,6 +94,10 @@ TransformedBox transformedBox(const Eigen::Vector3d &minimum, const Eigen::Vecto
   return {center-extent,center+extent};
 }
 }
+bool MMConfig::skipBaseArmPair(int arm_link,int body_point) const {
+  return arm_link<=1 && body_index_->owners.at(body_point)==1.;
+}
+
 std::vector<Eigen::Vector3d> MMConfig::baseNeighbors(const Eigen::Vector3d &point,double radius,int arm_link,bool sorted) const {
   if (body_index_->outside(point,radius)) return {};
   std::vector<int> indices;std::vector<float> squared;
@@ -101,7 +105,7 @@ std::vector<Eigen::Vector3d> MMConfig::baseNeighbors(const Eigen::Vector3d &poin
   else indices=body_index_->unsortedNeighbors(point,radius+1e-5);
   std::vector<Eigen::Vector3d> result;result.reserve(indices.size());
   for(int index:indices) {
-    if(arm_link<=1 && body_index_->owners[index]==1.0)continue;
+    if(skipBaseArmPair(arm_link,index))continue;
     if ((base_collision_points_[index] - point).squaredNorm() < radius * radius)
       result.push_back(base_collision_points_[index]);
   }
@@ -142,6 +146,10 @@ void MMConfig::setParam(rclcpp::Node::SharedPtr &nh,
 }
 
 void MMConfig::setParam(rclcpp::Node::SharedPtr &nh) {
+  // A refiner is bound to one complete scene snapshot; reconfiguration must
+  // never carry a prior world's distance provider into a new map.
+  equipment_distance_={};refinement_queries_=0;refinement_clearances_=0;
+  arm_refinement_queries_=0;arm_refinement_clearances_=0;
   node_=nh;
 
   nh->get_parameter_or("mm.mobile_base_dof", mobile_base_dof_, 2);
@@ -480,6 +488,14 @@ bool MMConfig::checkCarObsCollision(Eigen::Vector3d car_state, bool precise,
     } else {
       dist = grid_map_->getDistance(car_pts[i]);
     }
+    if(dist<safe_dist && equipment_distance_) {
+      ++refinement_queries_;
+      const auto exact=equipment_distance_(car_pts[i],safe_dist);
+      if(exact && std::isfinite(*exact)) {
+        dist=*exact;
+        if(dist>=safe_dist)++refinement_clearances_;
+      }
+    }
     if (dist < min_dist_any) {
       min_dist_any = dist;
       min_pt = car_pts[i];
@@ -541,6 +557,14 @@ bool MMConfig::checkManiObsCollision(Eigen::Vector3d car_state,
         return true;
       }
       dist = grid_map_->getPreciseDistance(pt_on_link);
+      if(dist<safe_dist && equipment_distance_) {
+        ++arm_refinement_queries_;
+        const auto exact=equipment_distance_(pt_on_link,safe_dist);
+        if(exact && std::isfinite(*exact)) {
+          dist=*exact;
+          if(dist>=safe_dist)++arm_refinement_clearances_;
+        }
+      }
       // dist = grid_map_->getDistance(pt_on_link);
       if (dist < safe_dist) {
         if(record)sphere_occ_.points.push_back(pt);
@@ -575,7 +599,7 @@ bool MMConfig::planningSelfCollision(const Eigen::VectorXd &q,int *collision_typ
       for(const auto &local:source.exact_points) {
         const Eigen::Vector3d point=current.topLeftCorner<3,3>()*local+current.topRightCorner<3,1>();
         if(body_index_->anyWithin(0,point,body_limit*body_limit,
-             [&](int b){return a>1||body_index_->owners[b]!=1.;})) {
+             [&](int b){return !skipBaseArmPair(a,b);})) {
           if(collision_type)*collision_type=2;
           return true;
         }

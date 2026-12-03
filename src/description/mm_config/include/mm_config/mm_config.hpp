@@ -2,10 +2,15 @@
 #define _MM_CONFIG_HPP_
 
 #include <cmath>
+#include <functional>
+#include <optional>
+#include <atomic>
 #include <Eigen/Eigen>
 #include "mm_utils/ros2_utils.hpp"
 #include <memory>
 #include <string>
+#include <stdexcept>
+#include <utility>
 #include <visualization_msgs/msg/marker.hpp>
 #include <visualization_msgs/msg/marker_array.hpp>
 #include "plan_env/grid_map.h"
@@ -18,6 +23,17 @@ namespace remani_planner
 
     
     public:
+        using EquipmentDistance = std::function<std::optional<double>(const Eigen::Vector3d &,double)>;
+        void setEquipmentDistanceRefinement(EquipmentDistance distance) {
+            equipment_distance_=std::move(distance);refinement_queries_=0;refinement_clearances_=0;
+            arm_refinement_queries_=0;arm_refinement_clearances_=0;
+        }
+        std::pair<unsigned long,unsigned long> equipmentRefinementCounts() const {
+            return {refinement_queries_.load(),refinement_clearances_.load()};
+        }
+        std::pair<unsigned long,unsigned long> armEquipmentRefinementCounts() const {
+            return {arm_refinement_queries_.load(),arm_refinement_clearances_.load()};
+        }
         MMConfig() {}
         ~MMConfig() {}
 
@@ -27,6 +43,13 @@ namespace remani_planner
 
         int getBaseDof() const {
             return mobile_base_dof_;
+        }
+
+        std::pair<Eigen::Vector2d,Eigen::Vector2d> baseSamplingBounds() const {
+            Eigen::Vector3d origin,size;grid_map_->getRegion(origin,size);
+            if(!origin.allFinite() || !size.allFinite() || (size.head(2).array()<=0.).any())
+                throw std::runtime_error("invalid scene sampling bounds");
+            return {origin.head(2),(origin+size).head(2)};
         }
 
         double getBaseWheelBase() const {
@@ -47,6 +70,7 @@ namespace remani_planner
         // selects the base. No SRDF/owner exclusions alter the source objective.
         std::vector<int> collisionCostNeighbors(int link,const Eigen::Vector3d &point,double radius) const;
         bool collisionCostBoxClear(int link,const Eigen::Matrix4d &transform,double threshold,double floor) const;
+        bool skipBaseArmPair(int arm_link,int body_point) const;
         bool hasSelfCollisionPair(int a, int b) const { return active_self_link_pairs_[a][b]; }
         bool hasSelfCollisionPointPair(int a, int point, int b) const {
             return active_owner_link_pairs_[collision_owners_.at(a).at(point)][b];
@@ -112,6 +136,9 @@ namespace remani_planner
     private:
         std::vector<Eigen::Vector3d> color_set_;
         std::shared_ptr<GridMap> grid_map_;
+        EquipmentDistance equipment_distance_;
+        std::atomic<unsigned long> arm_refinement_queries_{0},arm_refinement_clearances_{0};
+        std::atomic<unsigned long> refinement_queries_{0},refinement_clearances_{0};
         struct BodyIndex;
         std::shared_ptr<BodyIndex> body_index_;
         std::vector<std::shared_ptr<BodyIndex>> arm_indices_;

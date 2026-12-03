@@ -1,0 +1,3851 @@
+angle_unit: rad
+forward_only: true
+goals:
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 12
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_0
+  label: 01 bottom_entry_inspect
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -2
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_1
+  label: 02 bottom_link_inspect
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -18
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_2
+  label: 03 bottom_aux_inspect
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -11
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_3
+  label: 04 row4_west_approach
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -22.1
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_4
+  label: 05 row4_gap_1
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -16
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_5
+  label: 06 row4_gap_2
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -10.2
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_6
+  label: 07 row4_gap_3
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -3.35
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_7
+  label: 08 row4_gap_4
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 6.6
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_8
+  label: 09 row4_gap_5
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 18
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_9
+  label: 10 row4_gap_6
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 27
+  - -10.3
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_10
+  label: 11 row4_east_transfer
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 27
+  - -3.4
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_11
+  label: 12 row3_east_approach
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 16.6
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_12
+  label: 13 row3_gap_1
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - 6.6
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_13
+  label: 14 row3_gap_2
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -3.35
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_14
+  label: 15 row3_gap_3
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -10.35
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_15
+  label: 16 row3_gap_4
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -15.65
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_16
+  label: 17 row3_gap_5
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -22.35
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_17
+  label: 18 row3_gap_6
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -3.4
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_18
+  label: 19 row3_west_transfer
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - 3.4
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_19
+  label: 20 row2_west_approach
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -22
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_20
+  label: 21 row2_gap_1
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -16
+  - 6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_21
+  label: 22 row2_gap_2
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -10
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_22
+  label: 23 row2_gap_3
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 2
+  - 6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_23
+  label: 24 row2_gap_4
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 14
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_24
+  label: 25 row2_gap_5
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 27
+  - 10.2
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_25
+  label: 26 row2_east_transfer
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 27
+  - 17.3
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_26
+  label: 27 row1_east_approach
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 19
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_27
+  label: 28 row1_gap_1
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - 11.4
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_28
+  label: 29 row1_gap_2
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 5.4
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_29
+  label: 30 row1_gap_3
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -0.85
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_30
+  label: 31 row1_gap_4
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -7.3
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_31
+  label: 32 row1_gap_5
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -14.5
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_32
+  label: 33 row1_gap_6
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -22
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_33
+  label: 34 row1_gap_7
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - 10.2
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_34
+  label: 35 west_return_upper
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -27
+  - -2
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_35
+  label: 36 west_return_middle
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -10.3
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_36
+  label: 37 west_return_lower
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_37
+  label: 38 exit_turn
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -12
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_38
+  label: 39 return_bottom_west
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 2
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_39
+  label: 40 return_bottom_middle
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 16
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_40
+  label: 41 return_bottom_east
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 24
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_41
+  label: 42 entry_return_approach
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 12
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_42
+  label: 01 bottom_entry_inspect
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -2
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_43
+  label: 02 bottom_link_inspect
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -18
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_44
+  label: 03 bottom_aux_inspect
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -11
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_45
+  label: 04 row4_west_approach
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -22.1
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_46
+  label: 05 row4_gap_1
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -16
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_47
+  label: 06 row4_gap_2
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -10.2
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_48
+  label: 07 row4_gap_3
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -3.35
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_49
+  label: 08 row4_gap_4
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 6.6
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_50
+  label: 09 row4_gap_5
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 18
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_51
+  label: 10 row4_gap_6
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 27
+  - -10.3
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_52
+  label: 11 row4_east_transfer
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 27
+  - -3.4
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_53
+  label: 12 row3_east_approach
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 16.6
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_54
+  label: 13 row3_gap_1
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - 6.6
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_55
+  label: 14 row3_gap_2
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -3.35
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_56
+  label: 15 row3_gap_3
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -10.35
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_57
+  label: 16 row3_gap_4
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -15.65
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_58
+  label: 17 row3_gap_5
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -22.35
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_59
+  label: 18 row3_gap_6
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -3.4
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_60
+  label: 19 row3_west_transfer
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - 3.4
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_61
+  label: 20 row2_west_approach
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -22
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_62
+  label: 21 row2_gap_1
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -16
+  - 6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_63
+  label: 22 row2_gap_2
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -10
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_64
+  label: 23 row2_gap_3
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 2
+  - 6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_65
+  label: 24 row2_gap_4
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 14
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_66
+  label: 25 row2_gap_5
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 27
+  - 10.2
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_67
+  label: 26 row2_east_transfer
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 27
+  - 17.3
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_68
+  label: 27 row1_east_approach
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 19
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_69
+  label: 28 row1_gap_1
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - 11.4
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_70
+  label: 29 row1_gap_2
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 5.4
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_71
+  label: 30 row1_gap_3
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -0.85
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_72
+  label: 31 row1_gap_4
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -7.3
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_73
+  label: 32 row1_gap_5
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -14.5
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_74
+  label: 33 row1_gap_6
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -22
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_75
+  label: 34 row1_gap_7
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - 10.2
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_76
+  label: 35 west_return_upper
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -27
+  - -2
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_77
+  label: 36 west_return_middle
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -10.3
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_78
+  label: 37 west_return_lower
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_79
+  label: 38 exit_turn
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -12
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_80
+  label: 39 return_bottom_west
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 2
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_81
+  label: 40 return_bottom_middle
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 16
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_82
+  label: 41 return_bottom_east
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 24
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_83
+  label: 42 entry_return_approach
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 12
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_84
+  label: 01 bottom_entry_inspect
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -2
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_85
+  label: 02 bottom_link_inspect
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -18
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_86
+  label: 03 bottom_aux_inspect
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -11
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_87
+  label: 04 row4_west_approach
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -22.1
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_88
+  label: 05 row4_gap_1
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -16
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_89
+  label: 06 row4_gap_2
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -10.2
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_90
+  label: 07 row4_gap_3
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -3.35
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_91
+  label: 08 row4_gap_4
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 6.6
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_92
+  label: 09 row4_gap_5
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 18
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_93
+  label: 10 row4_gap_6
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 27
+  - -10.3
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_94
+  label: 11 row4_east_transfer
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 27
+  - -3.4
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_95
+  label: 12 row3_east_approach
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 16.6
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_96
+  label: 13 row3_gap_1
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - 6.6
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_97
+  label: 14 row3_gap_2
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -3.35
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_98
+  label: 15 row3_gap_3
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -10.35
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_99
+  label: 16 row3_gap_4
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -15.65
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_100
+  label: 17 row3_gap_5
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -22.35
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_101
+  label: 18 row3_gap_6
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -3.4
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_102
+  label: 19 row3_west_transfer
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - 3.4
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_103
+  label: 20 row2_west_approach
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -22
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_104
+  label: 21 row2_gap_1
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -16
+  - 6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_105
+  label: 22 row2_gap_2
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -10
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_106
+  label: 23 row2_gap_3
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 2
+  - 6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_107
+  label: 24 row2_gap_4
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 14
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_108
+  label: 25 row2_gap_5
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 27
+  - 10.2
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_109
+  label: 26 row2_east_transfer
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 27
+  - 17.3
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_110
+  label: 27 row1_east_approach
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 19
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_111
+  label: 28 row1_gap_1
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - 11.4
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_112
+  label: 29 row1_gap_2
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 5.4
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_113
+  label: 30 row1_gap_3
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -0.85
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_114
+  label: 31 row1_gap_4
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -7.3
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_115
+  label: 32 row1_gap_5
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -14.5
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_116
+  label: 33 row1_gap_6
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -22
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_117
+  label: 34 row1_gap_7
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - 10.2
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_118
+  label: 35 west_return_upper
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -27
+  - -2
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_119
+  label: 36 west_return_middle
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -10.3
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_120
+  label: 37 west_return_lower
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_121
+  label: 38 exit_turn
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -12
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_122
+  label: 39 return_bottom_west
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 2
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_123
+  label: 40 return_bottom_middle
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 16
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_124
+  label: 41 return_bottom_east
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 24
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_125
+  label: 42 entry_return_approach
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 12
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_126
+  label: 01 bottom_entry_inspect
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -2
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_127
+  label: 02 bottom_link_inspect
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -18
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_128
+  label: 03 bottom_aux_inspect
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -11
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_129
+  label: 04 row4_west_approach
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -22.1
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_130
+  label: 05 row4_gap_1
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -16
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_131
+  label: 06 row4_gap_2
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -10.2
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_132
+  label: 07 row4_gap_3
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -3.35
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_133
+  label: 08 row4_gap_4
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 6.6
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_134
+  label: 09 row4_gap_5
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 18
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_135
+  label: 10 row4_gap_6
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 27
+  - -10.3
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_136
+  label: 11 row4_east_transfer
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 27
+  - -3.4
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_137
+  label: 12 row3_east_approach
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 16.6
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_138
+  label: 13 row3_gap_1
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - 6.6
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_139
+  label: 14 row3_gap_2
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -3.35
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_140
+  label: 15 row3_gap_3
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -10.35
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_141
+  label: 16 row3_gap_4
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -15.65
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_142
+  label: 17 row3_gap_5
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -22.35
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_143
+  label: 18 row3_gap_6
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -3.4
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_144
+  label: 19 row3_west_transfer
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - 3.4
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_145
+  label: 20 row2_west_approach
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -22
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_146
+  label: 21 row2_gap_1
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -16
+  - 6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_147
+  label: 22 row2_gap_2
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -10
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_148
+  label: 23 row2_gap_3
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 2
+  - 6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_149
+  label: 24 row2_gap_4
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 14
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_150
+  label: 25 row2_gap_5
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 27
+  - 10.2
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_151
+  label: 26 row2_east_transfer
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 27
+  - 17.3
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_152
+  label: 27 row1_east_approach
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 19
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_153
+  label: 28 row1_gap_1
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - 11.4
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_154
+  label: 29 row1_gap_2
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 5.4
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_155
+  label: 30 row1_gap_3
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -0.85
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_156
+  label: 31 row1_gap_4
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -7.3
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_157
+  label: 32 row1_gap_5
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -14.5
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_158
+  label: 33 row1_gap_6
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -22
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_159
+  label: 34 row1_gap_7
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - 10.2
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_160
+  label: 35 west_return_upper
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -27
+  - -2
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_161
+  label: 36 west_return_middle
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -10.3
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_162
+  label: 37 west_return_lower
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_163
+  label: 38 exit_turn
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -12
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_164
+  label: 39 return_bottom_west
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 2
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_165
+  label: 40 return_bottom_middle
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 16
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_166
+  label: 41 return_bottom_east
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 24
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_167
+  label: 42 entry_return_approach
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 12
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_168
+  label: 01 bottom_entry_inspect
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -2
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_169
+  label: 02 bottom_link_inspect
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -18
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_170
+  label: 03 bottom_aux_inspect
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -11
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_171
+  label: 04 row4_west_approach
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -22.1
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_172
+  label: 05 row4_gap_1
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -16
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_173
+  label: 06 row4_gap_2
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -10.2
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_174
+  label: 07 row4_gap_3
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -3.35
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_175
+  label: 08 row4_gap_4
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 6.6
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_176
+  label: 09 row4_gap_5
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 18
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_177
+  label: 10 row4_gap_6
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 27
+  - -10.3
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_178
+  label: 11 row4_east_transfer
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 27
+  - -3.4
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_179
+  label: 12 row3_east_approach
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 16.6
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_180
+  label: 13 row3_gap_1
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - 6.6
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_181
+  label: 14 row3_gap_2
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -3.35
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_182
+  label: 15 row3_gap_3
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -10.35
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_183
+  label: 16 row3_gap_4
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -15.65
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_184
+  label: 17 row3_gap_5
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -22.35
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_185
+  label: 18 row3_gap_6
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -3.4
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_186
+  label: 19 row3_west_transfer
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - 3.4
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_187
+  label: 20 row2_west_approach
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -22
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_188
+  label: 21 row2_gap_1
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -16
+  - 6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_189
+  label: 22 row2_gap_2
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -10
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_190
+  label: 23 row2_gap_3
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 2
+  - 6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_191
+  label: 24 row2_gap_4
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 14
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_192
+  label: 25 row2_gap_5
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 27
+  - 10.2
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_193
+  label: 26 row2_east_transfer
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 27
+  - 17.3
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_194
+  label: 27 row1_east_approach
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 19
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_195
+  label: 28 row1_gap_1
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - 11.4
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_196
+  label: 29 row1_gap_2
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 5.4
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_197
+  label: 30 row1_gap_3
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -0.85
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_198
+  label: 31 row1_gap_4
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -7.3
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_199
+  label: 32 row1_gap_5
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -14.5
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_200
+  label: 33 row1_gap_6
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -22
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_201
+  label: 34 row1_gap_7
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - 10.2
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_202
+  label: 35 west_return_upper
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -27
+  - -2
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_203
+  label: 36 west_return_middle
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -10.3
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_204
+  label: 37 west_return_lower
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_205
+  label: 38 exit_turn
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -12
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_206
+  label: 39 return_bottom_west
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 2
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_207
+  label: 40 return_bottom_middle
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 16
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_208
+  label: 41 return_bottom_east
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 24
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_209
+  label: 42 entry_return_approach
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 12
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_210
+  label: 01 bottom_entry_inspect
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -2
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_211
+  label: 02 bottom_link_inspect
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -18
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_212
+  label: 03 bottom_aux_inspect
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -11
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_213
+  label: 04 row4_west_approach
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -22.1
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_214
+  label: 05 row4_gap_1
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -16
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_215
+  label: 06 row4_gap_2
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -10.2
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_216
+  label: 07 row4_gap_3
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -3.35
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_217
+  label: 08 row4_gap_4
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 6.6
+  - -6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_218
+  label: 09 row4_gap_5
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 18
+  - -6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_219
+  label: 10 row4_gap_6
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 27
+  - -10.3
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_220
+  label: 11 row4_east_transfer
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 27
+  - -3.4
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_221
+  label: 12 row3_east_approach
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 16.6
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_222
+  label: 13 row3_gap_1
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - 6.6
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_223
+  label: 14 row3_gap_2
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -3.35
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_224
+  label: 15 row3_gap_3
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -10.35
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_225
+  label: 16 row3_gap_4
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -15.65
+  - 0
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_226
+  label: 17 row3_gap_5
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -22.35
+  - 0
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_227
+  label: 18 row3_gap_6
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -3.4
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_228
+  label: 19 row3_west_transfer
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - 3.4
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_229
+  label: 20 row2_west_approach
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -22
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_230
+  label: 21 row2_gap_1
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -16
+  - 6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_231
+  label: 22 row2_gap_2
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -10
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_232
+  label: 23 row2_gap_3
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 2
+  - 6.8
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_233
+  label: 24 row2_gap_4
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 14
+  - 6.8
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_234
+  label: 25 row2_gap_5
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 27
+  - 10.2
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_235
+  label: 26 row2_east_transfer
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 27
+  - 17.3
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_236
+  label: 27 row1_east_approach
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 19
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_237
+  label: 28 row1_gap_1
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - 11.4
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_238
+  label: 29 row1_gap_2
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 5.4
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_239
+  label: 30 row1_gap_3
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -0.85
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_240
+  label: 31 row1_gap_4
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -7.3
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_241
+  label: 32 row1_gap_5
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -14.5
+  - 13.6
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_242
+  label: 33 row1_gap_6
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -22
+  - 13.6
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_243
+  label: 34 row1_gap_7
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - 10.2
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_244
+  label: 35 west_return_upper
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - -27
+  - -2
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_245
+  label: 36 west_return_middle
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -10.3
+  - -1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_246
+  label: 37 west_return_lower
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -27
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_247
+  label: 38 exit_turn
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -12
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_248
+  label: 39 return_bottom_west
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - 2
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_249
+  label: 40 return_bottom_middle
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 16
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_250
+  label: 41 return_bottom_east
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - 24
+  - -17.8
+  - 0
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_251
+  label: 42 entry_return_approach
+- arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  base:
+  - 12
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_252
+  label: 01 bottom_entry_inspect
+- arm:
+  - 0.1
+  - -0.75
+  - -1.4
+  - 0.05
+  - -0.95
+  - -0.5
+  base:
+  - -2
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_253
+  label: 02 bottom_link_inspect
+- arm:
+  - -0.2
+  - -0.8
+  - -1.5
+  - 0.1
+  - -0.9
+  - -0.4
+  base:
+  - -18
+  - -17.8
+  - 3.141592653589793
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_254
+  label: 03 bottom_aux_inspect
+- arm:
+  - -0.15
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+  base:
+  - -27
+  - -11
+  - 1.5707963267948966
+  description: "\u52A8\u529B\u8F66\u95F4\u79FB\u52A8\u5DE1\u68C0\uFF0C\u91C7\u56FE\
+    \u4E0D\u89E6\u53D1\u505C\u8F66\u3002"
+  id: unique_255
+  label: 04 row4_west_approach
+heading_frame: base_control
+min_turning_radius_m: 0.4
+optimizer_budget_ms: 30000.0
+position_frame: world
+schema_version: 1
+through_speed_m_s: 0.35
+world: s8_factory_hall_v1
+world_sha256: 676c431e41967a08f6d871030c6ece76e634f7ad8d70ac2dcb29ed69b2564802

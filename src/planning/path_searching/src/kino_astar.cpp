@@ -75,9 +75,7 @@ void KinoAstar::setParam(rclcpp::Node::SharedPtr& nh, const std::shared_ptr<Grid
   // shotptr_list_.push_back(std::make_shared<ompl::base::DubinsStateSpace>(0.1));
   // shotptr_list_.push_back(std::make_shared<ompl::base::DubinsStateSpace>(0.05));
   
-  shotptr_list_.push_back(std::make_shared<ompl::base::ReedsSheppStateSpace>(0.4));
-  shotptr_list_.push_back(std::make_shared<ompl::base::ReedsSheppStateSpace>(0.2));
-  shotptr_list_.push_back(std::make_shared<ompl::base::ReedsSheppStateSpace>(0.1));
+  shotptr_list_.push_back(std::make_shared<ompl::base::ReedsSheppStateSpace>(min_turning_radius_));
 
   mani_sample_.reset(new mani_sample::SampleMani);
   mani_sample_->setParam(nh, mm_config_);
@@ -119,11 +117,21 @@ KinoAstar::~KinoAstar(){
   }
 }
 
+bool KinoAstar::basePathCollision(const Eigen::Vector3d &pose,double &distance) {
+  if(!fixed_manipulator_)return mm_config_->checkCarObsCollision(pose,false,false,distance);
+  int type=-1;distance=0.;
+  return mm_config_->checkcollision(pose,fixed_configuration_,false,type);
+}
+
 int KinoAstar::KinoAstarSearchAndGetSimplePath(const Eigen::VectorXd &start_pos, const Eigen::VectorXd &start_vel, const double start_yaw, const int start_singul, const bool start_gripper,
                                                 const Eigen::VectorXd &end_pos, const Eigen::VectorXd &end_vel, double end_yaw, const bool end_gripper, const Eigen::Vector2d &init_ctrl, const int continous_failures_count,
                                                 std::vector<std::vector<Eigen::VectorXd>> &simple_path_container, std::vector<std::vector<double>> &yaw_list_container, 
                                                 std::vector<int> &singul_container, std::vector<Eigen::VectorXd> &t_list_container){
   reset();
+  if(fixed_manipulator_) {
+    fixed_configuration_=start_pos.tail(manipulator_dof_);
+    if((fixed_configuration_-end_pos.tail(manipulator_dof_)).lpNorm<Eigen::Infinity>()>1e-12)return NO_PATH;
+  }
   simple_path_container.clear();
   yaw_list_container.clear();
   singul_container.clear();
@@ -212,7 +220,7 @@ int KinoAstar::KinoAstarSearchAndGetSimplePath(const Eigen::VectorXd &start_pos,
       }
       
       if(i == piece_singul_num - 1){
-        pos = evaluatePos(basetime + res_time - 1.0e-2);
+        pos = evaluatePos(basetime + res_time);
         car_statelist.push_back(pos);
         car_statelist_check.push_back(pos);
       }
@@ -226,13 +234,38 @@ int KinoAstar::KinoAstarSearchAndGetSimplePath(const Eigen::VectorXd &start_pos,
 
     std::vector<Eigen::VectorXd> final_state;
     std::vector<double> final_yaw_list, final_t_list;
+    std::vector<double> cumulative_time(init_t_list.size()+1,0.);
+    for(size_t k=0;k<init_t_list.size();++k)cumulative_time[k+1]=cumulative_time[k]+init_t_list[k];
+    if(init_t_list.empty())return NO_PATH;
+    if(fixed_manipulator_) {
+      for(size_t k=0;k<init_t_list.size();++k) {
+        const int direction=singul_container_temp[k];
+        if(k==0 || direction!=singul_container.back()) {
+          simple_path_container.emplace_back();yaw_list_container.emplace_back();t_list_container.emplace_back();
+          singul_container.push_back(direction);
+          Eigen::VectorXd first(2+manipulator_dof_);first.head(2)=car_statelist[k].head(2);first.tail(manipulator_dof_)=fixed_configuration_;
+          simple_path_container.back().push_back(first);yaw_list_container.back().push_back(car_statelist[k][2]);
+        }
+        Eigen::VectorXd last(2+manipulator_dof_);last.head(2)=car_statelist[k+1].head(2);last.tail(manipulator_dof_)=fixed_configuration_;
+        simple_path_container.back().push_back(last);yaw_list_container.back().push_back(car_statelist[k+1][2]);
+        auto &times=t_list_container.back();const int n=times.size();times.conservativeResize(n+1);times[n]=init_t_list[k];
+      }
+      sample_succ=true;
+    }else {
+    mani_sample_->setBaseSampler([this,cumulative_time,times=init_t_list](double coordinate){
+      const int edge=std::clamp(static_cast<int>(std::floor(coordinate)),0,static_cast<int>(times.size())-1);
+      const double fraction=std::clamp(coordinate-edge,0.,1.);
+      return evaluatePos(cumulative_time.at(edge)+fraction*times.at(edge));
+    });
     sample_succ = mani_sample_->sampleManiSearch(true,
         start_pos.tail(manipulator_dof_), end_pos.tail(manipulator_dof_), 
         car_statelist, car_statelist_check, // x, y, yaw
         init_t_list, singul_container_temp, start_singul,
         simple_path_container, singul_container,
         yaw_list_container, t_list_container);
+    }
   }else{
+    if(fixed_manipulator_)return NO_PATH;
     std::vector<Eigen::Vector3d> car_statelist, car_statelist_check;
     std::vector<double> init_t_list;
     Eigen::Vector3d start_state_temp, end_state_temp;
@@ -249,6 +282,9 @@ int KinoAstar::KinoAstarSearchAndGetSimplePath(const Eigen::VectorXd &start_pos,
     car_statelist_check.push_back(end_state_temp);
     init_t_list.push_back((start_state_temp - end_state_temp).head(2).norm() / max_vel_);
     singul_container_temp.push_back(1);
+    mani_sample_->setBaseSampler([start_state_temp,end_state_temp](double coordinate)->Eigen::Vector3d{
+      return start_state_temp+std::clamp(coordinate,0.,1.)*(end_state_temp-start_state_temp);
+    });
     sample_succ = mani_sample_->sampleManiSearch(false,
         start_pos.tail(manipulator_dof_), end_pos.tail(manipulator_dof_), 
         car_statelist, car_statelist_check, // x, y, yaw
@@ -258,7 +294,7 @@ int KinoAstar::KinoAstarSearchAndGetSimplePath(const Eigen::VectorXd &start_pos,
   }
 
     RCLCPP_INFO(rclcpp::get_logger("remani"),"coupled_search base_found=%d arm_found=%d arm_stage_ms=%.3f arm_tree_nodes=%d",
-        has_path_,sample_succ,std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-arm_search_begin).count(),mani_sample_->getTreeNum());
+        has_path_,sample_succ,std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-arm_search_begin).count(),fixed_manipulator_ ? 0 : mani_sample_->getTreeNum());
     double path_length = 0.0, length_temp;
   bool achieve_hori = false;
   for(unsigned int trajid = 0; trajid < simple_path_container.size(); ++trajid){
@@ -428,7 +464,7 @@ int KinoAstar::search(Eigen::VectorXd &start_state, const Eigen::VectorXd &end_s
         tmpctrl << input[0], tmparc;
         stateTransit(cur_state, tmpctrl, xt);
         if(fabs(tmparc) >= 1e-4){
-          isocc = mm_config_->checkCarObsCollision(xt, false, false, min_dist);
+          isocc = basePathCollision(xt,min_dist);
         }
         if(isocc){break;}
       }
@@ -509,7 +545,8 @@ inline int KinoAstar::getSingularity(const double &vel){
 void KinoAstar::setForwardOnly(bool enabled,double turning_radius) {
   forward_only_=enabled;shotptr_list_.clear();
   if(enabled)shotptr_list_.push_back(std::make_shared<ompl::base::DubinsStateSpace>(turning_radius));
-  else for(double radius:{.4,.2,.1})shotptr_list_.push_back(std::make_shared<ompl::base::ReedsSheppStateSpace>(radius));
+  else shotptr_list_.push_back(std::make_shared<ompl::base::ReedsSheppStateSpace>(min_turning_radius_));
+  mani_sample_->rrt_plan_->setTurningRadius(enabled ? turning_radius : min_turning_radius_);
 }
 
 inline double KinoAstar::getHeu(const Eigen::Vector3d &x1, const Eigen::Vector3d &x2){
@@ -562,7 +599,7 @@ bool KinoAstar::is_shot_sucess(const Eigen::Vector3d &state1, const Eigen::Vecto
           traj_len += (path_list[j + 1] - path_list[j]).head(2).norm();
         }
       }
-      if(mm_config_->checkCarObsCollision(path_list[j], false, false, min_dist)){
+      if(basePathCollision(path_list[j],min_dist)){
         is_occ = true;
         break;
       }
@@ -665,7 +702,7 @@ void KinoAstar::simplifyRoute(const std::vector<Eigen::Vector3d> &node_path,
         shotptr->interpolate(from(), to(), l / shotLength, s());
         reals = s.reals();
         SampleList_temp.push_back(Eigen::Vector3d(reals[0], reals[1], normalize_angle(reals[2])));
-        if(mm_config_->checkCarObsCollision(Eigen::Vector3d(reals[0], reals[1], normalize_angle(reals[2])), false, false, min_dist)){
+        if(basePathCollision(Eigen::Vector3d(reals[0],reals[1],normalize_angle(reals[2])),min_dist)){
           shot_succ = false;
           break;
         }
@@ -852,7 +889,7 @@ void KinoAstar::getTrajsWithTime(){
         }
       }
     }
-    traj_pts.emplace_back(localTraj.back()[0], localTraj.back()[1], shot_timeList[i] - (samplet - sample_time_));
+    traj_pts.emplace_back(localTraj.back()[0], localTraj.back()[1], shot_timeList[i] - (samplet - sample_time));
     thetas.push_back(localTraj.back()[2]);
     // flat_trajs_
     Eigen::MatrixXd startS;
@@ -878,7 +915,9 @@ double KinoAstar::evaluateCurvatureWeightedDistance(const Eigen::Vector2d &state
   Eigen::Vector2d diff = state2 - state1;
   double EuDis = diff.norm();
   double siny = sin(yaw1), cosy = cos(yaw1);
-  if( (Eigen::Vector2d(state1 + EuDis*Eigen::Vector2d(cos(yaw1),sin(yaw1)))-state2).norm()/EuDis < 0.01 ){
+  if(EuDis<1e-9)return curvatureDisCoe_*std::abs(std::remainder(yaw2-yaw1,2*M_PI));
+  const Eigen::Vector2d tangent(cosy,siny);
+  if(std::min((diff-EuDis*tangent).norm(),(diff+EuDis*tangent).norm())/EuDis<0.01){
     return EuDis;
   }
   
@@ -919,6 +958,9 @@ double KinoAstar::evaluateDuration(const double &length, const double &startV, c
 }
 
 double KinoAstar::evaluateLength(const double &curt, const double &locallength, const double &localtime, const double &startV, const double &endV){
+  const double profile_acc=max_acc_*0.7; // Same profile as evaluateDuration.
+  if(curt<=0.)return 0.;
+  if(curt>=localtime)return locallength;
   double critical_len; 
   if(startV > max_vel_ || endV > max_vel_){
     // std::cout << startV << ", " << endV << ", " << max_vel_ << std::endl;
@@ -927,25 +969,25 @@ double KinoAstar::evaluateLength(const double &curt, const double &locallength, 
   double startv2 = pow(startV, 2);
   double endv2 = pow(endV, 2);
   double maxv2 = pow(max_vel_, 2);
-  critical_len = (maxv2 - startv2) / (2 * max_acc_) + (maxv2 - endv2) / (2 * max_acc_);
+  critical_len = (maxv2 - startv2) / (2 * profile_acc) + (maxv2 - endv2) / (2 * profile_acc);
   if(locallength >= critical_len){// 如果locallength距离比critical_len大，则为加速到到最大速度再减速
-    double t1 = (max_vel_-startV)/max_acc_;
+    double t1 = (max_vel_-startV)/profile_acc;
     double t2 = t1+(locallength-critical_len)/max_vel_;
     if(curt<=t1){
-      return startV*curt + 0.5*max_acc_*pow(curt,2);
+      return startV*curt + 0.5*profile_acc*pow(curt,2);
     }else if(curt<=t2){
-      return startV*t1 + 0.5*max_acc_*pow(t1,2)+(curt-t1)*max_vel_;
+      return startV*t1 + 0.5*profile_acc*pow(t1,2)+(curt-t1)*max_vel_;
     }else{
-      return startV*t1 + 0.5*max_acc_*pow(t1,2) + (t2-t1)*max_vel_ + max_vel_*(curt-t2)-0.5*max_acc_*pow(curt-t2,2);
+      return startV*t1 + 0.5*profile_acc*pow(t1,2) + (t2-t1)*max_vel_ + max_vel_*(curt-t2)-0.5*profile_acc*pow(curt-t2,2);
     }
   }else{
-    double tmpv = sqrt(0.5*(startv2+endv2+2*max_acc_*locallength));
-    double tmpt = (tmpv-startV)/max_acc_;
+    double tmpv = sqrt(0.5*(startv2+endv2+2*profile_acc*locallength));
+    double tmpt = (tmpv-startV)/profile_acc;
     if(curt<=tmpt){
-      return startV*curt+0.5*max_acc_*pow(curt,2);
+      return startV*curt+0.5*profile_acc*pow(curt,2);
     }
     else{
-      return startV*tmpt+0.5*max_acc_*pow(tmpt,2) + tmpv*(curt-tmpt)-0.5*max_acc_*pow(curt-tmpt,2);
+      return startV*tmpt+0.5*profile_acc*pow(tmpt,2) + tmpv*(curt-tmpt)-0.5*profile_acc*pow(curt-tmpt,2);
     }
   }
 }

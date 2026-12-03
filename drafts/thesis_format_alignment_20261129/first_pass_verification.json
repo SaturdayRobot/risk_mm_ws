@@ -1,0 +1,26 @@
+{
+  "source": "docs/references/基于环境风险的移动机械臂自适应协同避障研究_初稿.docx",
+  "output": "docs/references/基于环境风险的移动机械臂自适应协同避障研究_格式对齐版.docx",
+  "source_bytes": 16276430,
+  "output_bytes": 16279329,
+  "document_text_fingerprint_before": "52204b21fb7337b5c12168b0d0d3c36e955856f51a48365e7e7d8ee4f7b0b381",
+  "document_text_fingerprint_after_first_pass": "52204b21fb7337b5c12168b0d0d3c36e955856f51a48365e7e7d8ee4f7b0b381",
+  "document_text_bytes_before": 180566,
+  "document_text_bytes_after_first_pass": 180566,
+  "document_text_unchanged_first_pass": true,
+  "modified_parts": [
+    "word/document.xml",
+    "word/styles.xml",
+    "word/header1.xml",
+    "word/settings.xml"
+  ],
+  "layout_changes": [
+    "cover page margins and vertical centering",
+    "Roman front-matter pagination",
+    "Arabic body pagination restarted at 1",
+    "12 pt body text with 22 pt exact leading",
+    "12 pt table-of-contents text with 22 pt exact leading",
+    "15 pt chapter headings",
+    "running-header bottom rule"
+  ]
+}

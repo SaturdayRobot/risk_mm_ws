@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <stdexcept>
 #include <array>
+#include <functional>
 #include <math.h>
 #include "optimizer/lbfgs.hpp"
 #include "plan_env/grid_map.h"
@@ -73,7 +74,11 @@ namespace remani_planner
     double solve_wall_s_{0.},check_wall_s_{0.};
     double solve_budget_ms_{0.};
     bool solve_budget_hit_{false};
+    bool solve_geometry_stop_{false};
+    double candidate_max_time_scale_{1.};
+    std::function<bool(const SingulTrajData&)> candidate_time_check_;
     bool external_kinematics_{false};
+    bool fixed_manipulator_{false};
     bool four_wheel_geometry_valid_{false};
     std::array<double,8> four_wheel_positions_{};
     double four_wheel_steer_rate_{0.};
@@ -161,6 +166,8 @@ namespace remani_planner
     int costEvaluations() const {return iter_num_;}
     bool solveBudgetHit() const {return solve_budget_hit_;}
     void setComputeBudgetMs(double value) {solve_budget_ms_=value;}
+    void setFixedManipulator(bool enabled) {fixed_manipulator_=enabled;kino_a_star_->setFixedManipulator(enabled);}
+    void setCandidateTimeCheck(std::function<bool(const SingulTrajData&)> check) {candidate_time_check_=std::move(check);}
     void setExternalKinematicValidation(bool value) {
       if(value && !four_wheel_geometry_valid_)throw std::invalid_argument("current four-wheel geometry and steering limit required");
       external_kinematics_=value;
@@ -168,6 +175,7 @@ namespace remani_planner
     bool externalKinematicValidation() const {return external_kinematics_;}
     // Diagnostic comparison against the full original point-pair loops.
     double checkCollisionCostIndex(const Eigen::VectorXd &pos,const Eigen::VectorXd &vel);
+    double checkCollisionCostGradient(const Eigen::VectorXd &pos,const Eigen::VectorXd &vel,int direction);
 
     /* main planning API */
     bool OptimizeTrajectory_lbfgs(const std::vector<Eigen::MatrixXd> &iniStates_container, 
@@ -249,7 +257,8 @@ namespace remani_planner
     bool feasibilityGradCostJoint(const Eigen::VectorXd &pos, const Eigen::VectorXd &vel, const Eigen::VectorXd &acc, 
                                   Eigen::VectorXd &gradp, Eigen::VectorXd &gradv, Eigen::VectorXd &grada,
                                   double &cost_joint_feasible);
-    bool IsTrajSafe(const SingulTrajData &traj_data);
+    bool candidateTimingLowerBound(const SingulTrajData &traj_data) const;
+    bool IsTrajSafe(const SingulTrajData &traj_data,bool log_failure=true);
     bool IsNotFeasibie(const SingulTrajData &traj_data, double t);
 
   public:

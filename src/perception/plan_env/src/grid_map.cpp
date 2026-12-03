@@ -73,6 +73,8 @@ void GridMap::initMap(rclcpp::Node::SharedPtr &nh) {
   mp_.resolution_inv_ = 1 / mp_.resolution_;
   mp_.map_origin_ =
       Eigen::Vector3d(-x_size / 2.0, -y_size / 2.0, mp_.ground_height_);
+  node_->get_parameter_or("grid_map.origin_x",mp_.map_origin_.x(),mp_.map_origin_.x());
+  node_->get_parameter_or("grid_map.origin_y",mp_.map_origin_.y(),mp_.map_origin_.y());
   mp_.map_size_ = Eigen::Vector3d(x_size, y_size, z_size);
 
   mp_.prob_hit_log_ = logit(mp_.p_hit_);

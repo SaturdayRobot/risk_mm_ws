@@ -1,30 +1,23 @@
 #include "risk_mm_runtime/validation.hpp"
+#include "risk_mm_runtime/collision_model.hpp"
 #include <mm_model/wheel_kinematics.hpp>
 #include <moveit/planning_scene/planning_scene.h>
 #include <moveit/robot_model/robot_model.h>
 #include <moveit/robot_state/robot_state.h>
 #include <geometric_shapes/shapes.h>
-#include <srdfdom/model.h>
-#include <urdf_parser/urdf_parser.h>
-#include <tinyxml2.h>
 #include <algorithm>
 #include <chrono>
 #include <cmath>
-#include <fstream>
 #include <limits>
 #include <set>
 #include <sstream>
+#include <iomanip>
 #include <mutex>
 #include <thread>
 #include <atomic>
 
 namespace risk_mm {
 namespace {
-std::string read(const std::string &file) {
-  std::ifstream input(file);
-  if(!input)throw std::runtime_error("Missing collision model: "+file);
-  return std::string(std::istreambuf_iterator<char>(input),{});
-}
 double angle_error(double first,double second) {return std::remainder(first-second,2.*M_PI);}
 }
 
@@ -39,20 +32,7 @@ class MeshScene::Implementation {
              std::string &,double z=0.,double roll=0.,double pitch=0.);
   Implementation(const WorldScene &world,const std::string &urdf_file,const std::string &srdf_file,double padding) {
     bounds=world.bounds();
-    const auto urdf=urdf::parseURDF(read(urdf_file));
-    if(!urdf || urdf->getName()!="rangermini_xarm6")throw std::runtime_error("Invalid current robot model");
-    tinyxml2::XMLDocument semantic;
-    const auto text=read(srdf_file);
-    if(semantic.Parse(text.c_str())!=tinyxml2::XML_SUCCESS)throw std::runtime_error("Invalid collision semantics");
-    // Floating validation root represents the measured world pose without
-    // changing the physical URDF or publishing an alternate robot TF tree.
-    auto *joint=semantic.NewElement("virtual_joint");joint->SetAttribute("name","validation_world_joint");
-    joint->SetAttribute("type","floating");joint->SetAttribute("parent_frame","world");joint->SetAttribute("child_link","base_link");
-    semantic.RootElement()->InsertEndChild(joint);
-    tinyxml2::XMLPrinter printer;semantic.Print(&printer);
-    auto srdf=std::make_shared<srdf::Model>();
-    if(!srdf->initString(*urdf,printer.CStr()))throw std::runtime_error("Cannot load current SRDF");
-    model=std::make_shared<moveit::core::RobotModel>(urdf,srdf);
+    model=loadCollisionModel(urdf_file,srdf_file);
     scene=std::make_shared<planning_scene::PlanningScene>(model);
     for(const auto &box:world.boxes()) {
       Eigen::Isometry3d pose=Eigen::Isometry3d::Identity();pose.translation()=box.center;
@@ -60,7 +40,7 @@ class MeshScene::Implementation {
     }
     Eigen::Isometry3d floor=Eigen::Isometry3d::Identity();floor.translation().z()=world.floorHeight();
     scene->getWorldNonConst()->addToObject("support_plane",std::make_shared<shapes::Plane>(0.,0.,1.,0.),floor);
-    for(auto *wheel:{"wheel_fl","wheel_fr","wheel_rl","wheel_rr"})
+    for(const auto &wheel:supportContactLinks())
       scene->getAllowedCollisionMatrixNonConst().setEntry("support_plane",wheel,true);
     scene->getCollisionEnvNonConst()->setPadding(padding);
     state=std::make_unique<moveit::core::RobotState>(model);state->setToDefaultValues();
@@ -96,33 +76,34 @@ std::vector<std::string> MeshScene::checkBatch(const std::vector<MeshState> &sta
 bool MeshScene::Implementation::valid(const std::array<double,9> &position,const std::array<double,4> &steer,
                       const std::array<double,4> &wheels,std::string &reason,double z,double roll,double pitch) {
   std::lock_guard<std::mutex> lock(mutex);
-  for(double value:position)if(!std::isfinite(value)){reason="nonfinite collision state";return false;}
-  Eigen::Isometry3d root=Eigen::Isometry3d::Identity();root.translation()=Eigen::Vector3d(position[0],position[1],z);
-  root.linear()=(Eigen::AngleAxisd(position[2],Eigen::Vector3d::UnitZ())*
-                 Eigen::AngleAxisd(pitch,Eigen::Vector3d::UnitY())*
-                 Eigen::AngleAxisd(roll,Eigen::Vector3d::UnitX())).toRotationMatrix();
-  state->setJointPositions("validation_world_joint",root);
-  for(int i=0;i<6;++i)state->setVariablePosition("xarm6_joint"+std::to_string(i+1),position[i+3]);
-  const std::array<std::string,4> names{"fl","fr","rl","rr"};
-  for(size_t i=0;i<4;++i) {
-    if(!std::isfinite(steer[i]) || !std::isfinite(wheels[i])){reason="nonfinite wheel state";return false;}
-    state->setVariablePosition("joint_steer_"+names[i],steer[i]);
-    state->setVariablePosition("joint_wheel_"+names[i],wheels[i]);
-  }
-  state->update();
+  if(!setCollisionState(*state,position,steer,wheels,reason,z,roll,pitch))return false;
   std::vector<double> extent;
   state->computeAABB(extent);
   if(extent.size()!=6 || extent[0]<bounds[0] || extent[1]>bounds[1] ||
      extent[2]<bounds[2] || extent[3]>bounds[3] || extent[5]>bounds[5]) {
     reason="robot geometry outside complete world bounds";return false;
   }
-  if(!state->satisfiesBounds()){reason="URDF joint bound violation";return false;}
+  if(!state->satisfiesBounds()) {
+    std::ostringstream detail;detail<<std::setprecision(17)<<"URDF joint bound violation";
+    for(const auto *joint:model->getJointModels())if(!state->satisfiesBounds(joint)) {
+      detail<<"; "<<joint->getName();
+      const auto &limits=joint->getVariableBounds();
+      for(size_t i=0;i<joint->getVariableCount();++i)
+        detail<<" "<<joint->getVariableNames()[i]<<"="<<state->getJointPositions(joint)[i]
+              <<" ["<<limits[i].min_position_<<","<<limits[i].max_position_<<"]";
+    }
+    reason=detail.str();return false;
+  }
   collision_detection::CollisionRequest request;request.contacts=true;request.max_contacts=1;
   // Ground clearance is checked by the actual support plane below. A rotated
   // tire's local mesh bounding box extends below its circular tread and is not
   // a valid lower-height bound. Only the four support tires may touch the floor.
   collision_detection::CollisionResult result;
   scene->checkCollision(request,result,*state);
+  // Vertex padding of a nonconvex triangle mesh is not a set inclusion of
+  // its original surface. Preserve physical-surface rejection explicitly.
+  if(!result.collision)
+    scene->getCollisionEnvUnpadded()->checkRobotCollision(request,result,*state,scene->getAllowedCollisionMatrix());
   if(result.collision) {
     reason="full-mesh collision";
     if(!result.contacts.empty())reason+=" between "+result.contacts.begin()->first.first+" and "+result.contacts.begin()->first.second;

@@ -15,8 +15,8 @@ std::vector<TaskGoal> loadTaskGoals(const std::string &file,
      config["angle_unit"].as<std::string>()!="rad")
     throw std::runtime_error("task presets do not match the selected world/coordinate convention");
   const auto entries=config["goals"];
-  if(!entries.IsSequence() || entries.size()==0 || entries.size()>20)
-    throw std::runtime_error("task presets require 1..20 explicit goals");
+  if(!entries.IsSequence() || entries.size()==0 || entries.size()>256)
+    throw std::runtime_error("task presets require 1..256 explicit goals");
   std::vector<TaskGoal> result;std::set<std::string> ids;
   for(const auto &entry:entries) {
     TaskGoal goal;

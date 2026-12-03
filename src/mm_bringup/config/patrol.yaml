@@ -1,12 +1,12 @@
 # Forward continuous loop in the factory corridor. The captured start is the
-# final return target; no image capture or original REMANI FSM is invoked.
+# final return target. Image recording runs independently without capture stops.
 schema_version: 1
 world: s6_factory_inspection_v1
-world_sha256: 14afd312fd0c3f870eb5829357d349eccee3f273721fb382476627fea6632d48
+world_sha256: a49a33a47ad503e2dc60871b26ee98f968ee7aa66d9afbd5df13ee2fa5887945
 position_frame: world
 heading_frame: base_control
 angle_unit: rad
-through_speed_m_s: 0.15
+through_speed_m_s: 0.35
 optimizer_budget_ms: 100.0
 forward_only: true
 min_turning_radius_m: 0.40

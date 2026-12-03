@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "scope": "declared position/attitude uncertainty; analytic displacement bound with finite sample implementation checks, not measured noise calibration or conversion control",
+  "checks": [
+    {
+      "name": "zero_width_recovers_nominal",
+      "passed": true
+    },
+    {
+      "name": "wider_box_does_not_increase_margin",
+      "passed": true
+    },
+    {
+      "name": "normalization_preserves_sign",
+      "passed": true
+    },
+    {
+      "name": "tightening_is_explicit",
+      "passed": true
+    },
+    {
+      "name": "independent_fk_corner_displacements_covered",
+      "passed": true,
+      "corners": 23040,
+      "max_violation_m": -0.0027439060242551066
+    },
+    {
+      "name": "uncertainty_can_withdraw_confirmation",
+      "passed": true
+    },
+    {
+      "name": "negative_width_rejected",
+      "passed": true
+    },
+    {
+      "name": "nonfinite_width_rejected",
+      "passed": true
+    },
+    {
+      "name": "outside_joint_limits_rejected",
+      "passed": true
+    }
+  ],
+  "runs": [
+    {
+      "name": "nominal",
+      "returncode": 0,
+      "status": "completed"
+    },
+    {
+      "name": "zero_width",
+      "returncode": 0,
+      "status": "completed"
+    },
+    {
+      "name": "bounded_state",
+      "returncode": 0,
+      "status": "completed"
+    },
+    {
+      "name": "larger_state",
+      "returncode": 0,
+      "status": "completed"
+    },
+    {
+      "name": "unconfirmed_with_large_error",
+      "returncode": 0,
+      "status": "completed"
+    },
+    {
+      "name": "negative_width",
+      "returncode": 1,
+      "status": "failed"
+    },
+    {
+      "name": "nonfinite_width",
+      "returncode": 1,
+      "status": "failed"
+    },
+    {
+      "name": "outside_joint_limits",
+      "returncode": 1,
+      "status": "failed"
+    }
+  ]
+}

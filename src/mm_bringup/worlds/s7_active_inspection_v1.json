@@ -1,0 +1,192 @@
+{
+  "version": "s7_active_inspection_v1",
+  "world_sha256": "99a67ea5d58696ca2d749d93157046e3ad3f3ebca29195cf20e4a639b48a3e4c",
+  "map_bounds": [
+    -11,
+    11,
+    -7,
+    7,
+    0,
+    3
+  ],
+  "scope": "development multi-height/side constraints with connected turns; complete route and adaptive control not yet validated",
+  "collision_boxes": [
+    {
+      "name": "inner_island",
+      "center": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "size": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "name": "outer_north",
+      "center": [
+        0.0,
+        3.0,
+        1.25
+      ],
+      "size": [
+        8.2,
+        0.2,
+        2.5
+      ]
+    },
+    {
+      "name": "outer_south",
+      "center": [
+        0.0,
+        -3.0,
+        1.25
+      ],
+      "size": [
+        8.2,
+        0.2,
+        2.5
+      ]
+    },
+    {
+      "name": "outer_west",
+      "center": [
+        -4.0,
+        0.0,
+        1.25
+      ],
+      "size": [
+        0.2,
+        6.0,
+        2.5
+      ]
+    },
+    {
+      "name": "outer_east",
+      "center": [
+        4.0,
+        0.0,
+        1.25
+      ],
+      "size": [
+        0.2,
+        6.0,
+        2.5
+      ]
+    },
+    {
+      "name": "south_overhead",
+      "center": [
+        0.0,
+        -2.0,
+        1.65
+      ],
+      "size": [
+        0.6,
+        2.0,
+        0.7
+      ]
+    },
+    {
+      "name": "north_overhead",
+      "center": [
+        0.0,
+        2.0,
+        1.625
+      ],
+      "size": [
+        0.7,
+        2.0,
+        0.75
+      ]
+    },
+    {
+      "name": "east_elbow_constraint",
+      "center": [
+        2.58,
+        0.0,
+        1.6
+      ],
+      "size": [
+        0.45,
+        0.65,
+        1.0
+      ]
+    },
+    {
+      "name": "west_elbow_constraint",
+      "center": [
+        -2.58,
+        0.0,
+        1.6
+      ],
+      "size": [
+        0.45,
+        0.65,
+        1.0
+      ]
+    },
+    {
+      "name": "south_upper_fixture",
+      "center": [
+        1.0,
+        -1.52,
+        1.65
+      ],
+      "size": [
+        0.65,
+        0.35,
+        0.55
+      ]
+    },
+    {
+      "name": "north_upper_fixture",
+      "center": [
+        -1.0,
+        1.52,
+        1.65
+      ],
+      "size": [
+        0.65,
+        0.35,
+        0.55
+      ]
+    },
+    {
+      "name": "entry_service_cabinet",
+      "center": [
+        -3.55,
+        -2.25,
+        0.5
+      ],
+      "size": [
+        0.3,
+        0.4,
+        1.0
+      ]
+    },
+    {
+      "name": "exit_service_cabinet",
+      "center": [
+        3.55,
+        2.25,
+        0.5
+      ],
+      "size": [
+        0.3,
+        0.4,
+        1.0
+      ]
+    }
+  ],
+  "source_world_sha256": "3c6af6961f0587f36697cfcd33978d0e0c535d2419515bb6f0940f5fffc15d3f",
+  "mechanisms": [
+    "two overhead transitions",
+    "left/right elbow clearance",
+    "continuous corners",
+    "different six-joint task poses",
+    "moving image acquisition requirement"
+  ]
+}

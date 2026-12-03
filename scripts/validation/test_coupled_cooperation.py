@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Frozen cooperation fixtures using the existing C++ planner and full mesh checker."""
 import argparse
+import copy
 import hashlib
 import json
 import math
@@ -9,10 +10,9 @@ from pathlib import Path
 import subprocess
 import sys
 import statistics
+import shutil
 import xml.etree.ElementTree as ET
 
-from ament_index_python.packages import get_package_share_directory as share, get_package_prefix
-from mm_model.description import load_model
 import yaml
 
 
@@ -20,7 +20,42 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def scene_fixture(case, bounds, folder):
+def xml_signature(element):
+    """Ignore XML formatting while retaining all physical settings."""
+    value = [element.tag, sorted(element.attrib.items()),
+             ' '.join((element.text or '').split()),
+             [xml_signature(child) for child in element]]
+    return hashlib.sha256(json.dumps(value, separators=(',', ':')).encode()).hexdigest()
+
+
+def physics_reference(path):
+    world = ET.parse(path).getroot().find('world')
+    if world is None or len(world.findall('physics')) != 1:
+        raise ValueError('Physics reference requires exactly one world physics element')
+    physics = world.find('physics')
+    gravity = world.find('gravity')
+    if physics.get('type') != 'dart' or gravity is None:
+        raise ValueError('Fixture physics reference must explicitly use DART and gravity')
+    gravity_values = [float(v) for v in (gravity.text or '').split()]
+    step = float(physics.findtext('max_step_size', 'nan'))
+    rate = float(physics.findtext('real_time_update_rate', 'nan'))
+    solver = physics.findtext('dart/solver/solver_type')
+    detector = physics.findtext('dart/collision_detector')
+    if (len(gravity_values) != 3 or not all(map(math.isfinite, gravity_values)) or
+            not math.isfinite(step) or step <= 0 or
+            not math.isfinite(rate) or rate <= 0 or not solver or not detector):
+        raise ValueError('Incomplete or nonfinite reference physics settings')
+    identity = {'source_world_file': str(Path(path).resolve()),
+                'source_world_sha256': sha(path),
+                'physics_sha256': xml_signature(physics),
+                'gravity_sha256': xml_signature(gravity),
+                'type': physics.get('type'), 'solver': solver,
+                'collision_detector': detector, 'gravity_m_s2': gravity_values,
+                'max_step_size_s': step, 'real_time_update_rate_hz': rate}
+    return gravity, physics, identity
+
+
+def scene_fixture(case, bounds, folder, physics_world):
     cx,cy=case['center'];width=case['passage_width_m']
     boxes=[('side_south',[cx,cy-width/2.-.1,1.25],[8.,.2,2.5]),
            ('side_north',[cx,cy+width/2.+.1,1.25],[8.,.2,2.5])]
@@ -31,9 +66,9 @@ def scene_fixture(case, bounds, folder):
         clearance=case['clearance_m']
         boxes.append(('overhead_beam',[cx,cy,(clearance+2.)/2.],[case['beam_length_m'],width+.2,2.-clearance]))
     root=ET.Element('sdf',version='1.6');world=ET.SubElement(root,'world',name=case['id'])
-    ET.SubElement(world,'gravity').text='0 0 -9.81'
-    physics=ET.SubElement(world,'physics',name='ode',type='ode')
-    ET.SubElement(physics,'max_step_size').text='0.001';ET.SubElement(physics,'real_time_update_rate').text='1000'
+    gravity, physics, identity = physics_reference(physics_world)
+    world.append(copy.deepcopy(gravity))
+    world.append(copy.deepcopy(physics))
     floor=ET.SubElement(world,'model',name='ground_plane');ET.SubElement(floor,'static').text='true'
     link=ET.SubElement(floor,'link',name='link')
     for tag in ('collision','visual'):
@@ -49,12 +84,17 @@ def scene_fixture(case, bounds, folder):
     ET.indent(root)
     path=folder/(case['id']+'.world');ET.ElementTree(root).write(path,encoding='unicode',xml_declaration=True)
     metadata=folder/(case['id']+'.json')
-    metadata.write_text(json.dumps({'version':case['id']+'_v1','world_sha256':sha(path),'map_bounds':bounds,
+    metadata.write_text(json.dumps({'schema_version':2,'version':case['id']+'_dart_v2','world_sha256':sha(path),'map_bounds':bounds,
+        'physics_reference':identity,
+        'generator_sha256':sha(Path(__file__)),
         'scope':case['split'],'collision_boxes':[{'name':name,'center':center,'size':size} for name,center,size in boxes]},indent=2)+'\n')
     return path,metadata
 
 
 def main():
+    from ament_index_python.packages import get_package_share_directory as share, get_package_prefix
+    from mm_model.description import load_model
+
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--report-dir',type=Path,required=True)
     parser.add_argument('--fixtures-file',type=Path,default=Path(__file__).with_name('fixtures')/'coupled_cooperation.yaml')
@@ -73,6 +113,11 @@ def main():
     cases=[c for c in spec['cases'] if not args.cases or c['id'] in args.cases]
     if not cases or args.cases and set(args.cases)-{c['id'] for c in cases}:raise ValueError('unknown case')
     bringup=Path(share('mm_bringup'));robot=yaml.safe_load((bringup/'config/robot.yaml').read_text())
+    physics_origin = bringup/'worlds/s6_factory_inspection_v1.world'
+    physics_world = output/'inputs/physics_reference.world'
+    physics_world.parent.mkdir()
+    shutil.copy2(physics_origin, physics_world)
+    _, _, physics_identity = physics_reference(physics_world)
     hard=yaml.safe_load((bringup/'config/coupled_execution.yaml').read_text())['/**']['ros__parameters']
     geometry={'robot_urdf_file':str(Path(share('rangermini_description'))/'urdf/rangermini_xarm6.urdf'),
         'robot_srdf_file':str(Path(share('rangermini_moveit_config'))/'config/rangermini_xarm6.srdf'),
@@ -82,6 +127,8 @@ def main():
     probe=Path(get_package_prefix('risk_mm_runtime'))/'lib/risk_mm_runtime/scene_state_probe'
     environment=dict(os.environ,ROS_DOMAIN_ID=str(args.domain),ROS_LOCALHOST_ONLY='1')
     report={'status':'failed','scope':spec['scope'],'fixture_sha256':sha(spec_file),'arm_sampling':args.arm_sampling,
+        'generator_sha256':sha(Path(__file__)),
+        'physics_reference':physics_identity,'physics_origin_file':str(physics_origin),
         'arm_extension_fraction':args.arm_extension_fraction,'arm_search_budget_ms':args.arm_search_budget_ms,
         'arm_soft_margin_m':args.arm_soft_margin_m,'optimizer_budget_ms':args.optimizer_budget_ms,'cases':[],
         'execution_started':False,'execution_completed':False,'continuous_safety_claim':False}
@@ -95,7 +142,7 @@ def main():
             subprocess.run([str(probe),str(source),str(target)],env=environment,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=60.)
         return yaml.safe_load(target.read_text())
     for case in cases:
-        folder=output/case['id'];folder.mkdir();world,metadata=scene_fixture(case,spec['map_bounds'],folder)
+        folder=output/case['id'];folder.mkdir();world,metadata=scene_fixture(case,spec['map_bounds'],folder,physics_world)
         arm=[float(v) for v in robot['display_arm']];arm[0]=float(case['initial_joint1_rad'])
         cx,cy=case['center']
         start=[cx+case['start_offset'][0],cy+case['start_offset'][1],math.remainder(case['start_control_yaw']-math.pi,2*math.pi)]+arm

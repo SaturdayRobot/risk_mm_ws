@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Plan each configured patrol segment offline and pass its validated boundary forward."""
 import argparse
+import copy
 from datetime import datetime
 import hashlib
 import json
@@ -13,6 +14,10 @@ import time
 from zoneinfo import ZoneInfo
 
 from ament_index_python.packages import get_package_share_directory as share
+from mm_model.description import load_model
+from mm_model.identity import robot_signature
+from start_gazebo import check_static_consumers
+from test_coupled_planning import planning_identity_overrides
 import yaml
 
 
@@ -28,6 +33,7 @@ def finite_vector(values, size, name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--resume-route',type=Path,help='reuse only an identical, already validated prefix with matching model/binary/config identities')
     parser.add_argument('--start-file', type=Path,
         default=Path('reports/patrol_offline_repro_20261124_01/start.json'))
     parser.add_argument('--first-goal-file', type=Path)
@@ -152,9 +158,39 @@ def main():
         **{key:value for key,value in report.items() if key not in ('segments','origin')},
     },allow_unicode=True,sort_keys=False)+'\n')
 
+    reusable=[]
+    if args.resume_route:
+        frozen=json.loads(args.resume_route.read_text())
+        fields=('world_sha256','source_remani_sha256','installed_remani_sha256','source_patrol_sha256','installed_patrol_sha256',
+            'search_random_seed','arm_sampling','arm_extension_fraction','arm_soft_margin_m','arm_search_budget_ms',
+            'optimizer_budget_ms','through_speed_m_s','forward_only','minimum_turning_radius_m','speed_limits','max_through_scale','origin')
+        if any(frozen.get(k)!=report.get(k) for k in fields) or not frozen.get('segments') or frozen['segments'][0]['start']!=start:
+            raise ValueError('resume route parameters, measured origin or wheel boundary differ')
+        consistency=check_static_consumers(ws,[('risk_mm_runtime',['coupled_probe'])])
+        urdf=Path(share('rangermini_description'))/'urdf/rangermini_xarm6.urdf'
+        derived=load_model(urdf);derived['mm.planning_frame_yaw_in_base_rad']=yaw_offset
+        signature=robot_signature(urdf,[installed_share/('config/'+name) for name in
+            ('robot.yaml','remani.yaml','simulation_collision.yaml','coupled_execution.yaml','manual_control.yaml','arm_first.yaml')]+
+            [Path(share('rangermini_moveit_config'))/'config/rangermini_xarm6.srdf'],model_data=dict(derived, **planning_identity_overrides(args)))
+        for i,stage in enumerate(frozen['segments']):
+            if i>=len(goals) or stage.get('status')!='passed' or not stage.get('validation_passed') or stage['goal']!=goals[i] or stage['name']!=names[i]:break
+            old=json.loads((ws/stage['report']).read_text())
+            if old.get('build_consistency')!=consistency or old.get('model_signature')!=signature:
+                raise ValueError('resume prefix robot or executable identity differs')
+            if old.get('mesh_workers')!=(args.mesh_workers or 4):raise ValueError('resume mesh configuration differs')
+            reusable.append((stage,old))
+        report['reused_prefix_source']=str(args.resume_route.resolve());report['reused_prefix_segments']=len(reusable)
+        report['scope']+='; frozen validated prefix reused, not an independent full-route repetition'
+    if args.resume_route:
+        frozen_input=yaml.safe_load((output/'frozen_route_input.yaml').read_text())
+        frozen_input.update(reused_prefix_source=report['reused_prefix_source'],reused_prefix_segments=report['reused_prefix_segments'])
+        (output/'frozen_route_input.yaml').write_text(yaml.safe_dump(frozen_input,allow_unicode=True,sort_keys=False))
     previous = None
     route_begin = time.monotonic()
     for index,(name,goal) in enumerate(zip(names,goals)):
+        if index<len(reusable):
+            stage,previous=reusable[index];stage=copy.deepcopy(stage);stage['reused_from']=str(args.resume_route.resolve())
+            report['segments'].append(stage);continue
         moving = index > 0
         if previous is None:
             boundary = dict(start)
@@ -182,9 +218,11 @@ def main():
             '--optimizer-budget-ms',str(optimizer_budget),
             '--through-speed',str(patrol['through_speed_m_s']),
             '--time-profile','through','--max-time-scale',str(args.max_time_scale),
-            '--capture-diagnostics','--forward-only',
+            '--capture-diagnostics',
             '--minimum-turning-radius',str(patrol['min_turning_radius_m']),
             '--external-four-wheel-validation']
+        if patrol['forward_only']:command.append('--forward-only')
+        command.append('--skip-time-scaling-regression')
         if args.search_seed is not None: command += ['--search-seed',str(args.search_seed)]
         if args.arm_sampling: command += ['--arm-sampling',args.arm_sampling]
         if args.arm_extension_fraction is not None: command += ['--arm-extension-fraction',str(args.arm_extension_fraction)]
@@ -226,6 +264,12 @@ def main():
                     stage['status']='failed'
                     stage['reason']='candidate start p/v/a does not match the queued boundary'
         report['segments'].append(stage)
+        checkpoint = dict(report, status='in_progress',
+                          route_wall_s=time.monotonic()-route_begin)
+        checkpoint_path = output/'route_progress.json'
+        staging_path = output/'route_progress.pending.json'
+        staging_path.write_text(json.dumps(checkpoint,ensure_ascii=False,indent=2)+'\n')
+        staging_path.replace(checkpoint_path)
         if completed.returncode!=0 or stage.get('status')!='passed' or not stage.get('validation_passed'):
             report['reason']=stage.get('reason') or 'segment candidate or validation failed'
             break

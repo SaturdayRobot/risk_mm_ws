@@ -1,0 +1,26 @@
+{
+  "source": {
+    "archive_media_parts": 238,
+    "document_elements": {
+      "tables": 20,
+      "drawings": 17,
+      "objects": 52,
+      "pictures": 0,
+      "math_objects": 512,
+      "math_paragraphs": 14,
+      "bookmarks": 202
+    }
+  },
+  "output": {
+    "archive_media_parts": 238,
+    "document_elements": {
+      "tables": 20,
+      "drawings": 17,
+      "objects": 52,
+      "pictures": 0,
+      "math_objects": 512,
+      "math_paragraphs": 14,
+      "bookmarks": 202
+    }
+  }
+}

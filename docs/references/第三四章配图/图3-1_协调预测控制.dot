@@ -1,0 +1,15 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",nodesep=.32,ranksep=.43,pad=.15];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=13,margin=".18,.12",fillcolor="#f0f4f7",color="#456176",penwidth=1.3];
+edge [color="#456176",penwidth=1.3,arrowsize=.75,fontname="Noto Sans CJK SC",fontsize=11];
+env [label="环境几何\n与部件构型"];
+risk [label="鲁棒间隙\n与风险裕度"];
+pred [label="阶段约束下的\n转换安全预测"];
+ctrl [label="模式与时机选择\n连续反馈控制",fillcolor="#dce9f2"];
+robot [label="车臂实际运动"];
+est [label="状态集合滤波\n响应参数更新",fillcolor="#e7efe6"];
+env -> risk -> pred -> ctrl -> robot;
+robot -> est [label="实测响应"];
+est -> pred [label="更新预测范围"];
+est -> risk [label="状态范围"];
+}

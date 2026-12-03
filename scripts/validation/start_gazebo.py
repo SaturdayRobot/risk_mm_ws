@@ -14,13 +14,43 @@ import time
 import re
 import shlex
 from zoneinfo import ZoneInfo
+import yaml
 
 
-def check_static_consumers(ws):
+def check_archive_compilation(ws, archive):
+    """Reject stale objects even if the final executable was freshly relinked."""
+    relative = archive.relative_to(ws)
+    package = relative.parts[1]
+    target = archive.name.removeprefix('lib').removesuffix('.a')
+    directory = ws/'build'/package/'CMakeFiles'/(target+'.dir')
+    dependencies = list(directory.rglob('*.o.d'))
+    if not dependencies:
+        raise RuntimeError('missing compile dependency evidence: '+str(relative))
+    built_archive = ws/'build'/package/archive.name
+    if not built_archive.is_file() or hashlib.sha256(built_archive.read_bytes()).digest() != hashlib.sha256(archive.read_bytes()).digest():
+        raise RuntimeError('build/install archive mismatch: '+str(relative))
+    for listing in dependencies:
+        obj = listing.with_suffix('')
+        if not obj.is_file():
+            raise RuntimeError('missing compiled object: '+str(obj.relative_to(ws)))
+        timestamp = obj.stat().st_mtime_ns
+        if timestamp > built_archive.stat().st_mtime_ns:
+            raise RuntimeError('stale archive '+str(relative)+'; rebuild after '+str(obj.relative_to(ws)))
+        for token in shlex.split(listing.read_text().replace('\\\n', ' '))[1:]:
+            dependency = (ws/'build'/package/token).resolve()
+            if dependency.is_relative_to(ws) and (not dependency.is_file() or dependency.stat().st_mtime_ns > timestamp):
+                raise RuntimeError('stale compiled object '+str(obj.relative_to(ws))+'; rebuild after '+str(dependency.relative_to(ws)))
+    return len(dependencies)
+
+
+def check_static_consumers(ws, targets=None):
     """Check the actual CMake link inputs; snapshots alone cannot prove relinking."""
     result = {}
-    for package, names in [('mm_bringup', ['simulation_runtime', 'sim_control_gui', 'inspection_visualization', 'prepare_sim']),
-                           ('risk_mm_runtime', ['coupled_probe', 'scene_state_probe'])]:
+    compiled = {}
+    if targets is None:
+        targets = [('mm_bringup', ['simulation_runtime', 'sim_control_gui', 'inspection_visualization', 'prepare_sim']),
+                   ('risk_mm_runtime', ['coupled_probe', 'scene_state_probe', 'observation_goal_probe'])]
+    for package, names in targets:
         directory = ws/'build'/package
         for name in names:
             built = directory/name
@@ -49,11 +79,41 @@ def check_static_consumers(ws):
                     continue
                 if not archive.is_file() or archive.stat().st_mtime_ns > built.stat().st_mtime_ns:
                     raise RuntimeError('stale static consumer '+name+'; rebuild after '+str(archive.relative_to(ws)))
+                if archive not in compiled:
+                    compiled[archive] = check_archive_compilation(ws, archive)
                 archives[str(archive.relative_to(ws))] = hashlib.sha256(archive.read_bytes()).hexdigest()
             if not archives:
                 raise RuntimeError('no workspace static link evidence: '+name)
-            result[package+'/'+name] = {'elf_build_id': ids[0], 'static_archives_sha256': archives}
+            result[package+'/'+name] = {'elf_build_id': ids[0], 'static_archives_sha256': archives,
+                                       'compiled_objects_checked': sum(compiled[ws/path] for path in archives)}
     return result
+
+
+def freeze_contact_assets(ws, folder):
+    """Archive the checked derived contact mesh, rather than only its path."""
+    package = (ws/'install/mm_bringup/share/mm_bringup').resolve()
+    config = yaml.safe_load((package/'config/simulation_collision.yaml').read_text())
+    entry = config.get('head_contact_mesh')
+    if not entry:
+        return {}
+    relative = Path(entry['file'])
+    source = (package/relative).resolve()
+    if relative.is_absolute() or not source.is_relative_to(package):
+        raise ValueError('contact asset is outside the installed current package')
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    manifest = source.with_name('SOURCE.json')
+    provenance = json.loads(manifest.read_text())
+    if (provenance.get('status') != 'passed' or not provenance.get('closed_manifold') or
+            provenance.get('asset') != entry['file'] or
+            digest != entry['sha256'] or provenance.get('asset_sha256') != digest or
+            provenance.get('source_sha256') != entry['source_sha256']):
+        raise ValueError('contact asset/config/provenance identity mismatch')
+    target = folder/'inputs/mm_bringup'/relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, target)
+    shutil.copy2(manifest, target.with_name('SOURCE.json'))
+    return {'head_link': {'file': str(target), 'sha256': digest,
+                          'source_sha256': entry['source_sha256']}}
 
 
 def main():
@@ -62,6 +122,9 @@ def main():
     parser.add_argument('--stop', action='store_true')
     parser.add_argument('--check-build', action='store_true', help='check static consumers without starting or stopping services')
     parser.add_argument('--headless', action='store_true')
+    parser.add_argument('--runtime-prefix', default='', help='explicit diagnostic prefix for simulation_runtime only; recorded in the session command')
+    parser.add_argument('--debug-runtime', action='store_true', help='run only simulation_runtime under batch GDB for an explicit isolated diagnosis')
+    parser.add_argument('--record-response', action='store_true', help='record requested, limited and measured actuator response without sending extra motion')
     parser.add_argument('--domain', type=int)
     parser.add_argument('--port', type=int)
     parser.add_argument('--restore-state', type=Path, help='restore measured base pose and staged GUI target when reloading the backend')
@@ -74,6 +137,8 @@ def main():
     parser.add_argument('--arm-soft-margin-m', type=float)
     parser.add_argument('--arm-search-budget-ms', type=float)
     args = parser.parse_args()
+    if args.debug_runtime and args.runtime_prefix:
+        parser.error('--debug-runtime and --runtime-prefix are mutually exclusive')
     ws = Path(__file__).resolve().parents[2]
     if args.check_build:
         print(json.dumps({'status': 'passed', 'static_consumers': check_static_consumers(ws)}, indent=2))
@@ -157,12 +222,22 @@ def main():
             shutil.copytree(source, target)
         else:
             shutil.copy2(source, target)
+    contact_assets = freeze_contact_assets(ws, folder)
     for name in (() if args.world_file else ('s6_factory_inspection_v1.world', 's6_factory_inspection_v1.json', 'SOURCE.json')):
         source = ws / 'install/mm_bringup/share/mm_bringup/worlds' / name
         target = folder / 'inputs/mm_bringup/worlds' / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
-    command = [str(ws / 'scripts/in_env'), 'ros2', 'launch', 'mm_bringup', 'gazebo.launch.py', 'report_directory:='+str(folder)]
+    command = [str(ws / 'scripts/in_env')]
+    if args.debug_runtime:
+        command += ['env', 'ASAN_OPTIONS=detect_leaks=0:abort_on_error=1']
+    command += ['ros2', 'launch']
+    if args.debug_runtime:
+        command += ['--launch-prefix', "gdb -q -batch -return-child-result -ex 'set disable-randomization off' -ex 'handle SIGINT nostop noprint pass' -ex run -ex 'thread apply all bt 40' --args",
+                    '--launch-prefix-filter', '^simulation_runtime$']
+    elif args.runtime_prefix:
+        command += ['--launch-prefix', args.runtime_prefix, '--launch-prefix-filter', '^simulation_runtime$']
+    command += ['mm_bringup', 'gazebo.launch.py', 'report_directory:='+str(folder)]
     selected={}
     if args.world_file:
         world=args.world_file.resolve();metadata=args.world_metadata_file.resolve()
@@ -186,9 +261,10 @@ def main():
         shutil.copy2(args.restore_state, folder/'inputs/restart_state.json')
     if args.headless:
         command += ['gui:=false', 'rviz:=false', 'controls:=false']
+    if args.record_response: command.append('record_response:=true')
     identities={'installed_executables':{},'sources':{},'static_consumers':linked_inputs}
-    for package,names in [('mm_bringup',['simulation_runtime','sim_control_gui','inspection_visualization','prepare_sim']),
-                          ('risk_mm_runtime',['coupled_probe','scene_state_probe'])]:
+    for package,names in [('mm_bringup',['simulation_runtime','sim_control_gui','inspection_visualization','prepare_sim','moving_image_recorder']),
+                          ('risk_mm_runtime',['coupled_probe','scene_state_probe','observation_goal_probe'])]:
         for name in names:
             binary=ws/'install'/package/'lib'/package/name
             identities['installed_executables'][str(binary.relative_to(ws))]=hashlib.sha256(binary.read_bytes()).hexdigest()
@@ -206,6 +282,8 @@ def main():
               'report_dir': str(folder), 'status': 'running', 'returncode': None,
               'initial_world_yaw_rad': restored['base_pose'][2] if restored else (args.pose[2] if args.pose else 3.141592653589793),
               'explicit_spawn_pose':args.pose,'selected_inputs':selected,
+              'contact_mesh_assets':contact_assets,
+              'record_response':args.record_response,
               'arm_sampling':args.arm_sampling or 'configured_default','arm_extension_fraction':args.arm_extension_fraction,
               'arm_soft_margin_m':args.arm_soft_margin_m,'arm_search_budget_ms':args.arm_search_budget_ms,
               'code_identity_file':str(identity_file),

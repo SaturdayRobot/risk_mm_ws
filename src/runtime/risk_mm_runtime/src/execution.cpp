@@ -17,8 +17,9 @@ CoupledExecutor::CoupledExecutor(std::shared_ptr<ActuatorPort> actuator,std::sha
   :actuator_(std::move(actuator)),scene_(std::move(scene)),model_limits_(model_limits),limits_(limits) {}
 
 bool CoupledExecutor::prepare(std::shared_ptr<const Plan> plan,std::string id,std::string &reason) {
-  if(!plan || !plan->trajectory || !plan->failure.empty() || plan->mode!="coupled") {
-    reason="missing validated coupled polynomial";return false;
+  if(!plan || !plan->trajectory || !plan->failure.empty() ||
+     (plan->mode!="coupled" && plan->mode!="arm_first_arm" && plan->mode!="arm_first_base")) {
+    reason="missing validated motion polynomial";return false;
   }
   auto state=actuator_->feedback();
   if(!state.valid){reason="execution feedback invalid: "+state.reason;return false;}
@@ -42,7 +43,7 @@ bool CoupledExecutor::prepare(std::shared_ptr<const Plan> plan,std::string id,st
 
 bool CoupledExecutor::queue(std::shared_ptr<const Plan> next,std::string &reason) {
   const auto previous=queued_.empty()?plan_:queued_.back();
-  if(!previous || !next || !next->trajectory || !next->failure.empty() || previous->task.stop_at_goal ||
+  if(!previous || !next || previous->mode!="coupled" || next->mode!="coupled" || !next->trajectory || !next->failure.empty() || previous->task.stop_at_goal ||
      next->task.model_signature!=previous->task.model_signature || next->task.map_revision!=previous->task.map_revision) {
     reason="continuation requires matching validated moving-boundary plans";return false;
   }
@@ -108,9 +109,12 @@ void CoupledExecutor::tick(bool environment_current) {
     report_.max_base_error_m=std::max(report_.max_base_error_m,base_error);
     report_.max_arm_error_rad=std::max(report_.max_arm_error_rad,arm_error);
     if(base_error>limits_.max_base_error || std::abs(yaw_error)>limits_.max_yaw_error || arm_error>limits_.max_arm_error) {
-      cancel("measured tracking error exceeded limits");return;
+      cancel("measured tracking error exceeded limits: base_m="+std::to_string(base_error)+
+             ", yaw_rad="+std::to_string(yaw_error)+", arm_rad="+std::to_string(arm_error));return;
     }
-    double velocity=desired.forward_velocity+.8*(c*dx+s*dy);
+    // Longitudinal error decays with a 0.4 s nominal time constant. The
+    // downstream wheel acceleration and validated task limits remain active.
+    double velocity=desired.forward_velocity+2.5*(c*dx+s*dy);
     double omega=desired.velocity[2]+1.2*yaw_error+1.5*desired.forward_velocity*(-s*dx+c*dy);
     if(elapsed>=duration) {
       report_.phase="SETTLING";
@@ -121,9 +125,14 @@ void CoupledExecutor::tick(bool environment_current) {
     const double angular_limit=plan_->task.speed_limits[1]>0.?std::min(model_limits_.base_yaw_rate,plan_->task.speed_limits[1]):model_limits_.base_yaw_rate;
     velocity=std::clamp(velocity,-linear_limit,linear_limit);
     omega=std::clamp(omega,-angular_limit,angular_limit);
+    command.base_velocity_reference=velocity;command.base_yaw_rate_reference=omega;
     const auto wheels=mm_model::inverse(velocity,0.,omega,model_limits_.wheel_positions,model_limits_.wheel_radius,
                                         model_limits_.wheel_velocity,state.steer);
     command.steer=wheels.steer;command.wheel_velocity=wheels.speed;
+    if(plan_->mode=="arm_first_arm") {
+      command.steer=plan_->task.start_steer;command.wheel_velocity.fill(0.);
+      command.base_velocity_reference=command.base_yaw_rate_reference=0.;
+    }
     if(!actuator_->apply(command,collision)){cancel(collision);return;}
     if(!report_.started) {
       bool moved=std::hypot(state.position[0]-plan_->task.start[0],state.position[1]-plan_->task.start[1])>.001;
@@ -134,7 +143,7 @@ void CoupledExecutor::tick(bool environment_current) {
       if(base_error<limits_.position_tolerance && std::abs(yaw_error)<limits_.yaw_tolerance && arm_error<limits_.arm_tolerance && stopped(state))++settled_;
       else settled_=0;
       if(settled_>=3) {
-        actuator_->hold("coupled goal reached and measured stop confirmed");
+        if(plan_->mode!="arm_first_arm")actuator_->hold("goal reached and measured stop confirmed");
         report_.phase="COMPLETED";report_.completed=true;report_.success=true;report_.finish_ros_s=now;++report_.segments_completed;plan_.reset();
       } else if(elapsed-duration>limits_.settle_timeout_s)cancel("measured goal/stop confirmation timed out");
     }

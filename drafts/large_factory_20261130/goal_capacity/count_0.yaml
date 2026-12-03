@@ -1,0 +1,11 @@
+angle_unit: rad
+forward_only: true
+goals: []
+heading_frame: base_control
+min_turning_radius_m: 0.4
+optimizer_budget_ms: 30000.0
+position_frame: world
+schema_version: 1
+through_speed_m_s: 0.35
+world: s8_factory_hall_v1
+world_sha256: 676c431e41967a08f6d871030c6ece76e634f7ad8d70ac2dcb29ed69b2564802

@@ -1,0 +1,100 @@
+schema_version: 1
+scope: frozen static factory layouts and unseen task states; no online sensing or continuous-safety claim
+base_world: src/mm_bringup/worlds/s6_factory_inspection_v1.world
+base_metadata: src/mm_bringup/worlds/s6_factory_inspection_v1.json
+development_seeds: [42, 17]
+holdout_seeds: [73, 109]
+configuration:
+  speeds: [1.0, 1.8, 2.0]
+  optimizer_budget_ms: 5000.0
+  arm_search_budget_ms: 3000.0
+  arm_extension_fraction: 0.6
+  arm_soft_margin_m: 0.08
+  process_timeout_s: 90.0
+layouts:
+  nominal: {}
+  machining_parked:
+    model_offsets:
+      industrial_tool_cabinet: [-0.18, -0.08, 0.0]
+      industrial_parts_trolley: [0.12, 0.10, 0.0]
+  electrical_shifted:
+    model_offsets:
+      industrial_roller_conveyor: [0.18, 0.12, 0.0]
+      electrical_cabinets: [-0.12, 0.0, 0.0]
+      electric_status: [-0.12, 0.0, 0.0]
+  warehouse_parked:
+    model_offsets:
+      industrial_maintenance_cart: [7.8, 0.5, 0.0]
+      pallet_load: [-0.15, 0.10, 0.0]
+  service_lower:
+    part_offsets:
+      robot_service_alcove/service_crossbeam_collision: [0.0, 0.0, -0.04]
+      robot_service_alcove/service_crossbeam_visual: [0.0, 0.0, -0.04]
+cases:
+  - id: cnc_turn
+    split: development
+    layout: nominal
+    mechanism: turn_and_doorway_with_side_tool_cabinet
+    start_base: [-8.0, 0.0, 0.0]
+    goal_base: [-5.0, 2.3, 1.5707963267948966]
+    goal_arm: [-0.20, -0.70, -1.30, -0.10, -1.10, -0.70]
+  - id: electrical_entry
+    split: development
+    layout: nominal
+    mechanism: doorway_and_workstation_arm_change
+    start_base: [5.0, -0.1, 1.5707963267948966]
+    goal_base: [5.0, 2.4, 1.5707963267948966]
+    goal_arm: [0.0, -0.80, -1.40, 0.05, -0.90, -0.50]
+  - id: warehouse_entry
+    split: development
+    layout: nominal
+    mechanism: doorway_and_rack_approach
+    start_base: [5.0, 0.1, -1.5707963267948966]
+    goal_base: [5.0, -3.2, -1.5707963267948966]
+    goal_arm: [-0.35, -0.70, -1.35, 0.10, -1.10, -0.40]
+  - id: service_passage
+    split: development
+    layout: nominal
+    mechanism: low_crossbeam_and_side_guards
+    start_base: [-5.0, -1.8, -1.5707963267948966]
+    goal_base: [-5.0, -4.3, -1.5707963267948966]
+    goal_arm: [0.0, -0.90, -1.65, 0.15, -0.80, -0.20]
+  - id: cnc_unseen_state
+    split: holdout
+    layout: machining_parked
+    mechanism: changed_parking_start_heading_and_arm
+    start_base: [-7.7, 0.15, -0.08]
+    start_arm: [-0.20, -0.58, -1.10, -0.10, -1.40, -0.90]
+    goal_base: [-5.1, 2.35, 1.6207963267948966]
+    goal_arm: [-0.10, -0.75, -1.45, 0.10, -0.85, -0.40]
+  - id: electrical_unseen_turn
+    split: holdout
+    layout: electrical_shifted
+    mechanism: approach_from_opposite_side_and_shifted_workcell
+    start_base: [7.1, 0.0, 3.141592653589793]
+    start_arm: [-0.35, -0.62, -1.15, -0.10, -1.30, -1.00]
+    goal_base: [5.1, 2.3, 1.5707963267948966]
+    goal_arm: [-0.10, -0.80, -1.40, 0.05, -0.90, -0.50]
+  - id: warehouse_unseen_parking
+    split: holdout
+    layout: warehouse_parked
+    mechanism: changed_parked_cart_and_offset_aisle_approach
+    start_base: [4.85, 0.0, -1.59]
+    start_arm: [-0.15, -0.56, -1.02, -0.13249348115, -1.50566988238, -1.25102699388]
+    goal_base: [4.8, -3.4, -1.4707963267948965]
+    goal_arm: [-0.25, -0.90, -1.55, 0.05, -0.90, -0.50]
+  - id: service_unseen_clearance
+    split: holdout
+    layout: service_lower
+    mechanism: lower_crossbeam_and_perturbed_boundary_states
+    start_base: [-5.15, -1.8, -1.5107963267948965]
+    start_arm: [-0.20, -0.60, -1.20, -0.12, -1.40, -0.90]
+    goal_base: [-5.05, -4.25, -1.5707963267948966]
+    goal_arm: [0.05, -0.85, -1.55, 0.10, -0.90, -0.30]
+  - id: reject_inside_machine
+    split: negative
+    layout: nominal
+    mechanism: unsafe_goal_rejection
+    start_base: [-8.0, 0.0, 0.0]
+    goal_base: [-7.4, 4.2, 0.0]
+    expected_success: false

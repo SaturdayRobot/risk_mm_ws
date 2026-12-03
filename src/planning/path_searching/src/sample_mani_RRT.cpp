@@ -1,7 +1,9 @@
 #include "path_searching/sample_mani_RRT.h"
+#include "path_searching/state_key.hpp"
 #include <stdexcept>
 
 namespace mani_sample{
+  constexpr double kArmSearchTimeAllocation=3.;
   bool SampleMani::sampleManiSearch(const bool astar_succ, const Eigen::VectorXd &start_state, const Eigen::VectorXd &end_state,
                     const std::vector<Eigen::Vector3d> &car_state_list, const std::vector<Eigen::Vector3d> &car_state_list_check, 
                     const std::vector<double> &t_list, const std::vector<int> &singul_container, const int start_singul,// size = t_list.size()
@@ -59,7 +61,7 @@ namespace mani_sample{
         state_full.tail(manipulator_dof_) = mani_path[i];
         simple_path.push_back(state_full);
         yaw_list.push_back(car_state_list[i](2));
-        t_list_temp.push_back(t_list[i - 1]);
+        t_list_temp.push_back(reachable_sampling_ ? t_list_[i - 1] : t_list[i - 1]);
       }
 
       // rrt_plan_->smoothTraj(simple_path, yaw_list, t_list_temp);
@@ -121,7 +123,7 @@ namespace mani_sample{
     // std::cout << "index_last: " << index_last << std::endl;
     // index_front = index_last = 0;
 
-    auto it = node_pool_.lower_bound(string(1, index_front));
+    auto it = node_pool_.lower_bound(layerKey(index_front));
     for(; it != node_pool_.end() && it->second->index <= index_last; ++it){
       if(it->second->node_state == ManiPathNode::NODE_STATE::IN_TREE){
         state_full.head(mobile_base_dof_) = car_state_list[it->second->index].head(mobile_base_dof_);
@@ -139,7 +141,7 @@ namespace mani_sample{
 
     // if(index_front > 0){
     //   index_front = index_last = 0;
-    //   auto it = node_pool_.lower_bound(string(1, index_front));
+    //   auto it = node_pool_.lower_bound(layerKey(index_front));
     //   for(; it != node_pool_.end() && it->second->index <= index_last; ++it){
     //     if(it->second->node_state == ManiPathNode::NODE_STATE::IN_TREE){
     //       state_full.head(mobile_base_dof_) = car_state_list[it->second->index].head(mobile_base_dof_);
@@ -169,7 +171,7 @@ namespace mani_sample{
     // std::cout << "index_front: " << index_front << std::endl;
     // std::cout << "index_last: " << index_last << std::endl;
     // index_front = index_last = max_index_ - 1;
-    it = node_pool_.lower_bound(string(1, index_front));
+    it = node_pool_.lower_bound(layerKey(index_front));
     for(; it != node_pool_.end() && it->second->index <= index_last; ++it){
       if(it->second->node_state == ManiPathNode::NODE_STATE::IN_ANTI_TREE){
         state_full.head(mobile_base_dof_) = car_state_list[it->second->index].head(mobile_base_dof_);
@@ -187,7 +189,7 @@ namespace mani_sample{
 
     // if(index_last < max_index_ - 1){
     //   index_front = index_last = max_index_ - 1;
-    //   it = node_pool_.lower_bound(string(1, index_front));
+    //   it = node_pool_.lower_bound(layerKey(index_front));
     //   for(; it != node_pool_.end() && it->second->index <= index_last; ++it){
     //     if(it->second->node_state == ManiPathNode::NODE_STATE::IN_ANTI_TREE){
     //       state_full.head(mobile_base_dof_) = car_state_list[it->second->index].head(mobile_base_dof_);
@@ -291,9 +293,8 @@ namespace mani_sample{
       state_vector_temp.push_back(state_full);
       yaw_vector_temp.push_back(car_state_list[q_temp->index](2));
       if(q_temp->index > 0){
-        t_vector_temp.push_back(t_list[q_temp->index - 1]);
-        // singul_vector_temp.push_back(singul_container[q_temp->index - 1]);
-        singul_vector_temp.push_back(1);
+        t_vector_temp.push_back(reachable_sampling_ ? t_list_[q_temp->index - 1] : t_list[q_temp->index - 1]);
+        singul_vector_temp.push_back(singul_container[q_temp->index - 1]);
       }
       q_temp = q_temp->parent;
     }
@@ -304,21 +305,18 @@ namespace mani_sample{
     std::reverse(yaw_vector_temp.begin(), yaw_vector_temp.end());
     // std::cout << "test 9" << std::endl; 
     t_vector_temp.push_back(t_list_fill[0]);
-    int singul;
-    if(singul_vector_temp.size() == 0)
-      singul = (path_fill[1] - path_fill[0]).head(2).dot(Eigen::Vector2d(cos(yaw_list_fill[0]), sin(yaw_list_fill[0]))) >= 0 ? 1 : -1;
-    else
-      singul = singul_vector_temp.back();
-    // singul_vector_temp.push_back(singul);
-    singul_vector_temp.push_back(1);
-    for(int i = 1; i < path_fill_num - 1; ++i){
-      // singul = (path_fill[i + 1] - path_fill[i]).head(2).dot(Eigen::Vector2d(cos(yaw_list_fill[i]), sin(yaw_list_fill[i]))) >= 0 ? 1 : -1;
-      singul = (path_fill[i + 1] - path_fill[i]).head(2).dot((path_fill[i] - path_fill[i - 1]).head(2)) >= 0 ? singul : -singul;
-      // singul_vector_temp.push_back(singul);
-      singul_vector_temp.push_back(1);
-      state_vector_temp.push_back(path_fill[i]);
-      yaw_vector_temp.push_back(yaw_list_fill[i]);
-      t_vector_temp.push_back(t_list_fill[i]);
+    // Bridge edges use the same body headings as collision-checked RRT curves.
+    for(int i = 0; i < path_fill_num - 1; ++i){
+      const double heading=yaw_list_fill[i]+0.5*std::remainder(yaw_list_fill[i+1]-yaw_list_fill[i],2*M_PI);
+      const Eigen::Vector2d delta=(path_fill[i+1]-path_fill[i]).head(2);
+      const int gear=delta.norm()>1e-9 ? (delta.dot(Eigen::Vector2d(cos(heading),sin(heading)))>=0 ? 1 : -1)
+          : (singul_vector_temp.empty() ? 1 : singul_vector_temp.back());
+      singul_vector_temp.push_back(gear);
+      if(i>0){
+        state_vector_temp.push_back(path_fill[i]);
+        yaw_vector_temp.push_back(yaw_list_fill[i]);
+        t_vector_temp.push_back(t_list_fill[i]);
+      }
     }
     q_temp = q_an_t;
     while(q_temp != nullptr){
@@ -327,8 +325,8 @@ namespace mani_sample{
       state_vector_temp.push_back(state_full);
       yaw_vector_temp.push_back(car_state_list[q_temp->index](2));
       if(q_temp->index < max_index_ - 1){
-        t_vector_temp.push_back(t_list[q_temp->index]);
-        singul_vector_temp.push_back(1);
+        t_vector_temp.push_back(reachable_sampling_ ? t_list_[q_temp->index] : t_list[q_temp->index]);
+        singul_vector_temp.push_back(singul_container[q_temp->index]);
       }
       q_temp = q_temp->parent;
     }
@@ -399,6 +397,15 @@ namespace mani_sample{
     task_start_=start_state;task_goal_=end_state;
     layer_time_.assign(max_index_,0.);
     for(int i=1;i<max_index_;++i)layer_time_[i]=layer_time_[i-1]+t_list_[i-1];
+    if(reachable_sampling_){
+      if(!base_sampler_)throw std::runtime_error("missing original base sampling curve");
+      for(int edge=0;edge+1<max_index_;++edge)for(int k=0;k<check_num_;++k){
+        const auto exact=base_sampler_(edge+double(k)/check_num_);
+        const auto &recorded=car_state_list_check_[edge*check_num_+k];
+        if((exact-recorded).head(2).norm()>1e-6 || std::abs(std::remainder(exact[2]-recorded[2],2*M_PI))>1e-6)
+          throw std::runtime_error("base search curve and edge sample times disagree");
+      }
+    }
     // std::cout << "[sample mani]: Search begin. start: " << start_state.transpose() << " end: " << end_state.transpose() << std::endl;
     rclcpp::Time time_1 = rclcpp::Clock(RCL_STEADY_TIME).now();
     std::uniform_real_distribution<double> goal_dis(0.0, 1.0);
@@ -480,7 +487,7 @@ namespace mani_sample{
     bool dir = false;
     auto t_start = rclcpp::Clock(RCL_STEADY_TIME).now();
     // while(loop < max_loop_num_){
-    while(true){
+    while(!reachable_sampling_ || !have_path_){
       if((rclcpp::Clock(RCL_STEADY_TIME).now() - t_start).seconds() > max_mani_search_time_){
         break;
       }
@@ -728,7 +735,7 @@ namespace mani_sample{
         pre_idx = tree_min_index_;
     }
     Eigen::VectorXd cur_state = x->state;
-    auto it = node_pool_.lower_bound(string(1, pre_idx));
+    auto it = node_pool_.lower_bound(layerKey(pre_idx));
     double min_dis = 1.0e6;
     ManiPathNodePtr temp, q_near = nullptr;
     // if(!(it != node_pool_.end() && it->second->index == pre_idx)){
@@ -816,7 +823,7 @@ namespace mani_sample{
       }
     }
     // int next_check_num = tree_[next_idx].size();
-    auto it = node_pool_.lower_bound(string(1, next_idx));
+    auto it = node_pool_.lower_bound(layerKey(next_idx));
     ManiPathNodePtr q_temp;
     for(;it != node_pool_.end() && it->second->index == next_idx; ++it)
     {
@@ -898,7 +905,7 @@ namespace mani_sample{
         continue;
       }
       pre_idx = temp_it->second->index - 1;
-      pre_it = node_pool_.lower_bound(string(1, pre_idx));
+      pre_it = node_pool_.lower_bound(layerKey(pre_idx));
 
       for(; pre_it != node_pool_.end() && pre_it->second->index == pre_idx; ++pre_it){
         pre_node = pre_it->second;
@@ -1103,12 +1110,12 @@ namespace mani_sample{
   }
 
   string SampleMani::calculateValue(int &idx, const Eigen::VectorXd &state){
-    string ret(1, idx);
+    string ret=layerKey(idx);
     int k;
     for(int i = 0; i < manipulator_dof_; ++i){
       k = round(state(i) * 100.0);
       string s(std::to_string(k));
-      ret += s;
+      ret += ":" + s;
     }
     return ret;
   }
@@ -1141,7 +1148,8 @@ namespace mani_sample{
     this->car_state_list_check_ = car_state_list_check;
     this->t_list_.clear();
     for(unsigned int i = 0; i < t_list.size(); ++i){
-      this->t_list_.push_back(t_list[i] * 3.0);
+      // The arm search reserves time that reachable-mode output also retains.
+      this->t_list_.push_back(t_list[i] * kArmSearchTimeAllocation);
     }
     // this->t_list_ = t_list * 3.0;
     this->max_index_ = car_state_list.size();
@@ -1158,7 +1166,6 @@ namespace mani_sample{
       return true;
     }
     
-    Eigen::Matrix4d T_q_now = Eigen::Matrix4d::Zero();
     int index = cur_state->index;
     double tau = t_list_[index];
     
@@ -1169,16 +1176,27 @@ namespace mani_sample{
       return true;
     }
 
-    Eigen::Vector3d xt;
-    for (int i = 1; i < check_num_; ++i){   
-      xt = car_state_list_check_[index * check_num_ + i];
-      T_q_now << cos(xt[2]), -sin(xt[2]), 0, xt(0),
-                 sin(xt[2]),  cos(xt[2]), 0, xt(1),
-                 0,           0,          1, 0,
-                 0,           0,          0, 1;
-      if(mm_config_->checkManicollision(xt, (cur_state->state + (next_state->state - cur_state->state) * double(i) / double(check_num_)), false)){
-        return true;
+    int subdivision=1;
+    if(reachable_sampling_){
+      if(!base_sampler_)throw std::runtime_error("reachable edge checking requires the original base curve");
+      subdivision=std::max(subdivision,static_cast<int>(std::ceil(dif/(.01*check_num_))));
+      for(int k=0;k<check_num_;++k){
+        const auto &a=car_state_list_check_[index*check_num_+k];
+        const auto &b=k+1<check_num_?car_state_list_check_[index*check_num_+k+1]:car_state_list_[index+1];
+        subdivision=std::max(subdivision,static_cast<int>(std::ceil((b-a).head(2).norm()/.01)));
+        subdivision=std::max(subdivision,static_cast<int>(std::ceil(std::abs(std::remainder(b[2]-a[2],2*M_PI))/.01)));
       }
+    }
+    // Integer refinement retains every original sample. Extra samples follow
+    // the exact Kino time profile rather than an interpolated chassis chord.
+    const int samples=check_num_*subdivision;
+    for(int sample=1;sample<samples;++sample){
+      const double fraction=double(sample)/samples;
+      const Eigen::Vector3d base=reachable_sampling_?
+          base_sampler_(index+fraction):
+          car_state_list_check_[index*check_num_+sample];
+      if(mm_config_->checkManicollision(base,cur_state->state+
+          (next_state->state-cur_state->state)*fraction,false))return true;
     }
     return false;
   }

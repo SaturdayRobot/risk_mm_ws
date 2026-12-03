@@ -18,6 +18,8 @@ struct ActuatorCommand {
   unsigned long map_revision{0};
   std::array<double,6> arm{};
   std::array<double,4> steer{},wheel_velocity{};
+  // Recorded references before the motor rate/acceleration limiter.
+  double base_velocity_reference{0},base_yaw_rate_reference{0};
 };
 class ActuatorPort {
  public:

@@ -22,6 +22,9 @@ from rclpy.qos import qos_profile_sensor_data
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--distance', type=float, default=.6)
+    parser.add_argument('--arm-target', choices=('delta_q1', 'display', 'stow'), default='delta_q1')
+    parser.add_argument('--arm-offsets', type=float, nargs=6, default=[0.]*6, help='explicit per-task calibration perturbation, not an ARM_FIRST target')
+    parser.add_argument('--q1-offset', type=float, default=0., help='explicit calibration offset on the chosen arm target')
     parser.add_argument('--session', type=Path)
     parser.add_argument('--abort-on-first', action='store_true', help='test scene invalidation during the first motion only')
     args = parser.parse_args()
@@ -102,8 +105,10 @@ def main():
         report['initial_state'] = initial
         report['model_signature'] = latest.model_signature
         report['map_revision'] = latest.map_revision
-        report['initial_yaw_error_rad'] = abs(math.remainder(initial[2]-math.pi, 2*math.pi))
-        assert report['initial_yaw_error_rad'] < .02, 'whole robot initial world heading differs from pi'
+        expected_yaw = float(session.get('initial_world_yaw_rad', math.pi))
+        report['expected_initial_yaw_rad'] = expected_yaw
+        report['initial_yaw_error_rad'] = abs(math.remainder(initial[2]-expected_yaw, 2*math.pi))
+        assert report['initial_yaw_error_rad'] < .02, 'whole robot heading differs from the frozen spawn heading'
         request = PlanCoupled.Request(task_id='coupled_acceptance', model_signature=latest.model_signature,
                                      map_revision=latest.map_revision, goal=initial)
         manual = folder/'inputs/mm_bringup/config/manual_control.yaml'
@@ -113,7 +118,22 @@ def main():
         report['drive_yaw_in_base_rad'] = drive_yaw
         request.goal[0] += args.distance*math.cos(initial[2]+drive_yaw)
         request.goal[1] += args.distance*math.sin(initial[2]+drive_yaw)
-        request.goal[3] += .04
+        if args.arm_target in ('display', 'stow'):
+            robot = yaml.safe_load((folder/'inputs/mm_bringup/config/robot.yaml').read_text())
+            request.goal[3:] = robot['display_arm' if args.arm_target == 'display' else 'stow']
+        else:
+            request.goal[3] += .04
+        if not math.isfinite(args.q1_offset):
+            raise ValueError('finite calibration q1 offset required')
+        if not all(math.isfinite(v) for v in args.arm_offsets):
+            raise ValueError('finite arm offsets required')
+        for i, value in enumerate(args.arm_offsets):
+            request.goal[3+i] += value
+        request.goal[3] += args.q1_offset
+        report['arm_offsets_rad'] = args.arm_offsets
+        report['q1_offset_rad'] = args.q1_offset
+        report['arm_target'] = args.arm_target
+        report['goal'] = list(request.goal)
         request.model_signature = 'wrong-model'
         rejected = call(PlanCoupled, '/coupled/plan', request)
         assert not rejected.accepted

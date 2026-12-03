@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "scope": "original head collision mesh inside closed conservative convex hull; no physical contact/execution claim",
+  "source_uri": "package://rangermini_description/meshes/head_link.stl",
+  "source_sha256": "7271fa334aca025bd108917f95d3a694e65a76053105d10a8a456666e89ca925",
+  "robot_urdf_sha256": "1364843505dbe3122a364044fc67f1edf2cef229c61060b3e2c8ed671df19b0c",
+  "asset": "meshes/contact/head_link_convex.stl",
+  "asset_sha256": "5c489bd8d35b07cbf610c2ddf341088ba7d2ce0d1b9c5fca67946641f972508d",
+  "original_unique_vertices": 12531,
+  "hull_vertices": 321,
+  "triangles": 638,
+  "volume_m3": 0.0014822156902245442,
+  "max_original_vertex_plane_violation_m": 2.7755575615628914e-17,
+  "closed_manifold": true,
+  "euler_characteristic": 2,
+  "coordinate_frame": "unchanged head_link collision frame",
+  "derivation": "scipy.spatial.ConvexHull; original mesh licence and provenance retained"
+}

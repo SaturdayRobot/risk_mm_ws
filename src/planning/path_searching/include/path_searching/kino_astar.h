@@ -147,6 +147,9 @@ class KinoAstar{
     std::vector<ompl::base::StateSpacePtr> shotptr_list_;
     int shotptrindex_;
     bool forward_only_{false};
+    bool fixed_manipulator_{false};
+    Eigen::VectorXd fixed_configuration_;
+    bool basePathCollision(const Eigen::Vector3d &pose,double &distance);
 
     bool is_shot_succ_= false;
 
@@ -176,6 +179,7 @@ class KinoAstar{
     // void init();
     void reset();
     void setForwardOnly(bool enabled,double turning_radius=.55);
+    void setFixedManipulator(bool enabled) {fixed_manipulator_=enabled;}
     void setRandomSeed(std::uint32_t seed) { if(mani_sample_)mani_sample_->setRandomSeed(seed); }
 
 

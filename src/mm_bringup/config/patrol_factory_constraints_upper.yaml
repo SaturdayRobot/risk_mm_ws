@@ -1,0 +1,144 @@
+schema_version: 1
+world: s9_factory_constraints_v1
+world_sha256: cfed4f367e8c1ff3d58be455b981d76b7d04e1959ae6c718d7cbbe6103927676
+position_frame: world
+heading_frame: base_control
+angle_unit: rad
+through_speed_m_s: 0.35
+optimizer_budget_ms: 30000.0
+forward_only: true
+min_turning_radius_m: 0.4
+goals:
+- id: upper_low_gauge
+  base:
+  - -9.398561067483454
+  - 4.570727016866314
+  - -0.08777932380396222
+  arm:
+  - -0.2596609852372459
+  - -0.9584874286163564
+  - -0.3314862040262591
+  - -1.106223966745173
+  - -0.46527238755341305
+  - -1.8365398729507056
+  label: upper_low_gauge
+  description: 约束驱动移动巡检，采图不触发停车。
+  observation_id: upper_low_gauge
+- id: upper_device_panel
+  base:
+  - -7.35
+  - 4.65
+  - 0.0
+  arm:
+  - -0.2210625336101334
+  - -0.3258181557296412
+  - -2.06779929244804
+  - 0.9367100651105794
+  - 0.2919214413932106
+  - -0.46469036542840997
+  label: upper_device_panel
+  description: 约束驱动移动巡检，采图不触发停车。
+  observation_id: upper_device_panel
+- id: upper_exit
+  base:
+  - -4.3
+  - 4.65
+  - 0.0
+  arm:
+  - -0.2210625336101334
+  - -0.3258181557296412
+  - -2.06779929244804
+  - 0.9367100651105794
+  - 0.2919214413932106
+  - -0.46469036542840997
+  label: upper_exit
+  description: 约束驱动移动巡检，采图不触发停车。
+- id: upper_return_turn
+  base:
+  - 0.0
+  - 3.4
+  - -1.5707963267948966
+  arm:
+  - -0.2210625336101334
+  - -0.3258181557296412
+  - -2.06779929244804
+  - 0.9367100651105794
+  - 0.2919214413932106
+  - -0.46469036542840997
+  label: upper_return_turn
+  description: 约束驱动移动巡检，采图不触发停车。
+- id: upper_return_east
+  base:
+  - -3.0
+  - 2.3
+  - 3.141592653589793
+  arm:
+  - -0.2210625336101334
+  - -0.3258181557296412
+  - -2.06779929244804
+  - 0.9367100651105794
+  - 0.2919214413932106
+  - -0.46469036542840997
+  label: upper_return_east
+  description: 约束驱动移动巡检，采图不触发停车。
+- id: upper_return_west
+  base:
+  - -11.5
+  - 2.3
+  - 3.141592653589793
+  arm:
+  - -0.2210625336101334
+  - -0.3258181557296412
+  - -2.06779929244804
+  - 0.9367100651105794
+  - 0.2919214413932106
+  - -0.46469036542840997
+  label: upper_return_west
+  description: 约束驱动移动巡检，采图不触发停车。
+- id: upper_return_prepare
+  base:
+  - -15.0
+  - 2.3
+  - 3.141592653589793
+  arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  label: upper_return_prepare
+  description: 约束驱动移动巡检，采图不触发停车。
+- id: upper_return_west_turn
+  base:
+  - -19.0
+  - 3.4
+  - 1.5707963267948966
+  arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  label: upper_return_west_turn
+  description: 约束驱动移动巡检，采图不触发停车。
+- id: upper_return_entry
+  base:
+  - -15.0
+  - 4.55
+  - 0.0
+  arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  label: upper_return_entry
+  description: 约束驱动移动巡检，采图不触发停车。
+observation_spec_sha256: 921fe4f6204b66bb40a07315ef8de8eba159a784af304101dcd36f42c70d533c
+nominal_origin_control:
+- -10.3
+- 4.55
+- 0.0

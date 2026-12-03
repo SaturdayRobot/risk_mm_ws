@@ -4,6 +4,7 @@
 #include <tinyxml2.h>
 #include <yaml-cpp/yaml.h>
 #include <algorithm>
+#include <limits>
 #include <cmath>
 #include <fstream>
 #include <iomanip>
@@ -55,7 +56,7 @@ WorldScene::WorldScene(const std::string &world_file,const std::string &metadata
   if(metadata["world_sha256"].as<std::string>()!=signature_)throw std::runtime_error("World/metadata version mismatch");
   const auto bounds=metadata["map_bounds"];
   if(bounds.size()!=6)throw std::runtime_error("Missing bounded free-space semantics");
-  for(size_t i=0;i<6;++i)bounds_[i]=bounds[i].as<double>();
+  for(size_t i=0;i<6;++i) {bounds_[i]=bounds[i].as<double>();if(!std::isfinite(bounds_[i]))throw std::runtime_error("Nonfinite world bounds");}
   if(!(bounds_[0]<bounds_[1] && bounds_[2]<bounds_[3] && bounds_[4]<bounds_[5]))
     throw std::runtime_error("Invalid world bounds");
   tinyxml2::XMLDocument xml;
@@ -63,6 +64,24 @@ WorldScene::WorldScene(const std::string &world_file,const std::string &metadata
   auto *sdf=xml.FirstChildElement("sdf");
   auto *world=sdf?sdf->FirstChildElement("world"):nullptr;
   if(!world)throw std::runtime_error("Missing SDF world");
+  // Exact equipment refinement requires a complete supported hierarchy. Never
+  // interpret imported/nested/dynamic or frame-qualified geometry as empty.
+  const auto complete=[&](auto &&self,const tinyxml2::XMLElement *element,bool in_model)->void {
+    const std::string kind=element->Name();
+    bool readonly_camera=false;
+    if(kind=="plugin") {
+      const auto *parent=element->Parent()?element->Parent()->ToElement():nullptr;
+      const char *type=parent?parent->Attribute("type"):nullptr,*file=element->Attribute("filename");
+      readonly_camera=parent && std::string(parent->Name())=="sensor" && type && std::string(type)=="camera" &&
+          file && std::string(file)=="libgazebo_ros_camera.so";
+    }
+    if(kind=="include" || kind=="actor" || (kind=="plugin" && !readonly_camera) || (kind=="model" && in_model))
+      throw std::runtime_error("Unsupported element in complete static scene: "+kind);
+    if(kind=="pose" && (element->Attribute("relative_to") || element->Attribute("rotation_format") || element->Attribute("degrees")))
+      throw std::runtime_error("Unsupported pose convention in complete static scene");
+    for(auto *child=element->FirstChildElement();child;child=child->NextSiblingElement())self(self,child,in_model || kind=="model");
+  };
+  complete(complete,world,false);
   bool floor=false;
   for(auto *model=world->FirstChildElement("model");model;model=model->NextSiblingElement("model")) {
     const std::string name=model->Attribute("name");
@@ -79,7 +98,17 @@ WorldScene::WorldScene(const std::string &world_file,const std::string &metadata
         if(auto *shape=geometry->FirstChildElement("box")) {
           const auto size=vector(shape->FirstChildElement("size")->GetText());
           if((size.array()<=0).any())throw std::runtime_error("Invalid world collision box");
-          boxes_.push_back({name+"/"+collision->Attribute("name"),transform.translation(),transform.linear().cwiseAbs()*size});
+          if(name=="floor") {
+            // A finite support slab must cover the complete declared map.
+            // Slopes and extra support surfaces need a different ground model.
+            const auto low=transform.translation()-size/2.;
+            const auto high=transform.translation()+size/2.;
+            if(floor || (transform.linear()-Eigen::Matrix3d::Identity()).norm()>1e-8 ||
+               low.x()>bounds_[0] || high.x()<bounds_[1] ||
+               low.y()>bounds_[2] || high.y()<bounds_[3])
+              throw std::runtime_error("Unsupported or incomplete floor slab");
+            floor=true;floor_z_=high.z();
+          } else boxes_.push_back({name+"/"+collision->Attribute("name"),transform.translation(),transform.linear().cwiseAbs()*size});
         } else if(auto *plane=geometry->FirstChildElement("plane")) {
           if(floor || (transform.linear()*vector(plane->FirstChildElement("normal")->GetText())-Eigen::Vector3d::UnitZ()).norm()>1e-8)
             throw std::runtime_error("Unsupported support-plane geometry");
@@ -90,6 +119,21 @@ WorldScene::WorldScene(const std::string &world_file,const std::string &metadata
   }
   if(!floor || boxes_.empty() || metadata["collision_boxes"].size()!=boxes_.size())
     throw std::runtime_error("Incomplete scene or missing support plane");
+}
+
+std::optional<double> WorldScene::equipmentDistance(const Eigen::Vector3d &point,double radius) const {
+  if(!point.allFinite() || !std::isfinite(radius) || radius<=0. ||
+      point.x()-radius<=bounds_[0] || point.x()+radius>=bounds_[1] ||
+      point.y()-radius<=bounds_[2] || point.y()+radius>=bounds_[3] ||
+      point.z()<floor_z_ || point.z()+radius>=bounds_[5])return std::nullopt;
+  double squared=std::numeric_limits<double>::infinity();
+  for(const auto &box:boxes_) {
+    const Eigen::Vector3d delta=(point-box.center).cwiseAbs()-box.size/2.;
+    if(delta.maxCoeff()<=0.)return delta.maxCoeff();
+    squared=std::min(squared,delta.cwiseMax(0.).squaredNorm());
+  }
+  if(!std::isfinite(squared))return std::nullopt;
+  return std::sqrt(squared);
 }
 
 unsigned long WorldScene::revision() const {return std::stoul(signature_.substr(0,12),nullptr,16);}

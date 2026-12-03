@@ -1,0 +1,1471 @@
+{
+  "path": "drafts/thesis_format_alignment_20261129/何泽宇-大论文 终稿.docx",
+  "bytes": 55820699,
+  "styles_count": 203,
+  "style_counts": [
+    [
+      "Normal",
+      934
+    ],
+    [
+      "正文文本首行缩进",
+      197
+    ],
+    [
+      "图表注",
+      152
+    ],
+    [
+      "题注",
+      50
+    ],
+    [
+      "TOC 3",
+      27
+    ],
+    [
+      "Heading 3",
+      27
+    ],
+    [
+      "TOC 2",
+      22
+    ],
+    [
+      "Heading 2",
+      22
+    ],
+    [
+      "Heading 1",
+      13
+    ],
+    [
+      "TOC 1",
+      12
+    ],
+    [
+      "(direct/default)",
+      2
+    ]
+  ],
+  "direct_paragraph_formats": [
+    [
+      "('center', None, None)",
+      276
+    ],
+    [
+      "(None, None, (('left', None), ('right', None), ('firstLine', '560'), ('hanging', None)))",
+      224
+    ],
+    [
+      "('center', (('before', None), ('after', None), ('line', '240'), ('lineRule', 'auto')), None)",
+      191
+    ],
+    [
+      "('both', (('before', '0'), ('after', '0'), ('line', '440'), ('lineRule', 'exact')), (('left', None), ('right', None), ('firstLine', '560'), ('hanging', None)))",
+      101
+    ],
+    [
+      "(None, None, (('left', None), ('right', None), ('firstLine', '240'), ('hanging', None)))",
+      89
+    ],
+    [
+      "('center', (('before', None), ('after', None), ('line', '360'), ('lineRule', 'auto')), None)",
+      85
+    ],
+    [
+      "(None, (('before', '0'), ('after', '0'), ('line', None), ('lineRule', None)), None)",
+      79
+    ],
+    [
+      "(None, None, (('left', None), ('right', None), ('firstLine', None), ('hanging', '560')))",
+      69
+    ],
+    [
+      "(None, None, None)",
+      59
+    ],
+    [
+      "(None, (('before', '312'), ('after', '312'), ('line', None), ('lineRule', None)), None)",
+      55
+    ],
+    [
+      "('both', None, (('left', None), ('right', None), ('firstLine', None), ('hanging', '0')))",
+      25
+    ],
+    [
+      "(None, (('before', '0'), ('after', '0'), ('line', '360'), ('lineRule', 'auto')), None)",
+      25
+    ],
+    [
+      "(None, (('before', None), ('after', None), ('line', '240'), ('lineRule', 'auto')), None)",
+      20
+    ],
+    [
+      "('center', (('before', None), ('after', None), ('line', '288'), ('lineRule', 'auto')), None)",
+      18
+    ],
+    [
+      "('both', (('before', '0'), ('after', '0'), ('line', None), ('lineRule', None)), None)",
+      17
+    ],
+    [
+      "(None, (('before', None), ('after', None), ('line', '288'), ('lineRule', 'auto')), None)",
+      15
+    ],
+    [
+      "('center', (('before', None), ('after', None), ('line', '240'), ('lineRule', 'atLeast')), None)",
+      12
+    ],
+    [
+      "(None, (('before', '50'), ('after', '50'), ('line', '360'), ('lineRule', 'auto')), None)",
+      10
+    ],
+    [
+      "(None, (('before', '0'), ('after', '0'), ('line', None), ('lineRule', None)), (('left', None), ('right', None), ('firstLine', None), ('hanging', '0')))",
+      10
+    ],
+    [
+      "(None, (('before', '312'), ('after', '312'), ('line', None), ('lineRule', None)), (('left', None), ('right', None), ('firstLine', None), ('hanging', '0')))",
+      7
+    ]
+  ],
+  "direct_run_fonts": [
+    [
+      "('Times New Roman', 'Times New Roman', '宋体;SimSun', 'Times New Roman')",
+      485
+    ],
+    [
+      "(None, None, None, 'Arial')",
+      347
+    ],
+    [
+      "(None, None, None, '宋体;SimSun')",
+      239
+    ],
+    [
+      "(None, None, 'Times New Roman', None)",
+      114
+    ],
+    [
+      "('黑体;SimHei', '黑体;SimHei', '黑体;SimHei', None)",
+      35
+    ],
+    [
+      "(None, None, '黑体;SimHei', None)",
+      15
+    ],
+    [
+      "('宋体;SimSun', '宋体;SimSun', '宋体;SimSun', '宋体;SimSun')",
+      13
+    ],
+    [
+      "('黑体;SimHei', '黑体;SimHei', None, '黑体;SimHei')",
+      8
+    ],
+    [
+      "('Segoe UI', 'Segoe UI', None, 'Segoe UI')",
+      7
+    ],
+    [
+      "(None, None, '宋体;SimSun', 'Times New Roman')",
+      5
+    ],
+    [
+      "('宋体;SimSun', '宋体;SimSun', None, '宋体;SimSun')",
+      4
+    ],
+    [
+      "('Times New Roman', 'Times New Roman', None, 'Times New Roman')",
+      3
+    ],
+    [
+      "('Arial', 'Arial', None, 'Arial')",
+      3
+    ],
+    [
+      "('黑体;SimHei', '黑体;SimHei', '黑体;SimHei', '黑体;SimHei')",
+      1
+    ],
+    [
+      "('等线;DengXian', '等线;DengXian', '等线;DengXian', '等线;DengXian')",
+      1
+    ]
+  ],
+  "direct_run_sizes": [
+    [
+      "28",
+      2297
+    ],
+    [
+      "24",
+      1634
+    ],
+    [
+      "36",
+      51
+    ],
+    [
+      "32",
+      21
+    ],
+    [
+      "21",
+      12
+    ],
+    [
+      "52",
+      6
+    ],
+    [
+      "44",
+      5
+    ],
+    [
+      "20",
+      3
+    ],
+    [
+      "30",
+      2
+    ],
+    [
+      "13",
+      1
+    ],
+    [
+      "84",
+      1
+    ],
+    [
+      "22",
+      1
+    ]
+  ],
+  "paragraph_count": 1458,
+  "nonempty_paragraphs": 1177,
+  "table_count": 15,
+  "drawings": 56,
+  "legacy_picts": 1,
+  "inline_shapes": 556,
+  "equations": 0,
+  "sections": [
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1440",
+        "right": "1797",
+        "bottom": "1440",
+        "left": "1797",
+        "header": "851",
+        "footer": "992",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "decimal",
+        null
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1440",
+        "right": "1797",
+        "bottom": "1440",
+        "left": "1797",
+        "header": "851",
+        "footer": "992",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "decimal",
+        null
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1440",
+        "right": "1797",
+        "bottom": "1440",
+        "left": "1797",
+        "header": "851",
+        "footer": "992",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "decimal",
+        null
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1440",
+        "right": "1797",
+        "bottom": "1440",
+        "left": "1797",
+        "header": "851",
+        "footer": "992",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "decimal",
+        null
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "upperRoman",
+        "1"
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": true,
+      "headers": [
+        null,
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null,
+        null
+      ],
+      "pgNumType": [
+        "upperRoman",
+        null
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": true,
+      "headers": [],
+      "footers": [],
+      "pgNumType": null
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "upperRoman",
+        null
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "decimal",
+        "1"
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "decimal",
+        null
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "decimal",
+        null
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "decimal",
+        null
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "decimal",
+        null
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "decimal",
+        null
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "decimal",
+        null
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "decimal",
+        null
+      ]
+    },
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": null,
+      "titlePg": false,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": [
+        "decimal",
+        null
+      ]
+    }
+  ],
+  "defaults": {
+    "fonts": {
+      "ascii": "Liberation Serif",
+      "hAnsi": "Liberation Serif",
+      "eastAsia": "Noto Serif CJK SC",
+      "cs": "DejaVu Sans"
+    },
+    "size": "24",
+    "spacing": null
+  },
+  "samples": [
+    {
+      "style": "Normal",
+      "text": "Wuhan Institute of Technology"
+    },
+    {
+      "style": "Normal",
+      "text": "硕士学位论文"
+    },
+    {
+      "style": "Normal",
+      "text": "基于麦克风阵列的压力容器泄漏"
+    },
+    {
+      "style": "Normal",
+      "text": "检测与定位研究"
+    },
+    {
+      "style": "Normal",
+      "text": "学科专业：  控制工程 "
+    },
+    {
+      "style": "Normal",
+      "text": "研 究 生：  何泽宇         "
+    },
+    {
+      "style": "Normal",
+      "text": "指导教师：  李自成  教授  "
+    },
+    {
+      "style": "Normal",
+      "text": "蔡  凯  高级工程师"
+    },
+    {
+      "style": "Normal",
+      "text": "培养单位：  电气信息学院"
+    },
+    {
+      "style": "Normal",
+      "text": "        "
+    },
+    {
+      "style": "Normal",
+      "text": "二 ○ 二 六 年 五 月"
+    },
+    {
+      "style": "Normal",
+      "text": "分类号：TN911.7                            学校代号：10490"
+    },
+    {
+      "style": "Normal",
+      "text": "学 号：22303010093                        密    级：公开    "
+    },
+    {
+      "style": "Normal",
+      "text": "武汉工程大学硕士学位论文"
+    },
+    {
+      "style": "Normal",
+      "text": "基于麦克风阵列的压力容器泄漏"
+    },
+    {
+      "style": "Normal",
+      "text": "检测与定位研究"
+    },
+    {
+      "style": "Normal",
+      "text": "作者姓名：何泽宇     指导教师姓名、职称：李自成 教授"
+    },
+    {
+      "style": "Normal",
+      "text": "                                       蔡  凯 高级工程师"
+    },
+    {
+      "style": "Normal",
+      "text": "申请学位类别：电子信息硕士       专业学位类别名称：控制工程"
+    },
+    {
+      "style": "Normal",
+      "text": "研究方向：工业过程故障诊断"
+    },
+    {
+      "style": "Normal",
+      "text": "论文提交日期：2026年5月29日 论文答辩日期：2026年5月14日"
+    },
+    {
+      "style": "Normal",
+      "text": "学位授予单位：  武汉工程大学  学位授予日期：2026年6月22日"
+    },
+    {
+      "style": "Normal",
+      "text": "答辩委员会主席：  陈轩恕   "
+    },
+    {
+      "style": "Normal",
+      "text": "Research on Pressure Vessel Leakage Detection and Localization Based on Microphone Array"
+    },
+    {
+      "style": "Normal",
+      "text": "A Thesis Submitted for the Degree of Master"
+    },
+    {
+      "style": "Normal",
+      "text": "               "
+    },
+    {
+      "style": "Normal",
+      "text": "Major：Control Engineering "
+    },
+    {
+      "style": "Normal",
+      "text": "Candidate： He Zeyu"
+    },
+    {
+      "style": "Normal",
+      "text": "Supervisor：Prof. Li Zicheng  "
+    },
+    {
+      "style": "Normal",
+      "text": "Sr. Eng. Cai Kai"
+    },
+    {
+      "style": "Normal",
+      "text": "Wuhan  Institute  of  Technology"
+    },
+    {
+      "style": "Normal",
+      "text": "Wuhan, Hubei 430073, P. R. China"
+    },
+    {
+      "style": "Normal",
+      "text": "独 创 性 声 明"
+    },
+    {
+      "style": "Normal",
+      "text": "    本人声明所呈交的学位论文是我个人在导师指导下进行的研究工作及取得的研究成果。尽我所知，除文中已经标明引用的内容外，本论文不包含任何其他个人或集体已经发表或撰写过的研究成果。对本文的研究做出贡献的个人和集体，均已在文中以明确方式标明。本人完全意识到本声明的法律结果由本人承担。"
+    },
+    {
+      "style": "Normal",
+      "text": "                                学位论文作者签名： "
+    },
+    {
+      "style": "Normal",
+      "text": "                                              年   月   日"
+    },
+    {
+      "style": "Normal",
+      "text": "学位论文版权使用授权书"
+    },
+    {
+      "style": "Normal",
+      "text": "    本学位论文作者完全了解我校有关保留、使用学位论文的规定，即：我校有权保留并向国家有关部门或机构送交论文的复印件和电子版，允许论文被查阅。本人授权武汉工程大学研究生院可以将本学位论文的全部或部分内容编入有关数据库进行检索，可以采用影印、缩印或扫描等复制手段保存和汇编本学位论文。"
+    },
+    {
+      "style": "Normal",
+      "text": "           保  密Ο ， 在    年解密后适用本授权书。"
+    },
+    {
+      "style": "Normal",
+      "text": "本论文属于√√"
+    },
+    {
+      "style": "Normal",
+      "text": "√"
+    },
+    {
+      "style": "Normal",
+      "text": "√"
+    },
+    {
+      "style": "Normal",
+      "text": "           不保密Ο。"
+    },
+    {
+      "style": "Normal",
+      "text": "    （请在以上方框内打“√”）"
+    },
+    {
+      "style": "Normal",
+      "text": "学位论文作者签名：                  指导教师签名：    "
+    },
+    {
+      "style": "Normal",
+      "text": "                 年   月   日                 年   月   日"
+    },
+    {
+      "style": "Heading 1",
+      "text": "\t\t摘  要"
+    },
+    {
+      "style": "Normal",
+      "text": "压力容器作为石油、化工、电力等工业领域的关键承压设备，其运行安全性直接关系到生产稳定与人员安全。微小孔径泄漏作为压力容器早期故障的典型表现形式，若未能及时发现并定位，极易演变为重大安全事故。因此，开展压力容器早期微小孔径泄漏检测与定位研究对工业压力容器的安全运行具有重要意义。本文以压力容器泄漏为研究对象，针对压力容器早期微小孔径泄漏信号信噪比低、特征微弱难以提取、泄漏源定位精度不高等问题，采用麦克风阵列采集压力容器早期微小孔径泄漏的声发射信号，围绕信号预处理、特征提取、工况识"
+    },
+    {
+      "style": "Normal",
+      "text": "(1) 阐述了压力容器气体泄漏声学信号的产生机理，分析了麦克风阵列信号处理基础理论，包括窄带与宽带信号模型、近场与远场假设以及阵列几何结构。在此基础上，设计并搭建了基于8元均匀圆阵的压力容器泄漏采集实验平台，用于采集0.1mm、0.5mm、1.0mm、2.0mm四种典型孔径工况下的原始泄漏声信号，为后续识别检测与定位研究提供了理论与数据支撑。"
+    },
+    {
+      "style": "Normal",
+      "text": "(2) 针对压力容器微小孔径泄漏信号易受背景噪声干扰的问题，提出了一种基于改进牛顿拉夫逊优化算法(Improved Newton-Raphson-Based Optimizer, INRBO)优化变分模态分解(Variational Mode Decomposition, VMD)的信号预处理模型。在牛顿拉夫逊优化算法基础上引入Bernoulli混沌映射种群初始化、动态决策因子与额外探索分量进行改进，以最小样本熵为适应度函数自适应搜索VMD的最优惩罚因子与模态层数，有效避免了"
+    },
+    {
+      "style": "TOC 1",
+      "text": "\t\t\t第1章\t绪论\t1"
+    },
+    {
+      "style": "TOC 1",
+      "text": "\t\t参考文献\t91"
+    },
+    {
+      "style": "Normal",
+      "text": "第1章：绪论。阐述本文的研究背景及意义，介绍气体泄漏声学信号处理、识别检测及DOA估计方法的研究现状，分析现有研究仍可改进的地方，明确本文的研究内容与结构安排。"
+    },
+    {
+      "style": "Heading 1",
+      "text": "\t\t参考文献"
+    }
+  ],
+  "text_sha256": "4c31b77d652b4cec550869738519e4be6a4af01101d2f583ee94cb047e1c20dc",
+  "text_chars": 64606
+}
+{
+  "path": "docs/references/基于环境风险的移动机械臂自适应协同避障研究_初稿.docx",
+  "bytes": 16276430,
+  "styles_count": 91,
+  "style_counts": [
+    [
+      "Body Text",
+      614
+    ],
+    [
+      "Compact",
+      373
+    ],
+    [
+      "(direct/default)",
+      128
+    ],
+    [
+      "论文公式",
+      82
+    ],
+    [
+      "toc 3",
+      62
+    ],
+    [
+      "heading 3",
+      62
+    ],
+    [
+      "First Paragraph",
+      54
+    ],
+    [
+      "toc 2",
+      41
+    ],
+    [
+      "heading 2",
+      41
+    ],
+    [
+      "toc 1",
+      15
+    ],
+    [
+      "heading 1",
+      15
+    ],
+    [
+      "MTDisplayEquation",
+      12
+    ],
+    [
+      "Subtitle",
+      2
+    ],
+    [
+      "Title",
+      2
+    ],
+    [
+      "Table Caption",
+      1
+    ]
+  ],
+  "direct_paragraph_formats": [
+    [
+      "('center', (('before', '40'), ('after', '40'), ('line', '269'), ('lineRule', 'auto')), (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      341
+    ],
+    [
+      "('both', None, None)",
+      338
+    ],
+    [
+      "(None, None, None)",
+      207
+    ],
+    [
+      "('center', None, (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      173
+    ],
+    [
+      "('left', None, (('left', '0'), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      82
+    ],
+    [
+      "('both', None, (('left', '397'), ('right', None), ('firstLine', None), ('hanging', '397')))",
+      80
+    ],
+    [
+      "(None, (('before', '0'), ('after', '0'), ('line', '280'), ('lineRule', 'auto')), (('left', '440'), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      62
+    ],
+    [
+      "(None, (('before', '20'), ('after', '20'), ('line', '270'), ('lineRule', 'auto')), (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      52
+    ],
+    [
+      "('center', None, (('left', '0'), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      43
+    ],
+    [
+      "(None, (('before', '0'), ('after', '0'), ('line', '280'), ('lineRule', 'auto')), (('left', '220'), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      41
+    ],
+    [
+      "(None, (('before', '40'), ('after', '40'), ('line', '269'), ('lineRule', 'auto')), (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      32
+    ],
+    [
+      "('center', None, None)",
+      19
+    ],
+    [
+      "(None, (('before', '0'), ('after', '0'), ('line', '280'), ('lineRule', 'auto')), (('left', '0'), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      15
+    ],
+    [
+      "(None, (('before', '0'), ('after', '120'), ('line', None), ('lineRule', None)), (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      6
+    ],
+    [
+      "('center', (('before', None), ('after', '440'), ('line', None), ('lineRule', None)), (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      4
+    ],
+    [
+      "('both', None, (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      4
+    ],
+    [
+      "(None, (('before', None), ('after', '440'), ('line', None), ('lineRule', None)), None)",
+      2
+    ],
+    [
+      "(None, (('before', '840'), ('after', '440'), ('line', None), ('lineRule', None)), None)",
+      1
+    ],
+    [
+      "(None, (('before', '0'), ('after', None), ('line', None), ('lineRule', None)), None)",
+      1
+    ]
+  ],
+  "direct_run_fonts": [
+    [
+      "('Times New Roman', 'Times New Roman', '宋体', None)",
+      1200
+    ],
+    [
+      "(None, None, None, None)",
+      1183
+    ],
+    [
+      "('黑体', '黑体', None, None)",
+      94
+    ],
+    [
+      "('黑体', '黑体', '黑体', None)",
+      59
+    ],
+    [
+      "(None, None, '宋体', None)",
+      1
+    ]
+  ],
+  "direct_run_sizes": [
+    [
+      "21",
+      777
+    ],
+    [
+      "24",
+      580
+    ],
+    [
+      "20",
+      580
+    ],
+    [
+      "28",
+      14
+    ],
+    [
+      "60",
+      1
+    ],
+    [
+      "36",
+      1
+    ],
+    [
+      "22",
+      1
+    ]
+  ],
+  "paragraph_count": 1504,
+  "nonempty_paragraphs": 1479,
+  "table_count": 20,
+  "drawings": 17,
+  "legacy_picts": 0,
+  "inline_shapes": 52,
+  "equations": 512,
+  "sections": [
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": {
+        "num": null,
+        "space": "720",
+        "sep": null
+      },
+      "titlePg": true,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": null
+    }
+  ],
+  "defaults": {
+    "fonts": {
+      "ascii": null,
+      "hAnsi": null,
+      "eastAsia": null,
+      "cs": null
+    },
+    "size": "24",
+    "spacing": {
+      "before": null,
+      "after": "200",
+      "line": null,
+      "lineRule": null
+    }
+  },
+  "samples": [
+    {
+      "style": "Subtitle",
+      "text": "硕士学位论文初稿"
+    },
+    {
+      "style": "Title",
+      "text": "基于环境风险的移动机械臂\n自适应协同避障研究"
+    },
+    {
+      "style": "Subtitle",
+      "text": "Research on Adaptive Cooperative Obstacle Avoidance for Mobile Manipulators Based on Environmental Risk"
+    },
+    {
+      "style": "(direct/default)",
+      "text": "作者  王才亮"
+    },
+    {
+      "style": "(direct/default)",
+      "text": "培养单位  武汉工程大学电气信息学院"
+    },
+    {
+      "style": "(direct/default)",
+      "text": "学科专业与学位类别  待填写"
+    },
+    {
+      "style": "(direct/default)",
+      "text": "2026年10月"
+    },
+    {
+      "style": "(direct/default)",
+      "text": "\n"
+    },
+    {
+      "style": "Title",
+      "text": "目录"
+    },
+    {
+      "style": "toc 1",
+      "text": "\t摘要\t6"
+    },
+    {
+      "style": "toc 1",
+      "text": "\tAbstract\t7"
+    },
+    {
+      "style": "toc 1",
+      "text": "\t主要符号与缩略语\t8"
+    },
+    {
+      "style": "toc 1",
+      "text": "\t第1章 绪论\t10"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t1.1 研究背景与意义\t10"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t1.2 移动机械臂系统与移动操作研究现状\t14"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.2.1 移动操作平台与系统构型\t14"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.2.2 移动操作任务的规划与控制层级\t16"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t1.3 移动机械臂全身运动规划研究现状\t17"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.3.1 分阶段规划与全身联合规划研究\t17"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.3.2 多模式协同规划与监督切换\t18"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t1.4 移动机械臂动态避障与安全控制研究现状\t20"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.4.1 全身轨迹跟踪与约束控制\t20"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.4.2 动态障碍预测与风险约束\t21"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.4.3 研究评述与问题归纳\t22"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t1.5 研究内容与章节安排\t22"
+    },
+    {
+      "style": "toc 1",
+      "text": "\t第2章 移动机械臂建模与统一问题定义\t24"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.1 研究对象与建模层级\t24"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.2 坐标系与广义构型\t26"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.3 四轮独立驱动-独立转向底盘运动学\t28"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.4 机械臂正运动学与雅可比\t31"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.5 全身运动学与约束单元\t33"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.6 全身动力学建模\t34"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.7 工作空间建模与分析\t37"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.8 全身碰撞几何与安全裕度\t41"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.9 统一约束与两类研究问题\t43"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.10 本章小结\t43"
+    },
+    {
+      "style": "toc 1",
+      "text": "\t第3章 环境风险驱动的车臂协调自适应与预测安全切换控制\t45"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t3.1 车臂协调避障问题描述\t45"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.1.1 预测状态与执行响应模型\t46"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.1.2 协调模式与转换阶段\t47"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.1.3 模型适用范围与任务条件\t48"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t3.2 面向协调转换的环境约束与风险裕度表征\t48"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.2.1 部件几何与构型空间间隙\t49"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.2.2 基于集合支撑函数的不确定性收紧\t49"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.2.3 固定物理尺度下的风险裕度归一化\t51"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.2.4 约束敏感性与车臂运动的相互限制\t51"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.2.5 采样保持条件下的时域风险覆盖\t52"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t3.3 执行不确定性的集合估计与在线更新\t52"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.3.1 执行响应的参数化描述\t53"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.3.2 含测量误差的参数一致集合\t53"
+    },
+    {
+      "style": "toc 1",
+      "text": "\t参考文献\t102"
+    },
+    {
+      "style": "heading 1",
+      "text": "摘要"
+    },
+    {
+      "style": "heading 1",
+      "text": "第1章 绪论"
+    },
+    {
+      "style": "Body Text",
+      "text": "耦合规划同时优化底盘运动和机械臂构型，能够利用车臂冗余绕开局部障碍，或在底盘活动受限时通过机械臂调整末端和整机包络。其代价是变量维度、非凸碰撞条件和在线计算负担随之增加。国际研究已在全身MPC、非完整运动约束、连续任务规划和任务优先级切换等方面验证了相关思路[31][32][33][40][42]。国内研究则分别关注人机共融制造中的全身动态避障、基于障碍状态分类的MPC，以及高维空间碰撞检测[43][44][39]；其中R18目前可核对的证据限于作者摘要，故本文只概述其方法类"
+    },
+    {
+      "style": "Body Text",
+      "text": "全文共六章。第1章介绍背景、相关工作及问题；第2章定义模型与统一约束；第3章研究环境风险驱动的自适应协调能力、转换可行性及前瞻决策；第4章生成模式内具体轨迹并讨论动态控制扩展；第5章组织当前平台工程证据与研究对照实验；第6章总结已完成工作、待检验主张和适用边界。"
+    },
+    {
+      "style": "heading 1",
+      "text": "参考文献"
+    },
+    {
+      "style": "Compact",
+      "text": "根目录小论文Word稿"
+    }
+  ],
+  "text_sha256": "8990bc8b9f2120f81a3b9b8f807e7f1f3f442bbac3bea768f485fd0c716e440b",
+  "text_chars": 78510
+}

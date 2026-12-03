@@ -1,0 +1,89 @@
+schema_version: 1
+world: s9_factory_constraints_v1
+world_sha256: cfed4f367e8c1ff3d58be455b981d76b7d04e1959ae6c718d7cbbe6103927676
+position_frame: world
+heading_frame: base_control
+angle_unit: rad
+through_speed_m_s: 0.35
+optimizer_budget_ms: 30000.0
+forward_only: true
+min_turning_radius_m: 0.4
+goals:
+- id: lower_approach
+  base:
+  - -1.5
+  - -9.4
+  - -1.5707963267948966
+  arm:
+  - -2.483704423746831
+  - -1.304844863743755
+  - -0.15750424613695937
+  - 1.6075578122730372
+  - -0.5487464690232178
+  - -1.1144818882771452
+  label: lower_approach
+  description: 约束驱动移动巡检，采图不触发停车。
+- id: lower_valve
+  base:
+  - -1.5
+  - -10.944874780989863
+  - -1.5707963267948966
+  arm:
+  - -2.483704423746831
+  - -1.304844863743755
+  - -0.15750424613695937
+  - 1.6075578122730372
+  - -0.5487464690232178
+  - -1.1144818882771452
+  label: lower_valve
+  description: 约束驱动移动巡检，采图不触发停车。
+  observation_id: lower_valve
+- id: under_tray_gauge
+  base:
+  - -2.729693683269167
+  - -12.636886141292054
+  - 3.15699624070824
+  arm:
+  - -1.506577610688692
+  - 0.6028110876299615
+  - -1.8725776893434476
+  - 1.7105329451873754
+  - -1.67297
+  - -0.8944091737655567
+  label: under_tray_gauge
+  description: 约束驱动移动巡检，采图不触发停车。
+  observation_id: under_tray_gauge
+- id: lower_rear_panel
+  base:
+  - -5.881449299973972
+  - -11.54884848514024
+  - 3.154728515641486
+  arm:
+  - 0.29382485658704416
+  - -0.2535464565574391
+  - -1.9488655533107513
+  - 0.3647447484671004
+  - -0.35858634037552306
+  - -0.3707410310012
+  label: lower_rear_panel
+  description: 约束驱动移动巡检，采图不触发停车。
+  observation_id: lower_rear_panel
+- id: lower_exit
+  base:
+  - -15.0
+  - -10.3
+  - 3.141592653589793
+  arm:
+  - 0.29382485658704416
+  - -0.2535464565574391
+  - -1.9488655533107513
+  - 0.3647447484671004
+  - -0.35858634037552306
+  - -0.3707410310012
+  label: lower_exit
+  description: 约束驱动移动巡检，采图不触发停车。
+observation_spec_sha256: 921fe4f6204b66bb40a07315ef8de8eba159a784af304101dcd36f42c70d533c
+nominal_origin_control:
+- -13.0
+- -10.3
+- 0.0

@@ -1,0 +1,32 @@
+Starting >>> mm_utils
+Starting >>> xarm_description
+Finished <<< xarm_description [0.08s]
+Starting >>> rangermini_description
+Finished <<< mm_utils [0.15s]
+Starting >>> plan_env
+Finished <<< rangermini_description [0.10s]
+Starting >>> traj_utils
+Finished <<< traj_utils [0.07s]
+Starting >>> risk_mm_interfaces
+Finished <<< plan_env [0.13s]
+Starting >>> mm_config
+Finished <<< mm_config [0.17s]
+Starting >>> path_searching
+Finished <<< path_searching [0.14s]
+Starting >>> traj_opt
+Finished <<< risk_mm_interfaces [0.44s]
+Starting >>> mm_model
+Finished <<< traj_opt [0.18s]
+Starting >>> remani_adapter
+Finished <<< mm_model [0.33s]
+Starting >>> rangermini_moveit_config
+Finished <<< remani_adapter [0.48s]
+Starting >>> risk_mm_runtime
+Finished <<< rangermini_moveit_config [0.35s]
+Finished <<< risk_mm_runtime [0.26s]
+Starting >>> mm_bringup
+[Processing: mm_bringup]
+[Processing: mm_bringup]
+Finished <<< mm_bringup [1min 0s]
+
+Summary: 14 packages finished [1min 2s]

@@ -1,0 +1,33 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>基于麦克风阵列的压力容器泄漏检测与定位研究</title>
+<meta name="Author" content="lp"/>
+<meta name="Creator" content="Writer"/>
+<meta name="Producer" content="LibreOffice 7.3"/>
+<meta name="CreationDate" content=""/>
+</head>
+<body>
+<doc>
+  <page width="595.303937" height="841.889764">
+    <word xMin="284.600000" yMin="75.725764" xMax="295.100000" yMax="89.375764">摘</word>
+    <word xMin="300.400000" yMin="75.725764" xMax="310.900000" yMax="89.375764">要</word>
+    <word xMin="275.300000" yMin="123.100764" xMax="293.300000" yMax="146.500764">摘</word>
+    <word xMin="302.300000" yMin="123.100764" xMax="320.300000" yMax="146.500764">要</word>
+    <word xMin="104.800000" yMin="173.000764" xMax="524.800000" yMax="188.600764">压力容器作为石油、化工、电力等工业领域的关键承压设备，其运行安全性直接</word>
+    <word xMin="80.800000" yMin="219.800764" xMax="524.800000" yMax="235.400764">关系到生产稳定与人员安全。微小孔径泄漏作为压力容器早期故障的典型表现形式，</word>
+    <word xMin="80.800000" yMin="266.600764" xMax="524.800000" yMax="282.200764">若未能及时发现并定位，极易演变为重大安全事故。因此，开展压力容器早期微小孔</word>
+    <word xMin="80.800000" yMin="313.400764" xMax="524.800000" yMax="329.000764">径泄漏检测与定位研究对工业压力容器的安全运行具有重要意义。本文以压力容器泄</word>
+    <word xMin="80.800000" yMin="360.200764" xMax="524.800000" yMax="375.800764">漏为研究对象，针对压力容器早期微小孔径泄漏信号信噪比低、特征微弱难以提取、</word>
+    <word xMin="80.800000" yMin="407.000764" xMax="524.800000" yMax="422.600764">泄漏源定位精度不高等问题，采用麦克风阵列采集压力容器早期微小孔径泄漏的声发</word>
+    <word xMin="80.800000" yMin="453.800764" xMax="524.800000" yMax="469.400764">射信号，围绕信号预处理、特征提取、工况识别检测到泄漏源定位方法开展了较为系</word>
+    <word xMin="80.800000" yMin="500.600764" xMax="308.800000" yMax="516.200764">统深入的理论和实验研究，主要工作如下：</word>
+    <word xMin="104.800000" yMin="540.500764" xMax="118.792000" yMax="556.100764">(1)</word>
+    <word xMin="121.800000" yMin="540.500764" xMax="517.800000" yMax="556.100764">阐述了压力容器气体泄漏声学信号的产生机理，分析了麦克风阵列信号处理</word>
+    <word xMin="80.800000" yMin="587.300764" xMax="524.800000" yMax="602.900764">基础理论，包括窄带与宽带信号模型、近场与远场假设以及阵列几何结构。在此基础</word>
+    <word xMin="80.800000" yMin="634.100764" xMax="514.488000" yMax="649.700764">上，设计并搭建了基于8元均匀圆阵的压力容器泄漏采集实验平台，用于采集</word>
+    <word xMin="80.800000" yMin="680.900764" xMax="515.400000" yMax="696.500764">0.1mm、0.5mm、1.0mm、2.0mm四种典型孔径工况下的原始泄漏声信号，为后续识</word>
+    <word xMin="296.300000" yMin="760.950764" xMax="299.297000" yMax="772.650764">I</word>
+  </page>
+</doc>
+</body>
+</html>

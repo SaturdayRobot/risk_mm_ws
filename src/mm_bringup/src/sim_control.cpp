@@ -19,6 +19,9 @@
 #include <deque>
 #include <sstream>
 #include <mutex>
+#include <fstream>
+#include <filesystem>
+#include <iomanip>
 #include "mm_bringup/sim_control.hpp"
 
 namespace risk_mm {
@@ -56,6 +59,36 @@ class SimControl final : public rclcpp::Node, public ActuatorPort {
   double coupled_command_ros_s_{0};
   ActuatorCommand coupled_command_;
   double auto_arm_rate_{.35},auto_steer_rate_{M_PI_2},auto_wheel_rate_{10.},auto_wheel_accel_{5.};
+  std::ofstream response_log_;
+  template<class Values> void responseArray(const char *name,const Values &values) {
+    response_log_<<",\""<<name<<"\":[";bool first=true;
+    for(double value:values){if(!first)response_log_<<',';first=false;response_log_<<value;}
+    response_log_<<']';
+  }
+  void recordResponse(double stamp) {
+    if(!response_log_.is_open() || owner_plan_.empty() || !coupled_received_)return;
+    const auto state=snapshot();
+    response_log_<<std::setprecision(17)<<std::boolalpha<<"{\"schema\":1,\"ros_s\":"<<stamp
+      <<",\"steady_ns\":"<<std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count()
+      <<",\"model_signature\":"<<std::quoted(model_signature_)<<",\"owner_plan\":"<<std::quoted(owner_plan_)
+      <<",\"command_ros_s\":"<<coupled_command_ros_s_<<",\"valid\":"<<state.valid;
+    if(state.valid) {
+      response_log_<<",\"joint_stamp_ros_s\":"<<rclcpp::Time(feedback_->header.stamp).seconds()
+        <<",\"odom_stamp_ros_s\":"<<rclcpp::Time(odom_->header.stamp).seconds()
+        <<",\"base_velocity_reference\":"<<coupled_command_.base_velocity_reference
+        <<",\"base_yaw_rate_reference\":"<<coupled_command_.base_yaw_rate_reference;
+      responseArray("requested_arm",coupled_command_.arm);responseArray("applied_arm",arm_applied_);
+      responseArray("requested_steer",coupled_command_.steer);responseArray("applied_steer",steer_applied_);
+      responseArray("requested_wheel_velocity",coupled_command_.wheel_velocity);responseArray("applied_wheel_velocity",wheel_applied_);
+      responseArray("measured_state",state.position);responseArray("measured_velocity",state.velocity);
+      responseArray("measured_steer",state.steer);responseArray("measured_wheel_velocity",state.wheel_velocity);
+      const auto &p=odom_->pose.pose.position;const auto &q=odom_->pose.pose.orientation;
+      const auto &v=odom_->twist.twist.linear;const auto &w=odom_->twist.twist.angular;
+      responseArray("truth_pose_xyzw",std::array<double,7>{{p.x,p.y,p.z,q.x,q.y,q.z,q.w}});
+      responseArray("truth_twist",std::array<double,6>{{v.x,v.y,v.z,w.x,w.y,w.z}});
+    }else response_log_<<",\"reason\":"<<std::quoted(state.reason);
+    response_log_<<"}\n";
+  }
   double parameter(const char *key) const {return config_[key].as<double>();}
   bool fresh(const std_msgs::msg::Header &header,double age) {
     const auto delta=now().nanoseconds()-rclcpp::Time(header.stamp).nanoseconds();
@@ -180,16 +213,21 @@ class SimControl final : public rclcpp::Node, public ActuatorPort {
       if(coupled_received_ && owner_fault_.empty()) {
         std::map<std::string,double> measured;
         for(size_t i=0;i<feedback_->name.size();++i)measured[feedback_->name[i]]=feedback_->position[i];
-        bool aligned=true;
         for(size_t i=0;i<6;++i) {
           arm_applied_[i]=approach(arm_applied_[i],coupled_command_.arm[i],auto_arm_rate_*dt);
           arm_hold_[i]=arm_applied_[i];
         }
         for(size_t i=0;i<4;++i) {
           steer_applied_[i]=approach(steer_applied_[i],coupled_command_.steer[i],auto_steer_rate_*dt);
-          aligned=aligned && std::abs(measured[steer_[i]]-coupled_command_.steer[i])<.04;
         }
-        for(size_t i=0;i<4;++i)wheel_applied_[i]=approach(wheel_applied_[i],aligned?coupled_command_.wheel_velocity[i]:0.,auto_wheel_accel_*dt);
+        for(size_t i=0;i<4;++i) {
+          // Least-squares rolling component along the measured wheel heading.
+          // Startup alignment is handled by the coupled executor; steering
+          // lag during motion must not brake every wheel discontinuously.
+          const double rolling_rate=coupled_command_.wheel_velocity[i]*
+              std::cos(coupled_command_.steer[i]-measured[steer_[i]]);
+          wheel_applied_[i]=approach(wheel_applied_[i],rolling_rate,auto_wheel_accel_*dt);
+        }
       } else wheel_applied_.fill(0.);
     } else if(ready) {
       std::map<std::string,double> measured;for(size_t i=0;i<feedback_->name.size();++i)measured[feedback_->name[i]]=feedback_->position[i];
@@ -215,6 +253,7 @@ class SimControl final : public rclcpp::Node, public ActuatorPort {
     } else wheel_applied_.fill(0.);
     if(!arm_applied_.empty())arm_pub_->publish(array(arm_applied_));
     steer_pub_->publish(array(steer_applied_));wheel_pub_->publish(array(wheel_applied_));
+    recordResponse(stamp);
     if(stamp-last_status_>=.1) {
       std::ostringstream out;out<<std::boolalpha<<"{\"ready\":"<<ready<<",\"arm_command_active\":"<<arm_active
         <<",\"base_command_active\":"<<base_active<<",\"owner_plan\":\""<<owner_plan_<<"\",\"reason\":\""<<(ready?(owner_plan_.empty()?"manual Gazebo control":"coupled actuator ownership"):"missing/stale joint feedback")<<"\",\"wheel_applied\":[";
@@ -277,6 +316,14 @@ public:
     if(rclcpp::ok())wheel_pub_->publish(array(wheel_applied_));
   }
   SimControl(const rclcpp::NodeOptions &options,const std::string &signature):Node("sim_control",options),model_signature_(signature) {
+    bool record=false;get_parameter_or("record_response",record,false);
+    if(record) {
+      std::string directory;get_parameter_or("report_directory",directory,std::string{});
+      if(directory.empty())throw std::runtime_error("response recording requires report directory");
+      std::filesystem::create_directories(directory);const auto file=std::filesystem::path(directory)/"actuator_response.jsonl";
+      if(std::filesystem::exists(file))throw std::runtime_error("refusing to overwrite response evidence");
+      response_log_.open(file);if(!response_log_)throw std::runtime_error("cannot open response record");
+    }
     auto share=[](const std::string &p){return ament_index_cpp::get_package_share_directory(p);};
     config_=YAML::LoadFile(share("mm_bringup")+"/config/manual_control.yaml");
     arm_hold_=YAML::LoadFile(share("mm_bringup")+"/config/robot.yaml")["display_arm"].as<std::vector<double>>();

@@ -17,6 +17,7 @@
 #include "mm_config/mm_config.hpp"
 #include "path_searching/rrt.h"
 #include <fstream>
+#include <functional>
 
 namespace mani_sample {
 
@@ -62,6 +63,7 @@ namespace mani_sample {
     std::vector<double> t_list_;
 
     
+    std::function<Eigen::Vector3d(double)> base_sampler_;
     bool have_path_;
     Eigen::VectorXd min_joint_pos_, max_joint_pos_;
     double max_joint_vel_, max_joint_acc_;
@@ -136,6 +138,7 @@ namespace mani_sample {
       node_gen_.seed(seed+2U);
       if(rrt_plan_)rrt_plan_->setRandomSeed(seed+3U);
     }
+    void setBaseSampler(std::function<Eigen::Vector3d(double)> sampler){base_sampler_=std::move(sampler);}
     void setParam(rclcpp::Node::SharedPtr& nh, const std::shared_ptr<remani_planner::MMConfig> &mm_config);
     void init(const std::vector<Eigen::Vector3d> &car_state_list, const std::vector<Eigen::Vector3d> &car_state_list_check, const std::vector<double> &t_list);
     void reset();

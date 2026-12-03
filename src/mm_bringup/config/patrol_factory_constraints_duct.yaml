@@ -1,0 +1,144 @@
+schema_version: 1
+world: s9_factory_constraints_v1
+world_sha256: cfed4f367e8c1ff3d58be455b981d76b7d04e1959ae6c718d7cbbe6103927676
+position_frame: world
+heading_frame: base_control
+angle_unit: rad
+through_speed_m_s: 0.35
+optimizer_budget_ms: 30000.0
+forward_only: true
+min_turning_radius_m: 0.4
+goals:
+- id: duct_low_gauge
+  base:
+  - 14.3
+  - -4.8
+  - 0.0
+  arm:
+  - -0.6998767861489914
+  - -0.6002650101872864
+  - -0.2072028186914849
+  - -0.607807435340656
+  - -1.5380057586770357
+  - 0.805836955505483
+  label: duct_low_gauge
+  description: 约束驱动移动巡检，采图不触发停车。
+  observation_id: duct_low_gauge
+- id: duct_upper_instrument
+  base:
+  - 16.0
+  - -4.8
+  - 0.0
+  arm:
+  - -0.23893223057989865
+  - -0.5174196229674256
+  - -1.7607267903689026
+  - 0.9716151295456487
+  - 0.32220902630310916
+  - -0.50991430553061
+  label: duct_upper_instrument
+  description: 约束驱动移动巡检，采图不触发停车。
+  observation_id: duct_upper_instrument
+- id: duct_exit
+  base:
+  - 18.5
+  - -4.8
+  - 0.0
+  arm:
+  - -0.23893223057989865
+  - -0.5174196229674256
+  - -1.7607267903689026
+  - 0.9716151295456487
+  - 0.32220902630310916
+  - -0.50991430553061
+  label: duct_exit
+  description: 约束驱动移动巡检，采图不触发停车。
+- id: duct_return_east
+  base:
+  - 20.0
+  - -3.0
+  - 1.5707963267948966
+  arm:
+  - -0.23893223057989865
+  - -0.5174196229674256
+  - -1.7607267903689026
+  - 0.9716151295456487
+  - 0.32220902630310916
+  - -0.50991430553061
+  label: duct_return_east
+  description: 约束驱动移动巡检，采图不触发停车。
+- id: duct_return_north
+  base:
+  - 18.0
+  - -2.6
+  - 3.141592653589793
+  arm:
+  - -0.23893223057989865
+  - -0.5174196229674256
+  - -1.7607267903689026
+  - 0.9716151295456487
+  - 0.32220902630310916
+  - -0.50991430553061
+  label: duct_return_north
+  description: 约束驱动移动巡检，采图不触发停车。
+- id: duct_return_west
+  base:
+  - 9.6
+  - -2.6
+  - 3.141592653589793
+  arm:
+  - -0.23893223057989865
+  - -0.5174196229674256
+  - -1.7607267903689026
+  - 0.9716151295456487
+  - 0.32220902630310916
+  - -0.50991430553061
+  label: duct_return_west
+  description: 约束驱动移动巡检，采图不触发停车。
+- id: duct_return_prepare
+  base:
+  - 5.0
+  - -2.6
+  - 3.141592653589793
+  arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  label: duct_return_prepare
+  description: 约束驱动移动巡检，采图不触发停车。
+- id: duct_return_turn
+  base:
+  - 1.0
+  - -3.7
+  - -1.5707963267948966
+  arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  label: duct_return_turn
+  description: 约束驱动移动巡检，采图不触发停车。
+- id: duct_return_entry
+  base:
+  - 5.0
+  - -4.8
+  - 0.0
+  arm:
+  - 0.0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+  label: duct_return_entry
+  description: 约束驱动移动巡检，采图不触发停车。
+observation_spec_sha256: 921fe4f6204b66bb40a07315ef8de8eba159a784af304101dcd36f42c70d533c
+nominal_origin_control:
+- 11.0
+- -4.8
+- 0.0

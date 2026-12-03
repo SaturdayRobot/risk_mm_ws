@@ -1,0 +1,159 @@
+world_file: /home/ubuntu/risk_mm_ws/src/mm_bringup/worlds/s9_factory_constraints_v1.world
+world_metadata_file: /home/ubuntu/risk_mm_ws/src/mm_bringup/worlds/s9_factory_constraints_v1.json
+robot_urdf_file: /home/ubuntu/risk_mm_ws/src/description/rangermini_description/urdf/rangermini_xarm6.urdf
+robot_srdf_file: /home/ubuntu/risk_mm_ws/src/rangermini_moveit_config/config/rangermini_xarm6.srdf
+seed_arm:
+- 0.0
+- -0.56
+- -1.02
+- -0.13249348115
+- -1.50566988238
+- -1.25102699388
+observations:
+- id: lower_valve
+  base_control:
+  - -1.5
+  - -10.85
+  - -1.5707963267948966
+  target:
+  - -2.04
+  - -10.85
+  - 1.08
+  normal:
+  - 1.0
+  - 0.0
+  - 0.0
+  standoff_m: 0.45
+  patch_half_size_m: 0.05
+  base_region_half_width_m:
+  - 0.0
+  - 0.12
+  heading_tolerance_rad: 0.0
+  standoff_tolerance_m: 0.06
+  incidence_max_rad: 0.2
+- id: under_tray_gauge
+  base_control:
+  - -2.65
+  - -12.65
+  - 3.141592653589793
+  target:
+  - -2.65
+  - -11.51
+  - 1.08
+  normal:
+  - 0.0
+  - -1.0
+  - 0.0
+  standoff_m: 0.6
+  patch_half_size_m: 0.05
+  base_region_half_width_m:
+  - 0.08
+  - 0.15
+  heading_tolerance_rad: 0.05
+  standoff_tolerance_m: 0.06
+  incidence_max_rad: 0.2
+- id: lower_rear_panel
+  base_control:
+  - -5.9
+  - -11.4
+  - 3.141592653589793
+  target:
+  - -6.3
+  - -12.37
+  - 1.55
+  normal:
+  - 0.0
+  - 1.0
+  - 0.0
+  standoff_m: 0.7
+  patch_half_size_m: 0.05
+  base_region_half_width_m:
+  - 0.15
+  - 0.15
+  heading_tolerance_rad: 0.1
+  standoff_tolerance_m: 0.06
+  incidence_max_rad: 0.2
+- id: duct_low_gauge
+  base_control:
+  - 14.3
+  - -4.8
+  - 0.0
+  target:
+  - 14.65
+  - -4.15
+  - 1.1
+  normal:
+  - 0.0
+  - -1.0
+  - 0.0
+  standoff_m: 0.65
+  patch_half_size_m: 0.05
+  base_region_half_width_m:
+  - 0.15
+  - 0.15
+  heading_tolerance_rad: 0.1
+  standoff_tolerance_m: 0.06
+  incidence_max_rad: 0.2
+- id: duct_upper_instrument
+  base_control:
+  - 16.0
+  - -4.8
+  - 0.0
+  target:
+  - 16.35
+  - -4.15
+  - 1.55
+  normal:
+  - 0.0
+  - -1.0
+  - 0.0
+  standoff_m: 0.65
+  patch_half_size_m: 0.05
+  base_region_half_width_m:
+  - 0.15
+  - 0.15
+  heading_tolerance_rad: 0.1
+  standoff_tolerance_m: 0.06
+  incidence_max_rad: 0.2
+- id: upper_low_gauge
+  base_control:
+  - -9.25
+  - 4.55
+  - 0.0
+  target:
+  - -8.9
+  - 3.99
+  - 1.08
+  normal:
+  - 0.0
+  - 1.0
+  - 0.0
+  standoff_m: 0.56
+  patch_half_size_m: 0.05
+  base_region_half_width_m:
+  - 0.15
+  - 0.15
+  heading_tolerance_rad: 0.1
+  standoff_tolerance_m: 0.06
+  incidence_max_rad: 0.2
+- id: upper_device_panel
+  base_control:
+  - -7.35
+  - 4.65
+  - 0.0
+  target:
+  - -7.0
+  - 5.3
+  - 1.6
+  normal:
+  - 0.0
+  - -1.0
+  - 0.0
+  standoff_m: 0.65
+  patch_half_size_m: 0.05
+  base_region_half_width_m:
+  - 0.15
+  - 0.15
+  heading_tolerance_rad: 0.1
+  standoff_tolerance_m: 0.06
+  incidence_max_rad: 0.2

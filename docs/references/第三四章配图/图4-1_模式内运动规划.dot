@@ -1,0 +1,12 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",nodesep=.35,ranksep=.45,pad=.15];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK SC",fontsize=13,margin=".18,.12",fillcolor="#f0f4f7",color="#456176",penwidth=1.3];
+edge [color="#456176",penwidth=1.3,arrowsize=.75,fontname="Noto Sans CJK SC",fontsize=11];
+task [label="任务与模式条件\n起终运动边界"];
+a [label="固定底盘收臂\n缩回构型通行",fillcolor="#e7efe6"];
+c [label="复杂度驱动搜索\n全身构型补全",fillcolor="#dce9f2"];
+opt [label="共同时间轴\n分段多项式优化"];
+check [label="几何与执行评价\n时间安排及衔接"];
+ref [label="模式内名义参考\n转换预测与跟踪"];
+task -> a;task -> c;a -> opt;c -> opt;opt -> check -> ref;
+}

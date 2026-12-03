@@ -1,24 +1,105 @@
-# Explicit operator tasks, independent of policy/mode selection and ARM_FIRST stow.
 schema_version: 1
 world: s6_factory_inspection_v1
-world_sha256: 14afd312fd0c3f870eb5829357d349eccee3f273721fb382476627fea6632d48
+world_sha256: a49a33a47ad503e2dc60871b26ee98f968ee7aa66d9afbd5df13ee2fa5887945
 position_frame: world
 heading_frame: base_control
 angle_unit: rad
-# Each base is [world X, world Y, physical front heading]; arm is joint1..joint6.
 goals:
-  - id: corridor_s
-    label: '01 走廊错位联动 · 中等'
-    description: '沿主通道前进并错位，以转弯轨迹到达；机械臂保持紧凑，水平相机稍向侧面观察。'
-    base: [-4.75, 0.45, 0.0]
-    arm: [0.12, -0.56, -1.02, -0.13249348115, -1.50566988238, -1.25102699388]
-  - id: north_door
-    label: '02 北侧门洞进站 · 较高'
-    description: '向北转弯约 90 度并穿过 1.6 m 门洞，到达加工区入口；同时调整机械臂。'
-    base: [-5.0, 2.3, 1.5707963267948966]
-    arm: [-0.18, -0.56, -1.02, -0.13249348115, -1.50566988238, -1.25102699388]
-  - id: south_door
-    label: '03 南侧门洞进站 · 较高'
-    description: '向南转弯约 90 度穿过门洞，到达公用设施区入口，停在低净空检修区之前。'
-    base: [-5.0, -2.05, -1.5707963267948966]
-    arm: [0.18, -0.56, -1.02, -0.13249348115, -1.50566988238, -1.25102699388]
+- id: corridor_s
+  label: 01 走廊错位联动 · 中等
+  description: 沿主通道前进并错位，以转弯轨迹到达；机械臂保持紧凑，水平相机稍向侧面观察。
+  base:
+  - -4.75
+  - 0.45
+  - 0.0
+  arm:
+  - 0.12
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+- id: north_door
+  label: 02 北侧门洞进站 · 较高
+  description: 向北转弯约 90 度并穿过 1.6 m 门洞，到达加工区入口；同时调整机械臂。
+  base:
+  - -5.0
+  - 2.3
+  - 1.5707963267948966
+  arm:
+  - -0.18
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+- id: south_door
+  label: 03 南侧门洞进站 · 较高
+  description: 向南转弯约 90 度穿过门洞，到达公用设施区入口，停在低净空检修区之前。
+  base:
+  - -5.0
+  - -2.05
+  - -1.5707963267948966
+  arm:
+  - 0.18
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+- id: factory_cnc_turn
+  label: 04 加工区设备巡检
+  description: 穿过原车间北侧门洞，转弯进入加工工位并调整车臂姿态。
+  base:
+  - -5.0
+  - 2.3
+  - 1.5707963267948966
+  arm:
+  - -0.2
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.7
+- id: factory_electrical_entry
+  label: 05 电气检测区巡检
+  description: 进入电气检测分区，保持设备与工具柜的几何间隙。
+  base:
+  - 5.0
+  - 2.4
+  - 1.5707963267948966
+  arm:
+  - 0.0
+  - -0.8
+  - -1.4
+  - 0.05
+  - -0.9
+  - -0.5
+- id: factory_warehouse_entry
+  label: 06 仓储区货架巡检
+  description: 经仓储门洞接近货架，在运动中调整观测姿态。
+  base:
+  - 5.0
+  - -3.2
+  - -1.5707963267948966
+  arm:
+  - -0.35
+  - -0.7
+  - -1.35
+  - 0.1
+  - -1.1
+  - -0.4
+- id: factory_service_passage
+  label: 07 低净空检修区进入
+  description: 通过侧护栏与低横梁，调整机械臂并进入检修通道。
+  base:
+  - -5.0
+  - -4.3
+  - -1.5707963267948966
+  arm:
+  - 0.0
+  - -0.9
+  - -1.65
+  - 0.15
+  - -0.8
+  - -0.2

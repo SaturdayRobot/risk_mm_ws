@@ -1,0 +1,51 @@
+chassis_boxes:
+- center:
+  - 0.012
+  - 0.0
+  - 0.576
+  size:
+  - 0.752
+  - 0.512
+  - 0.52
+- center:
+  - -0.004
+  - 0.0
+  - 0.196
+  size:
+  - 0.248
+  - 0.5
+  - 0.24
+- center:
+  - 0.362
+  - 0.0
+  - 0.23
+  size:
+  - 0.052
+  - 0.248
+  - 0.196
+head_contact_mesh:
+  file: meshes/contact/head_link_convex.stl
+  sha256: 5c489bd8d35b07cbf610c2ddf341088ba7d2ce0d1b9c5fca67946641f972508d
+  source_sha256: 7271fa334aca025bd108917f95d3a694e65a76053105d10a8a456666e89ca925
+mesh_proxy: local_aabb
+self_collision: false
+steering_motor_box_size:
+- 0.141
+- 0.135
+- 0.096
+steering_motor_center_z: 0.268
+steering_stop_reserve_rad: 1.0e-05
+tire:
+  center_y:
+    fl: 0.0175
+    fr: -0.0175
+    rl: 0.02
+    rr: -0.02
+  kd: 100.0
+  kp: 1000000.0
+  maxVel: 0.05
+  minDepth: 0.0002
+  mu1: 0.9
+  mu2: 0.9
+  radius: 0.1
+  width: 0.075

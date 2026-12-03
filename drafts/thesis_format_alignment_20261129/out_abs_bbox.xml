@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>基于环境风险的移动机械臂自适应协同避障研究</title>
+<meta name="Subject" content="硕士学位论文初稿"/>
+<meta name="Author" content="王才亮"/>
+<meta name="Creator" content="Writer"/>
+<meta name="Producer" content="LibreOffice 7.3"/>
+<meta name="CreationDate" content=""/>
+</head>
+<body>
+<doc>
+  <page width="595.303937" height="841.889764">
+    <word xMin="234.800000" yMin="75.725764" xMax="360.800000" yMax="89.375764">武汉工程大学硕士学位论文</word>
+    <word xMin="282.800000" yMin="98.150764" xMax="312.800000" yMax="117.650764">摘要</word>
+    <word xMin="99.100000" yMin="141.400764" xMax="516.988000" yMax="157.000764">设备、管线和低净空沿巡检路线形成连续空间约束，机械臂构型又会改变底盘</word>
+    <word xMin="78.100000" yMin="163.400764" xMax="517.100000" yMax="179.000764">通行包络与可调整空间。固定协调方式难以兼顾计算负担、通行能力和任务执行代</word>
+    <word xMin="78.100000" yMin="185.400764" xMax="138.500000" yMax="201.000764">价。本文以</word>
+    <word xMin="141.000000" yMin="185.400764" xMax="197.520000" yMax="201.000764">Rangermini</word>
+    <word xMin="200.200000" yMin="185.400764" xMax="369.292000" yMax="201.000764">四轮独立驱动—独立转向底盘与</word>
+    <word xMin="372.100000" yMin="185.400764" xMax="405.988000" yMax="201.000764">xArm6</word>
+    <word xMin="408.600000" yMin="185.400764" xMax="517.400000" yMax="201.000764">构成的移动机械臂为</word>
+    <word xMin="78.100000" yMin="207.400764" xMax="517.100000" yMax="223.000764">对象，围绕环境风险驱动的车臂自适应协调决策及模式内全身避障规划开展研究。</word>
+    <word xMin="78.100000" yMin="229.400764" xMax="438.100000" yMax="245.000764">规划采用协调转向的非完整运动子集，并以实际四轮执行约束验收。</word>
+    <word xMin="99.100000" yMin="251.400764" xMax="517.000000" yMax="267.000764">在第二章统一模型上，本文用给定计算期限内能否取得同一任务的有效后续方</word>
+    <word xMin="78.100000" yMin="273.400764" xMax="517.100000" yMax="289.000764">案表征协调风险，推导两模式共同失效的可辨识范围与延后切换条件。监督控制器</word>
+    <word xMin="78.100000" yMin="295.400764" xMax="517.100000" yMax="311.000764">结合实测停稳、收臂到位、接入状态及候选有效性，决定何时允许新方案接管。第</word>
+    <word xMin="78.100000" yMin="317.400764" xMax="517.052000" yMax="333.000764">四章保留环境复杂度驱动的全身规划方法并组织模式内轨迹生成，动态障碍预测与</word>
+    <word xMin="78.100000" yMin="339.400764" xMax="174.100000" yMax="355.000764">控制为独立扩展。</word>
+    <word xMin="99.100000" yMin="361.400764" xMax="516.988000" yMax="377.000764">本文区分既有规划研究的原批次结果、当前平台的工程证据与监督方法的待验</word>
+    <word xMin="78.100000" yMin="383.400764" xMax="498.100000" yMax="399.000764">证主张。联合风险估计、两模式在线交接和系统级收益仍需同版本的独立验证。</word>
+    <word xMin="78.100000" yMin="405.400764" xMax="517.092000" yMax="421.000764">关键词：移动机械臂；环境风险；自适应协调；模式转换可行性；前瞻决策；全身</word>
+    <word xMin="78.100000" yMin="427.400764" xMax="126.100000" yMax="443.000764">避障规划</word>
+    <word xMin="294.300000" yMin="756.200764" xMax="301.300000" yMax="774.400764">5</word>
+  </page>
+</doc>
+</body>
+</html>

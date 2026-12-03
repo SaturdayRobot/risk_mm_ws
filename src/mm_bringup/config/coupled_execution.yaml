@@ -1,13 +1,13 @@
 /**:
   ros__parameters:
     # Public validation and actuator limits; distinct from optimizer soft penalties.
-    validation.arm_velocity: 0.8
-    validation.arm_acceleration: 1.6
+    validation.arm_velocity: 2.0
+    validation.arm_acceleration: 3.6
     validation.base_velocity: 1.0
-    validation.base_yaw_rate: 1.2
+    validation.base_yaw_rate: 1.8
     validation.wheel_velocity: 10.0
     validation.wheel_acceleration: 5.0
-    validation.steer_rate: 1.5707963267948966
+    validation.steer_rate: 1.8
     validation.collision_padding: 0.01
     # Independent frozen mesh scenes; every original sample is still checked.
     validation.mesh_workers: 4

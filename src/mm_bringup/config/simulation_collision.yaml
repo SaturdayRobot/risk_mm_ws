@@ -1,6 +1,12 @@
 # Gazebo contact proxies only. MoveIt / REMANI retain their own representations.
 mesh_proxy: local_aabb
+head_contact_mesh:
+  file: meshes/contact/head_link_convex.stl
+  source_sha256: 7271fa334aca025bd108917f95d3a694e65a76053105d10a8a456666e89ca925
+  sha256: 5c489bd8d35b07cbf610c2ddf341088ba7d2ce0d1b9c5fca67946641f972508d
 self_collision: false
+# Inward physical stop reserve; public URDF bounds and +/-pi/2 commands stay unchanged.
+steering_stop_reserve_rad: 1.0e-6
 chassis_boxes:
   - {size: [0.752, 0.512, 0.520], center: [0.012, 0.0, 0.576]}
   - {size: [0.248, 0.500, 0.240], center: [-0.004, 0.0, 0.196]}

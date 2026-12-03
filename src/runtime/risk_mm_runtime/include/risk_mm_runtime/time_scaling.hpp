@@ -20,5 +20,6 @@ struct TimeAdaptation {
 // Explicit local timing policy. The source polynomial is evaluated exactly;
 // only its monotone C2 time map changes. No geometry or constraint is relaxed.
 std::shared_ptr<const Plan> adaptCandidateTime(const Plan &,const ValidationLimits &,
-    double max_scale,const std::string &profile,TimeAdaptation &,std::string &reason);
+    double max_scale,const std::string &profile,TimeAdaptation &,std::string &reason,
+    bool feasibility_only=false);
 }

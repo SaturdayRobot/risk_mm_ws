@@ -1,0 +1,2119 @@
+{
+  "path": "docs/references/基于环境风险的移动机械臂自适应协同避障研究_初稿.docx",
+  "bytes": 16276430,
+  "styles_count": 91,
+  "style_data": [
+    {
+      "id": "a",
+      "name": "Normal",
+      "type": "paragraph",
+      "basedOn": null,
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": {
+        "before": null,
+        "after": "0",
+        "line": "360",
+        "lineRule": "auto"
+      },
+      "ind": {
+        "left": null,
+        "right": null,
+        "firstLine": "476",
+        "hanging": null
+      },
+      "fonts": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "宋体",
+        "cs": "Times New Roman"
+      },
+      "size": null
+    },
+    {
+      "id": "1",
+      "name": "heading 1",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a0",
+      "outline": "0",
+      "jc": null,
+      "spacing": {
+        "before": null,
+        "after": "240",
+        "line": "312",
+        "lineRule": "auto"
+      },
+      "ind": {
+        "left": null,
+        "right": null,
+        "firstLine": "0",
+        "hanging": null
+      },
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "30"
+    },
+    {
+      "id": "2",
+      "name": "heading 2",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a0",
+      "outline": "1",
+      "jc": null,
+      "spacing": {
+        "before": "200",
+        "after": "120",
+        "line": "312",
+        "lineRule": "auto"
+      },
+      "ind": {
+        "left": null,
+        "right": null,
+        "firstLine": "0",
+        "hanging": null
+      },
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "28"
+    },
+    {
+      "id": "3",
+      "name": "heading 3",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a0",
+      "outline": "2",
+      "jc": null,
+      "spacing": {
+        "before": "200",
+        "after": "120",
+        "line": "312",
+        "lineRule": "auto"
+      },
+      "ind": {
+        "left": null,
+        "right": null,
+        "firstLine": "0",
+        "hanging": null
+      },
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "28"
+    },
+    {
+      "id": "4",
+      "name": "heading 4",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a0",
+      "outline": "3",
+      "jc": null,
+      "spacing": {
+        "before": "120",
+        "after": "60",
+        "line": "288",
+        "lineRule": "auto"
+      },
+      "ind": {
+        "left": null,
+        "right": null,
+        "firstLine": "0",
+        "hanging": null
+      },
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": null
+    },
+    {
+      "id": "5",
+      "name": "heading 5",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a0",
+      "outline": "4",
+      "jc": null,
+      "spacing": {
+        "before": "80",
+        "after": "40",
+        "line": null,
+        "lineRule": null
+      },
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": null
+    },
+    {
+      "id": "6",
+      "name": "heading 6",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a0",
+      "outline": "5",
+      "jc": null,
+      "spacing": {
+        "before": "40",
+        "after": null,
+        "line": null,
+        "lineRule": null
+      },
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": null
+    },
+    {
+      "id": "7",
+      "name": "heading 7",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a0",
+      "outline": "6",
+      "jc": null,
+      "spacing": {
+        "before": "40",
+        "after": null,
+        "line": null,
+        "lineRule": null
+      },
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": null
+    },
+    {
+      "id": "8",
+      "name": "heading 8",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a0",
+      "outline": "7",
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": null
+    },
+    {
+      "id": "9",
+      "name": "heading 9",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a0",
+      "outline": "8",
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": null
+    },
+    {
+      "id": "a1",
+      "name": "Default Paragraph Font",
+      "type": "character",
+      "basedOn": null,
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "a2",
+      "name": "Normal Table",
+      "type": "table",
+      "basedOn": null,
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "a3",
+      "name": "No List",
+      "type": "numbering",
+      "basedOn": null,
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "a0",
+      "name": "Body Text",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": {
+        "left": null,
+        "right": null,
+        "firstLine": "420",
+        "hanging": null
+      },
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "FirstParagraph",
+      "name": "First Paragraph",
+      "type": "paragraph",
+      "basedOn": "a0",
+      "next": "a0",
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "Compact",
+      "name": "Compact",
+      "type": "paragraph",
+      "basedOn": "a0",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "a5",
+      "name": "Title",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a0",
+      "outline": null,
+      "jc": "center",
+      "spacing": {
+        "before": "280",
+        "after": "160",
+        "line": "240",
+        "lineRule": "auto"
+      },
+      "ind": {
+        "left": null,
+        "right": null,
+        "firstLine": "0",
+        "hanging": null
+      },
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "48"
+    },
+    {
+      "id": "a6",
+      "name": "标题 字符",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "56"
+    },
+    {
+      "id": "a7",
+      "name": "Subtitle",
+      "type": "paragraph",
+      "basedOn": "a5",
+      "next": "a0",
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "32"
+    },
+    {
+      "id": "a8",
+      "name": "副标题 字符",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "28"
+    },
+    {
+      "id": "Author",
+      "name": "Author",
+      "type": "paragraph",
+      "basedOn": "a5",
+      "next": "a0",
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": "24"
+    },
+    {
+      "id": "a9",
+      "name": "Date",
+      "type": "paragraph",
+      "basedOn": "a5",
+      "next": "a0",
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": "24"
+    },
+    {
+      "id": "AbstractTitle",
+      "name": "Abstract Title",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "Abstract",
+      "outline": null,
+      "jc": "center",
+      "spacing": {
+        "before": "300",
+        "after": null,
+        "line": null,
+        "lineRule": null
+      },
+      "ind": null,
+      "fonts": null,
+      "size": "20"
+    },
+    {
+      "id": "Abstract",
+      "name": "Abstract",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a0",
+      "outline": null,
+      "jc": null,
+      "spacing": {
+        "before": "100",
+        "after": "300",
+        "line": null,
+        "lineRule": null
+      },
+      "ind": null,
+      "fonts": null,
+      "size": "20"
+    },
+    {
+      "id": "aa",
+      "name": "Bibliography",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "10",
+      "name": "标题 1 字符",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "40"
+    },
+    {
+      "id": "20",
+      "name": "标题 2 字符",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "32"
+    },
+    {
+      "id": "30",
+      "name": "标题 3 字符",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "28"
+    },
+    {
+      "id": "40",
+      "name": "标题 4 字符",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": null
+    },
+    {
+      "id": "50",
+      "name": "标题 5 字符",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": null
+    },
+    {
+      "id": "60",
+      "name": "标题 6 字符",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": null
+    },
+    {
+      "id": "70",
+      "name": "标题 7 字符",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": null
+    },
+    {
+      "id": "80",
+      "name": "标题 8 字符",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": null
+    },
+    {
+      "id": "90",
+      "name": "标题 9 字符",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": null
+    },
+    {
+      "id": "ab",
+      "name": "Block Text",
+      "type": "paragraph",
+      "basedOn": "a0",
+      "next": "a0",
+      "outline": null,
+      "jc": null,
+      "spacing": {
+        "before": "100",
+        "after": "100",
+        "line": null,
+        "lineRule": null
+      },
+      "ind": {
+        "left": "480",
+        "right": "480",
+        "firstLine": "0",
+        "hanging": null
+      },
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "ac",
+      "name": "footnote text",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "FootnoteBlockText",
+      "name": "Footnote Block Text",
+      "type": "paragraph",
+      "basedOn": "ac",
+      "next": "ac",
+      "outline": null,
+      "jc": null,
+      "spacing": {
+        "before": "100",
+        "after": "100",
+        "line": null,
+        "lineRule": null
+      },
+      "ind": {
+        "left": "480",
+        "right": "480",
+        "firstLine": "0",
+        "hanging": null
+      },
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "Table",
+      "name": "Table",
+      "type": "table",
+      "basedOn": null,
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "DefinitionTerm",
+      "name": "Definition Term",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "Definition",
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "Definition",
+      "name": "Definition",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "ad",
+      "name": "caption",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": {
+        "before": null,
+        "after": "120",
+        "line": null,
+        "lineRule": null
+      },
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "TableCaption",
+      "name": "Table Caption",
+      "type": "paragraph",
+      "basedOn": "ad",
+      "next": null,
+      "outline": null,
+      "jc": "center",
+      "spacing": {
+        "before": null,
+        "after": "0",
+        "line": null,
+        "lineRule": null
+      },
+      "ind": {
+        "left": null,
+        "right": null,
+        "firstLine": "0",
+        "hanging": null
+      },
+      "fonts": null,
+      "size": "21"
+    },
+    {
+      "id": "ImageCaption",
+      "name": "Image Caption",
+      "type": "paragraph",
+      "basedOn": "ad",
+      "next": null,
+      "outline": null,
+      "jc": "center",
+      "spacing": {
+        "before": null,
+        "after": "0",
+        "line": null,
+        "lineRule": null
+      },
+      "ind": {
+        "left": null,
+        "right": null,
+        "firstLine": "0",
+        "hanging": null
+      },
+      "fonts": null,
+      "size": "21"
+    },
+    {
+      "id": "Figure",
+      "name": "Figure",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "CaptionedFigure",
+      "name": "Captioned Figure",
+      "type": "paragraph",
+      "basedOn": "Figure",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "ae",
+      "name": "题注 字符",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "VerbatimChar",
+      "name": "Verbatim Char",
+      "type": "character",
+      "basedOn": "ae",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "SectionNumber",
+      "name": "Section Number",
+      "type": "character",
+      "basedOn": "ae",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "af",
+      "name": "footnote reference",
+      "type": "character",
+      "basedOn": "ae",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "af0",
+      "name": "Hyperlink",
+      "type": "character",
+      "basedOn": "ae",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "TOC",
+      "name": "TOC Heading",
+      "type": "paragraph",
+      "basedOn": "1",
+      "next": "a0",
+      "outline": "9",
+      "jc": null,
+      "spacing": {
+        "before": "240",
+        "after": null,
+        "line": "259",
+        "lineRule": "auto"
+      },
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "SourceCode",
+      "name": "Source Code",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "KeywordTok",
+      "name": "KeywordTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "DataTypeTok",
+      "name": "DataTypeTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "DecValTok",
+      "name": "DecValTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "BaseNTok",
+      "name": "BaseNTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "FloatTok",
+      "name": "FloatTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "ConstantTok",
+      "name": "ConstantTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "CharTok",
+      "name": "CharTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "SpecialCharTok",
+      "name": "SpecialCharTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "StringTok",
+      "name": "StringTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "VerbatimStringTok",
+      "name": "VerbatimStringTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "SpecialStringTok",
+      "name": "SpecialStringTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "ImportTok",
+      "name": "ImportTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "CommentTok",
+      "name": "CommentTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "DocumentationTok",
+      "name": "DocumentationTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "AnnotationTok",
+      "name": "AnnotationTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "CommentVarTok",
+      "name": "CommentVarTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "OtherTok",
+      "name": "OtherTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "FunctionTok",
+      "name": "FunctionTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "VariableTok",
+      "name": "VariableTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "ControlFlowTok",
+      "name": "ControlFlowTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "OperatorTok",
+      "name": "OperatorTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "BuiltInTok",
+      "name": "BuiltInTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "ExtensionTok",
+      "name": "ExtensionTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "PreprocessorTok",
+      "name": "PreprocessorTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "AttributeTok",
+      "name": "AttributeTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "RegionMarkerTok",
+      "name": "RegionMarkerTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "InformationTok",
+      "name": "InformationTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "WarningTok",
+      "name": "WarningTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "AlertTok",
+      "name": "AlertTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "ErrorTok",
+      "name": "ErrorTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "NormalTok",
+      "name": "NormalTok",
+      "type": "character",
+      "basedOn": "VerbatimChar",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Consolas",
+        "hAnsi": "Consolas",
+        "eastAsia": null,
+        "cs": null
+      },
+      "size": "22"
+    },
+    {
+      "id": "TOC1",
+      "name": "toc 1",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a",
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "TOC2",
+      "name": "toc 2",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a",
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": {
+        "left": "420",
+        "right": null,
+        "firstLine": null,
+        "hanging": null
+      },
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "TOC3",
+      "name": "toc 3",
+      "type": "paragraph",
+      "basedOn": "a",
+      "next": "a",
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": {
+        "left": "840",
+        "right": null,
+        "firstLine": null,
+        "hanging": null
+      },
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "MTConvertedEquation",
+      "name": "MTConvertedEquation",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": null,
+        "hAnsi": null,
+        "eastAsia": "宋体",
+        "cs": null
+      },
+      "size": "60"
+    },
+    {
+      "id": "MTDisplayEquation",
+      "name": "MTDisplayEquation",
+      "type": "paragraph",
+      "basedOn": "a0",
+      "next": "a",
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": {
+        "left": null,
+        "right": null,
+        "firstLine": "0",
+        "hanging": null
+      },
+      "fonts": null,
+      "size": null
+    },
+    {
+      "id": "a4",
+      "name": "正文文本 字符",
+      "type": "character",
+      "basedOn": "a1",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "宋体",
+        "cs": "Times New Roman"
+      },
+      "size": null
+    },
+    {
+      "id": "MTDisplayEquation0",
+      "name": "MTDisplayEquation 字符",
+      "type": "character",
+      "basedOn": "a4",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "宋体",
+        "cs": "Times New Roman"
+      },
+      "size": null
+    },
+    {
+      "id": "MergedThesisEquation",
+      "name": "论文公式",
+      "type": "paragraph",
+      "basedOn": "a0",
+      "next": null,
+      "outline": null,
+      "jc": null,
+      "spacing": null,
+      "ind": null,
+      "fonts": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "宋体",
+        "cs": null
+      },
+      "size": "21"
+    }
+  ],
+  "style_counts": [
+    [
+      "Body Text",
+      614
+    ],
+    [
+      "Compact",
+      373
+    ],
+    [
+      "(direct/default)",
+      128
+    ],
+    [
+      "论文公式",
+      82
+    ],
+    [
+      "toc 3",
+      62
+    ],
+    [
+      "heading 3",
+      62
+    ],
+    [
+      "First Paragraph",
+      54
+    ],
+    [
+      "toc 2",
+      41
+    ],
+    [
+      "heading 2",
+      41
+    ],
+    [
+      "toc 1",
+      15
+    ],
+    [
+      "heading 1",
+      15
+    ],
+    [
+      "MTDisplayEquation",
+      12
+    ],
+    [
+      "Subtitle",
+      2
+    ],
+    [
+      "Title",
+      2
+    ],
+    [
+      "Table Caption",
+      1
+    ]
+  ],
+  "direct_paragraph_formats": [
+    [
+      "('center', (('before', '40'), ('after', '40'), ('line', '269'), ('lineRule', 'auto')), (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      341
+    ],
+    [
+      "('both', None, None)",
+      338
+    ],
+    [
+      "(None, None, None)",
+      207
+    ],
+    [
+      "('center', None, (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      173
+    ],
+    [
+      "('left', None, (('left', '0'), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      82
+    ],
+    [
+      "('both', None, (('left', '397'), ('right', None), ('firstLine', None), ('hanging', '397')))",
+      80
+    ],
+    [
+      "(None, (('before', '0'), ('after', '0'), ('line', '280'), ('lineRule', 'auto')), (('left', '440'), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      62
+    ],
+    [
+      "(None, (('before', '20'), ('after', '20'), ('line', '270'), ('lineRule', 'auto')), (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      52
+    ],
+    [
+      "('center', None, (('left', '0'), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      43
+    ],
+    [
+      "(None, (('before', '0'), ('after', '0'), ('line', '280'), ('lineRule', 'auto')), (('left', '220'), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      41
+    ],
+    [
+      "(None, (('before', '40'), ('after', '40'), ('line', '269'), ('lineRule', 'auto')), (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      32
+    ],
+    [
+      "('center', None, None)",
+      19
+    ],
+    [
+      "(None, (('before', '0'), ('after', '0'), ('line', '280'), ('lineRule', 'auto')), (('left', '0'), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      15
+    ],
+    [
+      "(None, (('before', '0'), ('after', '120'), ('line', None), ('lineRule', None)), (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      6
+    ],
+    [
+      "('center', (('before', None), ('after', '440'), ('line', None), ('lineRule', None)), (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      4
+    ],
+    [
+      "('both', None, (('left', None), ('right', None), ('firstLine', '0'), ('hanging', None)))",
+      4
+    ],
+    [
+      "(None, (('before', None), ('after', '440'), ('line', None), ('lineRule', None)), None)",
+      2
+    ],
+    [
+      "(None, (('before', '840'), ('after', '440'), ('line', None), ('lineRule', None)), None)",
+      1
+    ],
+    [
+      "(None, (('before', '0'), ('after', None), ('line', None), ('lineRule', None)), None)",
+      1
+    ]
+  ],
+  "direct_run_fonts": [
+    [
+      "('Times New Roman', 'Times New Roman', '宋体', None)",
+      1200
+    ],
+    [
+      "(None, None, None, None)",
+      1183
+    ],
+    [
+      "('黑体', '黑体', None, None)",
+      94
+    ],
+    [
+      "('黑体', '黑体', '黑体', None)",
+      59
+    ],
+    [
+      "(None, None, '宋体', None)",
+      1
+    ]
+  ],
+  "direct_run_sizes": [
+    [
+      "21",
+      777
+    ],
+    [
+      "24",
+      580
+    ],
+    [
+      "20",
+      580
+    ],
+    [
+      "28",
+      14
+    ],
+    [
+      "60",
+      1
+    ],
+    [
+      "36",
+      1
+    ],
+    [
+      "22",
+      1
+    ]
+  ],
+  "paragraph_count": 1504,
+  "nonempty_paragraphs": 1479,
+  "table_count": 20,
+  "drawings": 17,
+  "legacy_picts": 0,
+  "inline_shapes": 52,
+  "equations": 512,
+  "sections": [
+    {
+      "page": {
+        "w": "11906",
+        "h": "16838",
+        "orient": null
+      },
+      "margins": {
+        "top": "1899",
+        "right": "1559",
+        "bottom": "1899",
+        "left": "1559",
+        "header": "1361",
+        "footer": "1361",
+        "gutter": "0"
+      },
+      "cols": {
+        "num": null,
+        "space": "720",
+        "sep": null
+      },
+      "titlePg": true,
+      "headers": [
+        null,
+        null
+      ],
+      "footers": [
+        null,
+        null
+      ],
+      "pgNumType": null
+    }
+  ],
+  "defaults": {
+    "fonts": {
+      "ascii": null,
+      "hAnsi": null,
+      "eastAsia": null,
+      "cs": null
+    },
+    "size": "24",
+    "spacing": {
+      "before": null,
+      "after": "200",
+      "line": null,
+      "lineRule": null
+    }
+  },
+  "samples": [
+    {
+      "style": "Subtitle",
+      "text": "硕士学位论文初稿"
+    },
+    {
+      "style": "Title",
+      "text": "基于环境风险的移动机械臂\n自适应协同避障研究"
+    },
+    {
+      "style": "Subtitle",
+      "text": "Research on Adaptive Cooperative Obstacle Avoidance for Mobile Manipulators Based on Environmental Risk"
+    },
+    {
+      "style": "(direct/default)",
+      "text": "作者  王才亮"
+    },
+    {
+      "style": "(direct/default)",
+      "text": "培养单位  武汉工程大学电气信息学院"
+    },
+    {
+      "style": "(direct/default)",
+      "text": "学科专业与学位类别  待填写"
+    },
+    {
+      "style": "(direct/default)",
+      "text": "2026年10月"
+    },
+    {
+      "style": "(direct/default)",
+      "text": "\n"
+    },
+    {
+      "style": "Title",
+      "text": "目录"
+    },
+    {
+      "style": "toc 1",
+      "text": "\t摘要\t6"
+    },
+    {
+      "style": "toc 1",
+      "text": "\tAbstract\t7"
+    },
+    {
+      "style": "toc 1",
+      "text": "\t主要符号与缩略语\t8"
+    },
+    {
+      "style": "toc 1",
+      "text": "\t第1章 绪论\t10"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t1.1 研究背景与意义\t10"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t1.2 移动机械臂系统与移动操作研究现状\t14"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.2.1 移动操作平台与系统构型\t14"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.2.2 移动操作任务的规划与控制层级\t16"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t1.3 移动机械臂全身运动规划研究现状\t17"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.3.1 分阶段规划与全身联合规划研究\t17"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.3.2 多模式协同规划与监督切换\t18"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t1.4 移动机械臂动态避障与安全控制研究现状\t20"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.4.1 全身轨迹跟踪与约束控制\t20"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.4.2 动态障碍预测与风险约束\t21"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t1.4.3 研究评述与问题归纳\t22"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t1.5 研究内容与章节安排\t22"
+    },
+    {
+      "style": "toc 1",
+      "text": "\t第2章 移动机械臂建模与统一问题定义\t24"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.1 研究对象与建模层级\t24"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.2 坐标系与广义构型\t26"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.3 四轮独立驱动-独立转向底盘运动学\t28"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.4 机械臂正运动学与雅可比\t31"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.5 全身运动学与约束单元\t33"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.6 全身动力学建模\t34"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.7 工作空间建模与分析\t37"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.8 全身碰撞几何与安全裕度\t41"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.9 统一约束与两类研究问题\t43"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t2.10 本章小结\t43"
+    },
+    {
+      "style": "toc 1",
+      "text": "\t第3章 环境风险驱动的车臂协调自适应与预测安全切换控制\t45"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t3.1 车臂协调避障问题描述\t45"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.1.1 预测状态与执行响应模型\t46"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.1.2 协调模式与转换阶段\t47"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.1.3 模型适用范围与任务条件\t48"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t3.2 面向协调转换的环境约束与风险裕度表征\t48"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.2.1 部件几何与构型空间间隙\t49"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.2.2 基于集合支撑函数的不确定性收紧\t49"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.2.3 固定物理尺度下的风险裕度归一化\t51"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.2.4 约束敏感性与车臂运动的相互限制\t51"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.2.5 采样保持条件下的时域风险覆盖\t52"
+    },
+    {
+      "style": "toc 2",
+      "text": "\t3.3 执行不确定性的集合估计与在线更新\t52"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.3.1 执行响应的参数化描述\t53"
+    },
+    {
+      "style": "toc 3",
+      "text": "\t3.3.2 含测量误差的参数一致集合\t53"
+    },
+    {
+      "style": "toc 1",
+      "text": "\t参考文献\t102"
+    },
+    {
+      "style": "heading 1",
+      "text": "摘要"
+    },
+    {
+      "style": "heading 1",
+      "text": "第1章 绪论"
+    },
+    {
+      "style": "Body Text",
+      "text": "耦合规划同时优化底盘运动和机械臂构型，能够利用车臂冗余绕开局部障碍，或在底盘活动受限时通过机械臂调整末端和整机包络。其代价是变量维度、非凸碰撞条件和在线计算负担随之增加。国际研究已在全身MPC、非完整运动约束、连续任务规划和任务优先级切换等方面验证了相关思路[31][32][33][40][42]。国内研究则分别关注人机共融制造中的全身动态避障、基于障碍状态分类的MPC，以及高维空间碰撞检测[43][44][39]；其中R18目前可核对的证据限于作者摘要，故本文只概述其方法类"
+    },
+    {
+      "style": "Body Text",
+      "text": "全文共六章。第1章介绍背景、相关工作及问题；第2章定义模型与统一约束；第3章研究环境风险驱动的自适应协调能力、转换可行性及前瞻决策；第4章生成模式内具体轨迹并讨论动态控制扩展；第5章组织当前平台工程证据与研究对照实验；第6章总结已完成工作、待检验主张和适用边界。"
+    },
+    {
+      "style": "heading 1",
+      "text": "参考文献"
+    },
+    {
+      "style": "Compact",
+      "text": "根目录小论文Word稿"
+    }
+  ],
+  "text_sha256": "8990bc8b9f2120f81a3b9b8f807e7f1f3f442bbac3bea768f485fd0c716e440b",
+  "text_chars": 78510
+}

@@ -1,5 +1,8 @@
 #include "optimizer/poly_traj_optimizer.hpp"
+#include "optimizer/fixed_arm_projection.hpp"
 #include "optimizer/four_wheel_constraint.hpp"
+#include "optimizer/shared_progress.hpp"
+#include <mm_model/wheel_kinematics.hpp>
 #include <algorithm>
 #include <chrono>
 #include <numeric>
@@ -37,6 +40,11 @@ namespace remani_planner
     nh->get_parameter_or("optimization.collision_cost_index",collision_cost_index_,true);
     nh->get_parameter_or("optimization.solve_budget_ms",solve_budget_ms_,0.);
     nh->get_parameter_or("optimization.check_initial_gradient",check_initial_gradient_,false);
+    bool timing_enabled=false;nh->get_parameter_or("coupled_time_scaling.enabled",timing_enabled,false);
+    nh->get_parameter_or("coupled_time_scaling.max_scale",candidate_max_time_scale_,1.);
+    if(!timing_enabled)candidate_max_time_scale_=1.;
+    if(!std::isfinite(candidate_max_time_scale_) || candidate_max_time_scale_<1.)
+      throw std::invalid_argument("invalid candidate time scaling bound");
     std::vector<double> wheel_positions;
     double planning_yaw=0.,steer_rate=0.;
     nh->get_parameter("controller.wheel_positions",wheel_positions);
@@ -196,7 +204,7 @@ namespace remani_planner
     lbfgs::lbfgs_parameter_t lbfgs_params;
     lbfgs_params.mem_size = 256;
     lbfgs_params.g_epsilon = 0.0;
-    lbfgs_params.delta = 1e-3;
+    lbfgs_params.delta = external_kinematics_ ? 0. : 1e-3;
     lbfgs_params.max_iterations = 1000;
 
     double final_cost;
@@ -204,6 +212,7 @@ namespace remani_planner
     iter_num_ = 0;
     solve_wall_s_=check_wall_s_=0.;
     solve_budget_hit_=false;
+    solve_geometry_stop_=false;
     force_stop_type_ = DONT_STOP;
 
     // Explicit offline diagnostic. It runs before the solve timer and is never
@@ -233,7 +242,27 @@ namespace remani_planner
     // rclcpp::Time t1 = rclcpp::Clock(RCL_STEADY_TIME).now();
     const auto solve_start=std::chrono::steady_clock::now();
     solve_begin_=solve_start;
-    int result = lbfgs::lbfgs_optimize(
+    int result;
+    if(fixed_manipulator_) {
+      struct Restricted {
+        PolyTrajOptimizer *optimizer;
+        FixedArmProjection projection;
+        Eigen::VectorXd full,gradient;
+      } restricted{this,FixedArmProjection(x,piece_num_container_),x,Eigen::VectorXd(variable_num_)};
+      Eigen::VectorXd reduced=restricted.projection.gather(x);
+      RCLCPP_INFO(rclcpp::get_logger("remani"),"fixed-arm optimization variables=%ld full_layout=%d",reduced.size(),variable_num_);
+      auto cost=[](void *raw,const Eigen::VectorXd &z,Eigen::VectorXd &gradient) {
+        auto &r=*static_cast<Restricted*>(raw);r.full=r.projection.expand(z);
+        const double value=PolyTrajOptimizer::costFunctionCallback(r.optimizer,r.full,r.gradient);
+        gradient=r.projection.gather(r.gradient);return value;
+      };
+      auto progress=[](void *raw,const Eigen::VectorXd &z,const Eigen::VectorXd &,double value,double step,int k,int ls) {
+        auto &r=*static_cast<Restricted*>(raw);r.full=r.projection.expand(z);
+        return PolyTrajOptimizer::earlyExitCallback(r.optimizer,r.full,r.gradient,value,step,k,ls);
+      };
+      result=lbfgs::lbfgs_optimize(reduced,final_cost,cost,nullptr,progress,&restricted,lbfgs_params);
+      x=restricted.projection.expand(reduced);
+    }else result = lbfgs::lbfgs_optimize(
         x,
         final_cost,
         PolyTrajOptimizer::costFunctionCallback,
@@ -245,10 +274,12 @@ namespace remani_planner
     // still describe a rejected trial, so regenerate the exact returned state.
     Eigen::VectorXd returned_gradient(variable_num_);
     final_cost=costFunctionCallback(this,x,returned_gradient);
-    solve_wall_s_=std::chrono::duration<double>(std::chrono::steady_clock::now()-solve_start).count();
+    solve_wall_s_=std::chrono::duration<double>(std::chrono::steady_clock::now()-solve_start).count()-check_wall_s_;
 
     // printf("\033[32miter = %d, time = %5.3f(ms), \n\033[0m", iter_num_, (rclcpp::Clock(RCL_STEADY_TIME).now() - t1).seconds() * 1000.0);
-    if(solve_budget_hit_){
+    if(solve_geometry_stop_){
+      RCLCPP_INFO(rclcpp::get_logger("remani"),"accepted iterate passed sampled source geometry; public kinematic/mesh validation remains required");
+    }else if(solve_budget_hit_){
       RCLCPP_INFO(rclcpp::get_logger("remani"),"optimization budget reached after %.3f ms; candidate still requires source/public checks",solve_wall_s_*1000.);
     }else if((result != lbfgs::LBFGS_CONVERGENCE)&&(result != lbfgs::LBFGS_STOP)&&(result != lbfgs::LBFGSERR_MAXIMUMLINESEARCH)){
       RCLCPP_ERROR(rclcpp::get_logger("remani"), "The optimization result is : %s", lbfgs::lbfgs_strerror(result));      
@@ -269,7 +300,7 @@ namespace remani_planner
     bool good_traj = true;
     const auto check_start=std::chrono::steady_clock::now();
     good_traj = IsTrajSafe(singul_traj_data);
-    check_wall_s_=std::chrono::duration<double>(std::chrono::steady_clock::now()-check_start).count();
+    check_wall_s_+=std::chrono::duration<double>(std::chrono::steady_clock::now()-check_start).count();
     if(result == lbfgs::LBFGSERR_INVALID_FUNCVAL){
       return false;
     }
@@ -427,7 +458,59 @@ namespace remani_planner
     return false;
   }
 
-  bool PolyTrajOptimizer::IsTrajSafe(const SingulTrajData &traj_data){
+  bool PolyTrajOptimizer::candidateTimingLowerBound(const SingulTrajData &traj) const {
+    if(!std::isfinite(traj.duration) || traj.duration<=0. ||
+        traj.duration/.002>std::numeric_limits<int>::max()-1)return false;
+    const double scale=candidate_max_time_scale_,square=scale*scale;
+    const int count=std::max(1,int(std::ceil(traj.duration/.002)));
+    std::array<double,4> previous_steer{},previous_speed{};bool first=true;
+    std::vector<double> times;times.reserve(count+1);
+    for(int sample=0;sample<=count;++sample)times.push_back(sample*traj.duration/count);
+    double boundary=0.;
+    for(const auto &segment:traj.singul_traj){
+      for(double duration:segment.traj.getDurations()){
+        if(!std::isfinite(duration) || duration<=0.)return false;
+        boundary+=duration;times.push_back(std::min(boundary,traj.duration));
+      }
+    }
+    std::sort(times.begin(),times.end());
+    times.erase(std::unique(times.begin(),times.end(),[](double a,double b){return std::abs(a-b)<1e-10;}),times.end());
+    double previous_time=0.;
+    for(size_t sample=0;sample<times.size();++sample){
+      if(sample%256==0 && solve_budget_ms_>0. &&
+          std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-solve_begin_).count()>=solve_budget_ms_)return false;
+      const double time=times[sample],dt=time-previous_time;
+      const auto p=traj.getPos(time),v=traj.getVel(time),a=traj.getAcc(time),j=traj.getJer(time);
+      if(!p.allFinite() || !v.allFinite() || !a.allFinite() || !j.allFinite())return false;
+      // A direction segment uses its planar tangent to define base heading.
+      // Time dilation cannot regularize a vanishing tangent inside it.
+      if(v.head(2).norm()<1e-6)return false;
+      for(int joint=0;joint<manipulator_dof_;++joint){
+        if(p[mobile_base_dof_+joint]<min_joint_pos_[joint] || p[mobile_base_dof_+joint]>max_joint_pos_[joint])return false;
+      }
+      if(v.head(2).norm()>max_vel_*scale || v.tail(manipulator_dof_).lpNorm<Eigen::Infinity>()>max_joint_vel_*scale ||
+          a.tail(manipulator_dof_).lpNorm<Eigen::Infinity>()>max_joint_acc_*square)return false;
+      const int direction=traj.getSingul(time);
+      const auto rates=risk_mm::fourWheelDifferentials(v.head(2),a.head(2),j.head(2),direction,four_wheel_positions_,mobile_base_wheel_radius_);
+      if(!rates.squared.allFinite())return false;
+      for(int wheel=0;wheel<4;++wheel){
+        if(rates.squared[3*wheel]>std::pow(max_wheel_omega_*scale,2) ||
+            rates.squared[3*wheel+1]>std::pow(max_wheel_alpha_*square,2) ||
+            rates.squared[3*wheel+2]>std::pow(four_wheel_steer_rate_*scale,2))return false;
+      }
+      const double omega=(v[0]*a[1]-v[1]*a[0])/(v.head(2).squaredNorm()+1e-12);
+      const auto wheels=mm_model::inverse(direction*v.head(2).norm(),0.,omega,four_wheel_positions_,
+          mobile_base_wheel_radius_,std::numeric_limits<double>::infinity(),previous_steer);
+      if(!first)for(int wheel=0;wheel<4;++wheel){
+        if(std::abs(wheels.steer[wheel]-previous_steer[wheel])>four_wheel_steer_rate_*scale*dt ||
+            std::abs(wheels.speed[wheel]-previous_speed[wheel])>max_wheel_alpha_*square*dt)return false;
+      }
+      previous_steer=wheels.steer;previous_speed=wheels.speed;previous_time=time;first=false;
+    }
+    return true;
+  }
+
+  bool PolyTrajOptimizer::IsTrajSafe(const SingulTrajData &traj_data,bool log_failure){
     double dt = 0.01;
     double T_all = traj_data.duration;
     int i_end = floor(T_all / dt); // check all
@@ -437,13 +520,13 @@ namespace remani_planner
     for (int i = 5; i < i_end; i++){
       if(checkCollision(traj_data, t, coll_type)){
         if(coll_type == 0){
-          RCLCPP_WARN(rclcpp::get_logger("remani"), "car collision at time %f!", t);
+          if(log_failure)RCLCPP_WARN(rclcpp::get_logger("remani"), "car collision at time %f!", t);
         }else if (coll_type == 1){
-          RCLCPP_WARN(rclcpp::get_logger("remani"), "mani collision at time %f!", t);
+          if(log_failure)RCLCPP_WARN(rclcpp::get_logger("remani"), "mani collision at time %f!", t);
         }else if (coll_type == 2){
-          RCLCPP_WARN(rclcpp::get_logger("remani"), "car-mani collision at time %f!", t);
+          if(log_failure)RCLCPP_WARN(rclcpp::get_logger("remani"), "car-mani collision at time %f!", t);
         }else if (coll_type == 3){
-          RCLCPP_WARN(rclcpp::get_logger("remani"), "mani-mani collision at time %f!", t);
+          if(log_failure)RCLCPP_WARN(rclcpp::get_logger("remani"), "mani-mani collision at time %f!", t);
         }
         // RCLCPP_WARN(rclcpp::get_logger("remani"), "mm (%d) collision at time %f! opt failed", coll_type, t);
         return false;
@@ -599,7 +682,29 @@ namespace remani_planner
 
     opt->solve_budget_hit_=opt->solve_budget_ms_>0. &&
       std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-opt->solve_begin_).count()>=opt->solve_budget_ms_;
-    return opt->solve_budget_hit_ || opt->force_stop_type_ == STOP_FOR_ERROR || opt->force_stop_type_ == STOP_FOR_REBOUND;
+    if(opt->solve_budget_hit_ || opt->force_stop_type_ != DONT_STOP)return 1;
+    // This callback runs only after an accepted line search. The MINCO
+    // containers therefore describe x, not a rejected trial point.
+    if(opt->external_kinematics_ && (k==1 || k%5==0)){
+      SingulTrajData candidate;candidate.clearSingulTraj();double start=0.;
+      for(size_t i=0;i<opt->SnapOpt_container_.size();++i){
+        candidate.addSingulTraj(opt->SnapOpt_container_[i].getTraj(opt->singul_container_[i]),start);
+        start=candidate.singul_traj.back().end_time;
+      }
+      const auto check_start=std::chrono::steady_clock::now();
+      opt->solve_geometry_stop_=opt->candidateTimingLowerBound(candidate) && opt->IsTrajSafe(candidate,false);
+      if(opt->solve_geometry_stop_ && opt->candidate_time_check_)
+        opt->solve_geometry_stop_=opt->candidate_time_check_(candidate);
+      opt->check_wall_s_+=std::chrono::duration<double>(std::chrono::steady_clock::now()-check_start).count();
+      opt->solve_budget_hit_=opt->solve_budget_ms_>0. &&
+          std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-opt->solve_begin_).count()>=opt->solve_budget_ms_;
+      if(opt->solve_geometry_stop_){
+        RCLCPP_INFO(rclcpp::get_logger("remani"),"sampled source geometry and timing lower bound reached at accepted iteration=%d evaluations=%d",k,opt->iter_num_);
+        return 1;
+      }
+      if(opt->solve_budget_hit_)return 1;
+    }
+    return 0;
   }
 
   /* mappings between real world time and unconstrained virtual time */
@@ -892,6 +997,15 @@ namespace remani_planner
     double dist;
     double dist_err;
     double dist_err_2, dist_err_3;
+    // Keep the original cubic loss outside the four-wheel model adaptation.
+    const auto collisionLoss=[this](double residual,double &cost,double &derivative){
+      if(external_kinematics_)smoothedL1(residual,.005,cost,derivative);
+      else {cost=residual*residual*residual;derivative=3.*residual*residual;}
+    };
+    const auto selfCollisionLoss=[&](double residual,double &cost,double &derivative){
+      if(external_kinematics_ && residual>.005){cost=residual*residual/.01;derivative=residual/.005;}
+      else collisionLoss(residual,cost,derivative);
+    };
     Eigen::Vector4d dist_grad4 = Eigen::Vector4d::Zero();
     Eigen::VectorXd curr_grad(traj_dim_);
     curr_grad.setZero();
@@ -914,12 +1028,11 @@ namespace remani_planner
       grid_map_->evaluateEDTWithGrad(car_pts[i], dist, dist_grad);
       dist_err = mobile_base_check_radius_ + safe_margin_ - dist;
       if (dist_err > 0){
-        dist_err_2 = dist_err * dist_err;
-        dist_err_3 = dist_err_2 * dist_err;
+        collisionLoss(dist_err,dist_err_3,dist_err_2);
         ret = true;
         costp += wei_obs_ * dist_err_3;
-        gradp.head(mobile_base_dof_) -= wei_obs_ * 3.0 * dist_err_2 * dist_grad.head(2);
-        gradv.head(mobile_base_dof_) -= wei_obs_ * 3.0 * dist_err_2 * dist_grad.head(2).transpose() * car_dPtsdYaw_list[i] * dYawdV;
+        gradp.head(mobile_base_dof_) -= wei_obs_ * dist_err_2 * dist_grad.head(2);
+        gradv.head(mobile_base_dof_) -= wei_obs_ * dist_err_2 * dist_grad.head(2).transpose() * car_dPtsdYaw_list[i] * dYawdV;
       }
     }
     }
@@ -979,18 +1092,19 @@ namespace remani_planner
         if(dist_err > 0){
           ret = true;
           dist_grad4.segment(0, 3) = dist_grad;
-          costp_mani += wei_mani_obs_ * factor * pow(dist_err, 3);
-          costp_mani_nume += wei_mani_obs_ * factor * pow(dist_err, 3);
+          collisionLoss(dist_err,dist_err_3,dist_err_2);
+          costp_mani += wei_mani_obs_ * factor * dist_err_3;
+          costp_mani_nume += wei_mani_obs_ * factor * dist_err_3;
           curr_grad.setZero();
           Eigen::Vector4d fac_temp;
           for(int k = 0; k < i + 3; ++k){
-            curr_grad(k) -= wei_mani_obs_ * factor * 3.0 * pow(dist_err, 2) * dist_grad4.transpose() * (T_grad_list[k] * manipulator_link_pts_[i].col(j));
+            curr_grad(k) -= wei_mani_obs_ * factor * dist_err_2 * dist_grad4.transpose() * (T_grad_list[k] * manipulator_link_pts_[i].col(j));
           }
           gradp += curr_grad;
 
           curr_grad.setZero();
           double dDistdYaw = dist_grad4.transpose() * (dTdYaw * manipulator_link_pts_[i].col(j));
-          Eigen::Vector2d gradv_temp = wei_mani_obs_ * factor * 3.0 * pow(dist_err, 2) * dDistdYaw * dYawdV;
+          Eigen::Vector2d gradv_temp = wei_mani_obs_ * factor * dist_err_2 * dDistdYaw * dYawdV;
           curr_grad.head(2) -= gradv_temp;
           gradv += curr_grad;
         }
@@ -1036,35 +1150,40 @@ namespace remani_planner
             manipulator_thickness_+mobile_base_check_radius_+self_safe_margin_);
         else {body_candidates.resize(car_pts.size());std::iota(body_candidates.begin(),body_candidates.end(),0);}
         for(int m : body_candidates){
+          if(external_kinematics_ && mm_config_->skipBaseArmPair(i,m))continue;
           dist = (car_pts[m] - pt_on_link).norm(); // coarse distance
           dist_err = manipulator_thickness_ + mobile_base_check_radius_ + self_safe_margin_ - dist; //refine distance
           if(dist_err > 0){
-            dist_err_2 = dist_err * dist_err;
-            dist_err_3 = dist_err_2 * dist_err;
+            selfCollisionLoss(dist_err,dist_err_3,dist_err_2);
             dist_grad4.segment(0, 3) = (pt_on_link - car_pts[m]) / dist;
             ret = true;
             costp_self += wei_temp * dist_err_3;
             curr_grad.setZero();
             for(int k = 0; k < i + 1; ++k){
-              curr_grad(mobile_base_dof_ + k) -= 3.0 * wei_temp * dist_err_2 * (T_grad_list_self[k] * manipulator_link_pts_[i].col(j)).transpose() * dist_grad4;
+              curr_grad(mobile_base_dof_ + k) -= wei_temp * dist_err_2 * (T_grad_list_self[k] * manipulator_link_pts_[i].col(j)).transpose() * dist_grad4;
             }
             gradp += curr_grad;
           }
         }
 
         // manipulator self-collision
-        if(i < 2) continue;
+        if(i < 2 && !external_kinematics_) continue;
         Eigen::Matrix4d T_now_self_mani = T_joint[i];
         std::vector<Eigen::Matrix4d> T_grad_self_mani_list;
         T_grad_self_mani_list.reserve(i);
         T_grad_self_mani_list.push_back(T_joint_grad[i]);
-        // FIXME obj on ee may collide with arm i - 1
-        for(int m = i - 2; m >= 0; --m){
-          for(unsigned int n = 0; n < T_grad_self_mani_list.size(); ++n){
-            T_grad_self_mani_list[n] = T_joint[m + 1] * T_grad_self_mani_list[n];
+        // The camera and an adjacent arm can belong to distinct collision
+        // owners. Use the same active pairs as the hard source geometry gate.
+        for(int m = external_kinematics_ ? i - 1 : i - 2; m >= 0; --m){
+          if(m<i-1){
+            for(unsigned int n = 0; n < T_grad_self_mani_list.size(); ++n){
+              T_grad_self_mani_list[n] = T_joint[m + 1] * T_grad_self_mani_list[n];
+            }
+            T_grad_self_mani_list.push_back(T_joint_grad[m + 1] * T_now_self_mani);
+            T_now_self_mani = T_joint[m + 1] * T_now_self_mani;
           }
-          T_grad_self_mani_list.push_back(T_joint_grad[m + 1] * T_now_self_mani);
-          T_now_self_mani = T_joint[m + 1] * T_now_self_mani;
+          if(external_kinematics_ && (!mm_config_->hasSelfCollisionPair(i,m) ||
+              !mm_config_->hasSelfCollisionPointPair(i,j,m)))continue;
           Eigen::Vector3d pt_on_link_to_check_m, pt_on_link_m;
           pt_on_link_m = (T_now_self_mani * manipulator_link_pts_[i].col(j)).head(3);
           int pts_size_temp = manipulator_link_pts_[m].cols();
@@ -1074,19 +1193,19 @@ namespace remani_planner
               2*manipulator_thickness_+self_safe_margin_);
           else {arm_candidates.resize(pts_size_temp);std::iota(arm_candidates.begin(),arm_candidates.end(),0);}
           for(int n : arm_candidates){
+            if(external_kinematics_ && mm_config_->skipSelfPair(i,j,m,n))continue;
             pt_on_link_to_check_m = (manipulator_link_pts_[m].col(n)).head(3);
             dist = (pt_on_link_m - pt_on_link_to_check_m).norm(); // coarse distance
             dist_err = 2 * manipulator_thickness_ + self_safe_margin_ - dist; //refine distance
             if(dist_err > 0){
-              dist_err_2 = dist_err * dist_err;
-              dist_err_3 = dist_err_2 * dist_err;
+              selfCollisionLoss(dist_err,dist_err_3,dist_err_2);
               dist_grad4.segment(0, 3) = (pt_on_link_m - pt_on_link_to_check_m) / dist;
               ret = true;
               costp_self += wei_mani_self_ * factor * dist_err_3;
               curr_grad.setZero();
               int temp_grad_list_size = T_grad_self_mani_list.size() - 1;
               for(int k = temp_grad_list_size; k >= 0; --k){
-                curr_grad(mobile_base_dof_ + m + k + 1) -= 3 * wei_mani_self_ * factor * dist_err_2 * (T_grad_self_mani_list[temp_grad_list_size - k] * manipulator_link_pts_[i].col(j)).transpose() * dist_grad4;
+                curr_grad(mobile_base_dof_ + m + k + 1) -= wei_mani_self_ * factor * dist_err_2 * (T_grad_self_mani_list[temp_grad_list_size - k] * manipulator_link_pts_[i].col(j)).transpose() * dist_grad4;
               }
               gradp += curr_grad;
             }
@@ -1115,6 +1234,29 @@ namespace remani_planner
       error=std::max(error,std::abs(a[i]-b[i])/(1.+std::abs(a[i])));};
     compare(dense_cost,fast_cost);compare(dense_p,fast_p);compare(dense_v,fast_v);
     return error;
+  }
+
+  double PolyTrajOptimizer::checkCollisionCostGradient(const Eigen::VectorXd &pos,const Eigen::VectorXd &vel,int direction) {
+    const auto saved_directions=singul_container_;
+    singul_container_.assign(1,direction);
+    Eigen::VectorXd gp(traj_dim_),gv(traj_dim_),scratchp(traj_dim_),scratchv(traj_dim_);
+    double body,arm,self;obstacleGradCostforMM(0,pos,vel,0,gp,gv,body,arm,self);
+    double maximum=0.;
+    for(int axis=0;axis<2*traj_dim_;++axis){
+      const int coordinate=axis%traj_dim_;const bool position=axis<traj_dim_;
+      const double analytic=position?gp[coordinate]:gv[coordinate];
+      for(double epsilon:{1e-6,1e-7}){
+        auto pp=pos,pm=pos,vp=vel,vm=vel;
+        if(position){pp[coordinate]+=epsilon;pm[coordinate]-=epsilon;}
+        else {vp[coordinate]+=epsilon;vm[coordinate]-=epsilon;}
+        obstacleGradCostforMM(0,pp,vp,0,scratchp,scratchv,body,arm,self);const double high=body+arm+self;
+        obstacleGradCostforMM(0,pm,vm,0,scratchp,scratchv,body,arm,self);const double low=body+arm+self;
+        const double numeric=(high-low)/(2.*epsilon);
+        if(!std::isfinite(numeric) || !std::isfinite(analytic))throw std::runtime_error("nonfinite collision cost derivative");
+        maximum=std::max(maximum,std::abs(numeric-analytic)/(1.+std::abs(numeric)+std::abs(analytic)));
+      }
+    }
+    singul_container_=saved_directions;return maximum;
   }
 
   bool PolyTrajOptimizer::feasibilityGradCostCar(const Eigen::Vector2d &vel, const Eigen::Vector2d &acc, const Eigen::Vector2d &jer, const int trajid,
@@ -1385,11 +1527,16 @@ namespace remani_planner
         }
         if(shortcuts)RCLCPP_INFO(rclcpp::get_logger("remani"),"arm seed shortcuts=%d; base knots retained",shortcuts);
       }
+      const auto arm_reference_path=seed_path;
+      const auto reference_times=seed_times;
       std::vector<int> seed_splits(seed_times.size(),1);
       const bool final_end=i+1==simple_path_container.size() && status!=KinoAstar::REACH_HORIZON;
       const bool moving_end=final_end && end_vel.head(2).norm()>non_singul_v_+1e-6;
+      // A stopped source boundary is initialized below with non_singul_v_.
+      // Use that same boundary when preparing the seed's progress and span.
+      const double seed_initial_speed=_start_singul==0?non_singul_v_:start_vel.head(2).norm();
       bool coupled_progress=external_kinematics_ && final_end && simple_path_container.size()==1 &&
-          start_vel.head(2).norm()>1e-6 && end_vel.head(2).norm()>1e-6 &&
+          seed_initial_speed>1e-6 && end_vel.head(2).norm()>1e-6 &&
           iniState.block(0,2,2,2).norm()<1e-9 && finState.block(0,2,2,2).norm()<1e-9;
       double arm_detour=0.;
       for(const auto &point:seed_path) {
@@ -1399,7 +1546,12 @@ namespace remani_planner
           arm_detour=std::max(arm_detour,std::max(low-point[joint],point[joint]-high));
         }
       }
-      coupled_progress=coupled_progress && arm_detour>.15;
+      // The same progress preparation applies to curved one-direction paths.
+      // Its applicability follows base spans and boundary derivatives, rather
+      // than an arm-excursion threshold or a particular workshop geometry.
+      for(size_t knot=1;knot<seed_path.size();++knot)
+        coupled_progress=coupled_progress &&
+            (seed_path[knot].head(2)-seed_path[knot-1].head(2)).norm()>1e-9;
       const double t_acc=max_joint_vel_/max_joint_acc_,dist_acc=max_joint_acc_*t_acc*t_acc;
       auto jointTime=[&](const Eigen::VectorXd &first,const Eigen::VectorXd &last,bool boundary) {
         double time=0.;
@@ -1417,11 +1569,11 @@ namespace remani_planner
       // Retain the established active-arm rule; ordinary arm interpolation
       // can use the same spatial preparation without discarding an arm detour.
       const bool moving_base_opening=external_kinematics_ && arm_detour<=.15 &&
-          start_vel.head(2).norm()>non_singul_v_+1e-6;
+          seed_initial_speed>non_singul_v_+1e-6;
       if((coupled_progress || moving_base_opening) && four_wheel_min_turning_radius_>0.) {
         while(seed_path.size()>3 &&
             (seed_path[1].head(2)-iniState.col(0).head(2)).norm()<std::max(four_wheel_min_turning_radius_,
-              1.5*start_vel.head(2).norm()*jointTime(iniState.col(0),seed_path[1],true))) {
+              1.5*seed_initial_speed*jointTime(iniState.col(0),seed_path[1],true))) {
           seed_times[1]+=seed_times[0];seed_times=seed_times.tail(seed_times.size()-1).eval();
           seed_splits[1]+=seed_splits[0];seed_splits.erase(seed_splits.begin());
           seed_path.erase(seed_path.begin()+1);merged_initial=true;
@@ -1432,10 +1584,13 @@ namespace remani_planner
       if(final_end && four_wheel_min_turning_radius_>0. && seed_path.size()>2 && terminal_span) {
         // A tiny final interval can reverse while braking or removing steering
         // curvature with nonzero endpoint speed. Prepare one seed
-        // with a full turning-radius span; the original search path is kept.
+        // with two turning radii plus the moving-boundary acceleration span;
+        // the original
+        // search arm nodes and restored optimization density are kept.
         while(seed_path.size()>3 &&
             (finState.col(0).head(2)-seed_path[seed_path.size()-2].head(2)).norm()<
-              std::max(four_wheel_min_turning_radius_,coupled_progress?
+              std::max(2.*four_wheel_min_turning_radius_+
+                  (moving_end?2.*end_vel.head(2).squaredNorm()/(max_wheel_alpha_*mobile_base_wheel_radius_):0.),coupled_progress?
                 1.5*end_vel.head(2).norm()*jointTime(seed_path[seed_path.size()-2],finState.col(0),true):0.)) {
           const int last=seed_times.size()-1;
           seed_times[last-1]+=seed_times[last];seed_times.conservativeResize(last);
@@ -1515,14 +1670,19 @@ namespace remani_planner
         const double initial_speed=headState.col(1).head(2).norm();
         const double terminal_speed=tailState.col(1).head(2).norm();
         const double minimum_speed=std::min(non_singul_v_,std::min(initial_speed,terminal_speed));
-        const double maximum_total=7.*distance/(3.*(initial_speed+terminal_speed)+minimum_speed);
-        double total=std::min(t_list.sum(),maximum_total*(1.-1e-6));bool prepared=false;
+        const double maximum_total=sharedProgressDurationLimit(distance,initial_speed,terminal_speed,minimum_speed);
+        // Search reserves time for arm expansion. Start the nominal shared
+        // progress from physical travel speed, then let the existing joint
+        // interval and velocity checks extend it as needed. Carrying the
+        // entire search reservation into a long straight nominal trajectory
+        // otherwise places it near the maximum positive-progress duration.
+        double total=std::min({t_list.sum(),2.*distance/max_vel_,maximum_total*(1.-1e-6)});bool prepared=false;
         for(int iteration=0;positive_path && iteration<32;++iteration) {
           if(!std::isfinite(total) || total<=0. || distance<1e-6)break;
           const double k0=initial_speed*total/distance,k1=terminal_speed*total/distance;
-          // Derivative Bernstein coefficients: k0,k0,k0,middle,k1,k1,k1.
-          const double middle=7.-3.*k0-3.*k1;
-          if(middle<minimum_speed*total/distance)break;
+          // Check the actual polynomial extremum. Requiring every global
+          // Bernstein coefficient positive rejects valid slow interior motion.
+          if(sharedProgressMinimumSpeed(distance,total,initial_speed,terminal_speed)<minimum_speed)break;
           const double a=35.-20.*k0-15.*k1,b=-84.+45.*k0+39.*k1;
           const double c=70.-36.*k0-34.*k1,d=-20.+10.*k0+10.*k1;
           auto progress=[&](double u){return k0*u+std::pow(u,4)*(a+u*(b+u*(c+u*d)));};
@@ -1550,7 +1710,7 @@ namespace remani_planner
           total=extended;
         }
         if(!prepared) {
-          RCLCPP_WARN(rclcpp::get_logger("remani"),"coupled seed common-progress preparation failed");
+          RCLCPP_WARN(rclcpp::get_logger("remani"),"coupled seed common-progress preparation failed: final_time=%.6f positive_duration_limit=%.6f arm_detour=%.6f",total,maximum_total,arm_detour);
           frontendMJ_container.clear();return KinoAstar::NO_PATH;
         }
         RCLCPP_INFO(rclcpp::get_logger("remani"),"coupled seed common_time_s=%.6f coarse_pieces=%d",total,piece_num);
@@ -1565,12 +1725,22 @@ namespace remani_planner
         const int restored=static_cast<int>(simple_path_container[i].size())-1;
         Eigen::VectorXd refined_times(restored);
         int restored_index=0;
-        for(int k=0;k<piece_num;++k)for(int split=0;split<seed_splits[k];++split)
-          refined_times[restored_index++]=t_list[k]/seed_splits[k];
+        if(reference_times.size()!=restored || arm_reference_path.size()!=static_cast<size_t>(restored+1))
+          throw std::runtime_error("search arm node/time correspondence lost");
+        for(int k=0;k<piece_num;++k){
+          const double reference_span=reference_times.segment(restored_index,seed_splits[k]).sum();
+          for(int split=0;split<seed_splits[k];++split){
+            refined_times[restored_index]=t_list[k]*reference_times[restored_index]/reference_span;
+            ++restored_index;
+          }
+        }
         Eigen::MatrixXd refined_points(traj_dim_,restored-1);
         double time=0.;
         for(int k=0;k<restored-1;++k) {
           time+=refined_times[k];refined_points.col(k)=curve.getPos(time);
+          // Preserve the collision-checked arm states of this same search.
+          // Coarse chassis preparation must not replace these six coordinates.
+          refined_points.col(k).tail(manipulator_dof_)=arm_reference_path[k+1].tail(manipulator_dof_);
         }
         innerPts=std::move(refined_points);t_list=std::move(refined_times);piece_num=restored;
       }

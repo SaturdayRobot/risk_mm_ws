@@ -1,0 +1,67 @@
+schema_version: 1
+world: s7_active_inspection_v1
+world_sha256: 99a67ea5d58696ca2d749d93157046e3ad3f3ebca29195cf20e4a639b48a3e4c
+position_frame: world
+heading_frame: base_control
+angle_unit: rad
+through_speed_m_s: 0.35
+optimizer_budget_ms: 400.0
+forward_only: true
+min_turning_radius_m: 0.4
+goals:
+- id: south_exit
+  label: south_exit
+  description: 移动观测任务姿态；保持非零通过，采图不得触发停车；避障臂轨迹由规划计算。
+  base:
+  - 1.6
+  - -2.0
+  - 0.0
+  arm:
+  - 0
+  - -0.56
+  - -1.02
+  - -0.13249348115
+  - -1.50566988238
+  - -1.25102699388
+- id: east_aisle
+  label: east_aisle
+  description: 移动观测任务姿态；保持非零通过，采图不得触发停车；避障臂轨迹由规划计算。
+  base:
+  - 3.0
+  - 0.8
+  - 1.5707963267948966
+  arm:
+  - -0.6
+  - -0.7
+  - -1.3
+  - -0.1
+  - -1.1
+  - -0.6
+- id: north_exit
+  label: north_exit
+  description: 移动观测任务姿态；保持非零通过，采图不得触发停车；避障臂轨迹由规划计算。
+  base:
+  - -1.6
+  - 2.0
+  - 3.141592653589793
+  arm:
+  - 0
+  - -0.9
+  - -1.65
+  - 0.15
+  - -0.8
+  - -0.2
+- id: west_aisle
+  label: west_aisle
+  description: 移动观测任务姿态；保持非零通过，采图不得触发停车；避障臂轨迹由规划计算。
+  base:
+  - -3.0
+  - -0.8
+  - -1.5707963267948966
+  arm:
+  - 0.3
+  - -0.6
+  - -1.1
+  - 0.35
+  - -1.3
+  - -0.8

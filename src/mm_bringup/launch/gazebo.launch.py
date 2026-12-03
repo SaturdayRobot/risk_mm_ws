@@ -12,7 +12,7 @@ from ament_index_python.packages import get_package_share_directory as share, ge
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, EmitEvent, ExecuteProcess, OpaqueFunction, RegisterEventHandler
 from launch.conditions import IfCondition
-from launch.event_handlers import OnProcessExit, OnShutdown
+from launch.event_handlers import OnProcessExit
 from launch.events import Shutdown
 from launch.substitutions import LaunchConfiguration, Command
 from launch_ros.actions import Node
@@ -54,12 +54,24 @@ def assemble(context):
     plugin = ET.SubElement(element, 'plugin', name='risk_mm_scene_state', filename='libgazebo_ros_state.so')
     ET.SubElement(ET.SubElement(plugin, 'ros'), 'namespace').text = '/gazebo'
     ET.SubElement(plugin, 'update_rate').text = '30.0'
-    descriptor, temporary_world = tempfile.mkstemp(prefix='risk_mm_scene_', suffix='.world')
+    # Retain the actual Gazebo input with this run's evidence.
+    scene_inputs = Path(get('report_directory')).resolve() / 'inputs'
+    scene_inputs.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary_world = tempfile.mkstemp(prefix='gazebo_scene_', suffix='.world', dir=scene_inputs)
     os.close(descriptor)
     tree.write(temporary_world)
-    def cleanup(context):
-        Path(temporary_world).unlink(missing_ok=True)
-        return []
+    # Freeze a view sized to the selected world; retain the robot-follow view.
+    rviz_config = yaml.safe_load((bringup / 'rviz/inspection.rviz').read_text())
+    bounds = json.loads(metadata.read_text())['map_bounds']
+    overview = dict(rviz_config['Visualization Manager']['Views']['Current'])
+    overview['Distance'] = max(12., 1.15 * math.hypot(bounds[1]-bounds[0], bounds[3]-bounds[2]))
+    overview['Focal Point'] = {'X': (bounds[0]+bounds[1])/2., 'Y': (bounds[2]+bounds[3])/2., 'Z': .3}
+    rviz_config['Visualization Manager']['Views']['Current'] = overview
+    for view in rviz_config['Visualization Manager']['Views'].get('Saved', []):
+        if view.get('Name') == 'Whole factory':
+            view.update(Distance=overview['Distance'], **{'Focal Point': overview['Focal Point']})
+    rviz_file = scene_inputs / 'inspection.rviz'
+    rviz_file.write_text(yaml.safe_dump(rviz_config, sort_keys=False))
     urdf = Path(share('rangermini_description')) / 'urdf/rangermini_xarm6.urdf'
     derived = load_model(urdf)
     derived['mm.planning_frame_yaw_in_base_rad'] = yaml.safe_load(
@@ -86,15 +98,19 @@ def assemble(context):
             raise ValueError('Arm search budget must be finite positive milliseconds')
         planning_overrides['search.max_mani_search_time']=budget/1000.
     coupled.update(planning_overrides)
+    robot_config=yaml.safe_load((bringup/'config/robot.yaml').read_text())
     coupled.update({
-        'model_signature': robot_signature(urdf, [bringup / ('config/' + name) for name in ('robot.yaml', 'remani.yaml', 'simulation_collision.yaml', 'coupled_execution.yaml', 'manual_control.yaml')] + [Path(share('rangermini_moveit_config')) / 'config/rangermini_xarm6.srdf'], model_data=dict(derived,**planning_overrides)),
+        'model_signature': robot_signature(urdf, [bringup / ('config/' + name) for name in ('robot.yaml', 'remani.yaml', 'simulation_collision.yaml', 'coupled_execution.yaml', 'manual_control.yaml', 'arm_first.yaml')] + [Path(share('rangermini_moveit_config')) / 'config/rangermini_xarm6.srdf'], model_data=dict(derived,**planning_overrides)),
         'robot_urdf_file': str(urdf), 'robot_urdf_sha256': hashlib.sha256(urdf.read_bytes()).hexdigest(),
         'robot_srdf_file': str(Path(share('rangermini_moveit_config')) / 'config/rangermini_xarm6.srdf'),
         'world_file': str(world), 'world_metadata_file': str(metadata),
         'report_directory': get('report_directory'), 'grid_map.external_snapshots': True})
+    coupled['record_response']=get('record_response')=='true'
+    coupled['arm_first.stow']=robot_config['stow']
+    coupled['arm_first.stow_tolerance_rad']=robot_config['stow_tolerance_rad']
     coupled['patrol_file'] = str(patrol)
     runtime = Node(package='mm_bringup', executable='simulation_runtime',
-                   parameters=[str(bringup / 'config/remani.yaml'), str(bringup / 'config/coupled_execution.yaml'), coupled], output='screen')
+                   parameters=[str(bringup / 'config/remani.yaml'), str(bringup / 'config/coupled_execution.yaml'), str(bringup/'config/arm_first.yaml'), coupled], output='screen')
     server = ExecuteProcess(cmd=['gzserver', '--verbose', temporary_world, '-s', 'libgazebo_ros_init.so',
                                  '-s', 'libgazebo_ros_factory.so', '--ros-args',
                                  '--params-file', str(bringup / 'config/gazebo.yaml')],
@@ -117,10 +133,14 @@ def assemble(context):
                 Node(package='mm_bringup', executable='sim_control_gui', parameters=[gui_parameters], output='screen',
                      condition=IfCondition(LaunchConfiguration('controls')))]
 
-    return [RegisterEventHandler(OnShutdown(on_shutdown=[OpaqueFunction(function=cleanup)])),
-            RegisterEventHandler(OnProcessExit(target_action=runtime, on_exit=[
+    return [RegisterEventHandler(OnProcessExit(target_action=runtime, on_exit=[
                 EmitEvent(event=Shutdown(reason='C++ simulation runtime exited'))])),
             server,
+            Node(package='mm_bringup', executable='moving_image_recorder',
+                 parameters=[sim, {'output_directory': str(Path(get('report_directory')) / 'images'),
+                     'capture_hz': 5.0 if json.loads(metadata.read_text()).get('inspection_observations') else 1.0,
+                     'max_frames': 10000 if json.loads(metadata.read_text()).get('inspection_observations') else 2000}],
+                 output='screen', condition=IfCondition(LaunchConfiguration('record_images'))),
             ExecuteProcess(cmd=['gzclient'], additional_env=env, output='screen',
                            condition=IfCondition(LaunchConfiguration('gui'))),
             Node(package='robot_state_publisher', executable='robot_state_publisher',
@@ -132,7 +152,7 @@ def assemble(context):
             RegisterEventHandler(OnProcessExit(target_action=server, on_exit=[
                 EmitEvent(event=Shutdown(reason='Gazebo server exited'))])),
             Node(package='rviz2', executable='rviz2', parameters=[sim],
-                 arguments=['-d', str(bringup / 'rviz/inspection.rviz')],
+                 arguments=['-d', str(rviz_file)],
                  condition=IfCondition(LaunchConfiguration('rviz'))),
             Node(package='mm_bringup', executable='inspection_visualization',
                  parameters=[str(bringup / 'config/visualization.yaml'),dict(sim,
@@ -146,6 +166,8 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('report_directory', default_value=str(Path(os.environ.get('RISK_MM_ROOT', str(Path.cwd()))) / 'reports/runtime')),
         DeclareLaunchArgument('gui_initial_goal', default_value='[]'),
+        DeclareLaunchArgument('record_images', default_value='true'),
+        DeclareLaunchArgument('record_response', default_value='false'),
         DeclareLaunchArgument('world', default_value='s6_factory_inspection_v1'),
         DeclareLaunchArgument('world_file', default_value=''),
         DeclareLaunchArgument('world_metadata_file', default_value=''),

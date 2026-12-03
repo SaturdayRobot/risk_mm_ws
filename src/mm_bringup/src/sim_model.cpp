@@ -11,6 +11,9 @@
 #include <limits>
 #include <sstream>
 #include <stdexcept>
+#include <iomanip>
+#include <iterator>
+#include <openssl/sha.h>
 
 namespace risk_mm {
 namespace {
@@ -24,6 +27,16 @@ Vec vector(const YAML::Node &node) {
   Vec out{}; for (size_t i=0;i<3;++i) {
     out[i]=node[i].as<double>(); if(!std::isfinite(out[i])) throw std::runtime_error("Nonfinite collision parameter");
   } return out;
+}
+std::string file_sha256(const std::filesystem::path &path) {
+  std::ifstream stream(path,std::ios::binary);
+  if(!stream)throw std::runtime_error("Missing contact mesh: "+path.string());
+  const std::string content((std::istreambuf_iterator<char>(stream)),std::istreambuf_iterator<char>());
+  unsigned char digest[SHA256_DIGEST_LENGTH];
+  SHA256(reinterpret_cast<const unsigned char*>(content.data()),content.size(),digest);
+  std::ostringstream out;out<<std::hex<<std::setfill('0');
+  for(auto byte:digest)out<<std::setw(2)<<static_cast<unsigned>(byte);
+  return out.str();
 }
 XMLElement *add(XMLDocument &doc, XMLElement *parent, const char *tag) {
   auto *element=doc.NewElement(tag); parent->InsertEndChild(element); return element;
@@ -58,11 +71,30 @@ std::string prepare_simulation_model() {
   const auto bringup=share("mm_bringup");
   const auto config=YAML::LoadFile(bringup+"/config/simulation_collision.yaml");
   const auto robot=YAML::LoadFile(bringup+"/config/robot.yaml");
+  const auto head_contact=config["head_contact_mesh"];
+  bool head_contact_used=false;
   if(config["mesh_proxy"].as<std::string>()!="local_aabb")throw std::runtime_error("Unsupported contact proxy");
   XMLDocument doc;
   if(doc.LoadFile((share("rangermini_description")+"/urdf/rangermini_xarm6.urdf").c_str())!=XML_SUCCESS)
     throw std::runtime_error("Cannot load local robot URDF");
   auto *root=doc.RootElement();
+  const double stop_reserve=config["steering_stop_reserve_rad"].as<double>();
+  if(!std::isfinite(stop_reserve) || stop_reserve<=0.)
+    throw std::runtime_error("Steering stop reserve must be finite and positive");
+  size_t steering_stops=0;
+  for(auto *joint=root->FirstChildElement("joint");joint;joint=joint->NextSiblingElement("joint")) {
+    const std::string name=joint->Attribute("name");
+    if(name!="joint_steer_fl" && name!="joint_steer_fr" && name!="joint_steer_rl" && name!="joint_steer_rr")continue;
+    auto *limit=joint->FirstChildElement("limit");double lower=0.,upper=0.;
+    if(!limit || limit->QueryDoubleAttribute("lower",&lower)!=XML_SUCCESS ||
+       limit->QueryDoubleAttribute("upper",&upper)!=XML_SUCCESS ||
+       !std::isfinite(lower) || !std::isfinite(upper) ||
+       lower+stop_reserve>-M_PI_2 || upper-stop_reserve<M_PI_2)
+      throw std::runtime_error("Steering physical stops must retain the full command range");
+    limit->SetAttribute("lower",lower+stop_reserve);
+    limit->SetAttribute("upper",upper-stop_reserve);++steering_stops;
+  }
+  if(steering_stops!=4)throw std::runtime_error("Four steering physical stops required");
   auto resolve=[&](XMLElement *mesh) {
     std::string uri=mesh->Attribute("filename");const std::string prefix="package://";
     if(uri.rfind(prefix,0)!=0)throw std::runtime_error("Expected local package mesh URI");
@@ -111,6 +143,25 @@ std::string prepare_simulation_model() {
       auto *origin=c->FirstChildElement("origin");if(!origin)origin=add(doc,c,"origin");
       for(const auto *key:{"xyz","rpy"})if(origin->Attribute(key) && std::string(origin->Attribute(key))!="0 0 0")
         throw std::runtime_error("Transformed collision mesh requires an explicit proxy: "+name);
+      if(name=="head_link" && head_contact) {
+        if(head_contact_used)throw std::runtime_error("Head contact override requires one collision mesh");
+        const auto relative=std::filesystem::path(head_contact["file"].as<std::string>()).lexically_normal();
+        if(relative.empty() || relative.is_absolute() || *relative.begin()=="..")
+          throw std::runtime_error("Contact mesh must be inside the current package");
+        const auto package=std::filesystem::canonical(bringup);
+        const auto contact=std::filesystem::canonical(package/relative);
+        if(std::mismatch(package.begin(),package.end(),contact.begin(),contact.end()).first!=package.end())
+          throw std::runtime_error("Contact mesh resolves outside the current package");
+        if(file_sha256(std::string(mesh->Attribute("filename")).substr(7))!=head_contact["source_sha256"].as<std::string>() ||
+           file_sha256(contact)!=head_contact["sha256"].as<std::string>())
+          throw std::runtime_error("Head source/contact mesh identity mismatch; regenerate the checked hull");
+        const auto contact_bounds=bounds(contact.string());
+        for(size_t axis=0;axis<3;++axis)
+          if(std::abs(contact_bounds.first[axis]-low[axis])>1e-8 || std::abs(contact_bounds.second[axis]-high[axis])>1e-8)
+            throw std::runtime_error("Head contact hull bounds differ from the checked source");
+        mesh->SetAttribute("filename",("file://"+contact.string()).c_str());
+        head_contact_used=true;continue;
+      }
       g->DeleteChild(mesh);
       if(name.rfind("wheel_",0)==0) {
         auto tire=config["tire"];auto *cylinder=add(doc,g,"cylinder");
@@ -124,6 +175,7 @@ std::string prepare_simulation_model() {
       }
     }
   }
+  if(head_contact && !head_contact_used)throw std::runtime_error("Unused head contact mesh configuration");
   XMLPrinter printer;doc.Print(&printer);return printer.CStr();
 }
 }

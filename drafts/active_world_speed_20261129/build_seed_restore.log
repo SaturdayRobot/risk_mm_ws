@@ -1,0 +1,42 @@
+[0.306s] WARNING:colcon.colcon_core.package_selection:Some selected packages are already built in one or more underlay workspaces:
+	'rangermini_description' is in: /home/ubuntu/risk_mm_ws/install/rangermini_description
+If a package in a merged underlay workspace is overridden and it installs headers, then all packages in the overlay must sort their include directories by workspace order. Failure to do so may result in build failures or undefined behavior at run time.
+If the overridden package is used by another package in any underlay, then the overriding package in the overlay must be API and ABI compatible or undefined behavior at run time may occur.
+
+If you understand the risks and want to override a package anyways, add the following to the command line:
+	--allow-overriding rangermini_description
+
+This may be promoted to an error in a future release of colcon-override-check.
+Starting >>> mm_utils
+Starting >>> xarm_description
+Finished <<< xarm_description [0.08s]
+Starting >>> rangermini_description
+Finished <<< mm_utils [0.14s]
+Starting >>> plan_env
+Finished <<< rangermini_description [0.09s]
+Starting >>> traj_utils
+Finished <<< plan_env [0.11s]
+Starting >>> mm_config
+Finished <<< traj_utils [0.10s]
+Starting >>> risk_mm_interfaces
+Finished <<< mm_config [0.17s]
+Starting >>> path_searching
+Finished <<< path_searching [0.17s]
+Starting >>> traj_opt
+Finished <<< risk_mm_interfaces [0.42s]
+Starting >>> mm_model
+Finished <<< traj_opt [24.8s]
+Starting >>> remani_adapter
+Finished <<< mm_model [24.9s]
+Finished <<< remani_adapter [1.25s]
+Starting >>> risk_mm_runtime
+[Processing: risk_mm_runtime]
+[Processing: risk_mm_runtime]
+[Processing: risk_mm_runtime]
+Finished <<< risk_mm_runtime [1min 30s]
+Starting >>> mm_bringup
+[Processing: mm_bringup]
+[Processing: mm_bringup]
+Finished <<< mm_bringup [1min 0s]
+
+Summary: 13 packages finished [2min 57s]

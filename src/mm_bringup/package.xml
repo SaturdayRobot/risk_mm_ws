@@ -9,6 +9,7 @@
   <depend>ament_index_cpp</depend>
   <depend>yaml-cpp</depend>
   <depend>tinyxml2_vendor</depend>
+  <depend>openssl</depend>
   <depend>qtbase5-dev</depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>

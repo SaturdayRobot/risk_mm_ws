@@ -5,6 +5,7 @@
 #include <std_msgs/msg/header.hpp>
 #include <array>
 #include <map>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -28,6 +29,9 @@ class WorldScene {
   const std::array<double,6> &bounds() const {return bounds_;}
   const std::string &signature() const {return signature_;}
   double floorHeight() const {return floor_z_;}
+  // Outside distance to complete equipment AABBs; an interior value is only
+  // a collision witness. Floor contacts retain their separate support model.
+  std::optional<double> equipmentDistance(const Eigen::Vector3d &,double radius) const;
   unsigned long revision() const;
   bool matches(const gazebo_msgs::msg::ModelStates &,std::string &reason) const;
   sensor_msgs::msg::PointCloud2::SharedPtr cloud(double resolution,

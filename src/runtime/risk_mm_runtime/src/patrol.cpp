@@ -106,7 +106,7 @@ void Patrol::tick(bool environment_current) {
   }
   const auto motion=actuator_->feedback();
   if(execution.started && std::hypot(motion.velocity[0],motion.velocity[1])>.01 &&
-      !work_.valid() && executor_.queuedPlans()==0 && state_.planned<=goals_.size())schedule();
+      !work_.valid() && executor_.queuedPlans()<2 && state_.planned<=goals_.size())schedule();
   if(execution.started && execution.phase=="EXECUTING") {
     const auto measured=actuator_->feedback();const double now=actuator_->rosTime();
     if(std::hypot(measured.velocity[0],measured.velocity[1])>.005){still_since_=-1.;still_counted_=false;}

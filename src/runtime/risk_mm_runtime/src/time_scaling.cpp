@@ -176,9 +176,10 @@ MotionRatio motionRatio(const TrajectoryState &state,const ValidationLimits &lim
   }
   return result;
 }
+
 }
 std::shared_ptr<const Plan> adaptCandidateTime(const Plan &source,const ValidationLimits &limits,
-    double maximum,const std::string &profile,TimeAdaptation &report,std::string &reason) {
+    double maximum,const std::string &profile,TimeAdaptation &report,std::string &reason,bool feasibility_only) {
   report={};report.profile=profile;
   if(profile=="uniform") {
     auto result=scaleCandidateTime(source,limits,maximum,report.duration_ratio,reason);
@@ -212,14 +213,18 @@ std::shared_ptr<const Plan> adaptCandidateTime(const Plan &source,const Validati
       auto trajectory=std::make_shared<LocalTimeTrajectory>(source.trajectory,knots,std::vector<double>{1.,scale,scale,1.});
       double profile_ratio=0.,profile_time=0.;std::string profile_constraint;
       for(int k=0;k<=count;++k) {
-        const double source_time=duration*k/count;
-        const auto metric=motionRatio(trajectory->mapState(source_time,samples[k]),limits);
+        // Feasibility callers discard rejected-profile diagnostics. Check the
+        // moving boundaries first; successful scales still check every sample.
+        const int index=feasibility_only?(k%2?k/2:count-k/2):k;
+        const double source_time=duration*index/count;
+        const auto metric=motionRatio(trajectory->mapState(source_time,samples[index]),limits);
         const double ratio=metric.value;
         if(!std::isfinite(ratio)){reason="nonfinite through timing constraint at t="+std::to_string(source_time);return {};}
         if(ratio>profile_ratio){profile_ratio=ratio;profile_time=source_time;profile_constraint=metric.constraint;}
         if(scale==1. && first_time<0. && ratio>.97) {
           first_time=source_time;first_ratio=ratio;first_constraint=metric.constraint;
         }
+        if(feasibility_only && ratio>.97)break;
       }
       if(profile_ratio<best_ratio) {
         best_ratio=profile_ratio;best_scale=scale;best_time=profile_time;best_constraint=profile_constraint;
@@ -241,6 +246,7 @@ std::shared_ptr<const Plan> adaptCandidateTime(const Plan &source,const Validati
       first_constraint+" at t="+std::to_string(first_time)+" ratio="+std::to_string(first_ratio)+
       "; best scale="+std::to_string(best_scale)+" max="+best_constraint+" at t="+
       std::to_string(best_time)+" ratio="+std::to_string(best_ratio);
+    if(feasibility_only)reason+="; rejected-profile maxima are lower bounds in feasibility-only scan";
     return {};
   }
   if(profile!="local" || !source.trajectory || !std::isfinite(maximum) || maximum<1.) {reason="invalid local time adaptation input";return {};}
@@ -256,12 +262,17 @@ std::shared_ptr<const Plan> adaptCandidateTime(const Plan &source,const Validati
   double global=1.;
   for(int k=0;k<=dense;++k) {
     const double u=duration*k/dense;const auto state=source.trajectory->evaluate(u);
-    const double ratio=motionRatio(state,limits).value*1.06;
+    const auto metric=motionRatio(state,limits);
+    const double ratio=metric.value*1.06;
     if(!std::isfinite(ratio)){reason="nonfinite local time adaptation";return {};}
+    if(ratio>global) {
+      report.best_time_s=u;report.best_ratio=ratio;report.best_constraint=metric.constraint;
+    }
     global=std::max(global,ratio);
   }
   global=std::ceil(global*100.)/100.;
-  if(global>maximum){reason="required local time scale exceeds configured maximum";return {};}
+  if(global>maximum){reason="required local time scale exceeds configured maximum: "+report.best_constraint+
+      " at source t="+std::to_string(report.best_time_s)+" ratio="+std::to_string(report.best_ratio);return {};}
   // Start from a feasible uniform map, then shorten each local interval while
   // rechecking its exact velocity/acceleration chain rule. Cached polynomial
   // samples avoid repeating geometry and polynomial evaluation in this step.
@@ -304,14 +315,20 @@ std::shared_ptr<const Plan> adaptCandidateTime(const Plan &source,const Validati
   auto previous_steer=source.task.start_steer;std::array<double,4> previous_speed{};double previous_time=0.;
   for(int k=0;k<=dense;++k) {
     const double u=duration*k/dense,t=trajectory->physicalTime(u);const auto state=trajectory->atSource(u);
-    double ratio=motionRatio(state,limits).value;
+    auto metric=motionRatio(state,limits);double ratio=metric.value;
     const auto wheels=mm_model::inverse(state.forward_velocity,0.,state.velocity[2],limits.wheel_positions,
         limits.wheel_radius,std::numeric_limits<double>::infinity(),previous_steer);
     if(k>0)for(int j=0;j<4;++j) {
-      ratio=std::max(ratio,std::abs(wheels.steer[j]-previous_steer[j])/(t-previous_time)/limits.steer_rate);
-      ratio=std::max(ratio,std::sqrt(std::abs(wheels.speed[j]-previous_speed[j])/(t-previous_time)/limits.wheel_acceleration));
+      const double steer_ratio=std::abs(wheels.steer[j]-previous_steer[j])/(t-previous_time)/limits.steer_rate;
+      const double wheel_ratio=std::sqrt(std::abs(wheels.speed[j]-previous_speed[j])/(t-previous_time)/limits.wheel_acceleration);
+      if(steer_ratio>ratio) {ratio=steer_ratio;metric.constraint="steering_increment_wheel_"+std::to_string(j);}
+      if(wheel_ratio>ratio) {ratio=wheel_ratio;metric.constraint="wheel_acceleration_increment_"+std::to_string(j);}
     }
-    if(!std::isfinite(ratio) || ratio>1.+1e-5) {reason="local time profile failed dense four-wheel/arm check";return {};}
+    if(!std::isfinite(ratio) || ratio>1.+1e-5) {
+      report.first_violation_time_s=u;report.first_violation_ratio=ratio;report.first_violation_constraint=metric.constraint;
+      reason="local time profile failed dense four-wheel/arm check: "+metric.constraint+
+          " at source t="+std::to_string(u)+" ratio="+std::to_string(ratio);return {};
+    }
     previous_steer=wheels.steer;previous_speed=wheels.speed;previous_time=t;
   }
   if(trajectory->duration()>120.){reason="local timing duration exceeds public cap";return {};}

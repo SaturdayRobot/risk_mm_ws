@@ -107,6 +107,14 @@ RemaniPlanner::RemaniPlanner(rclcpp::Node::SharedPtr node, const std::shared_ptr
 Plan RemaniPlanner::plan(const Task& task) {
   return solve(task,{},0.);
 }
+Plan RemaniPlanner::planFixedArm(const Task& task) {
+  for(int i=3;i<9;++i)if(std::abs(task.start[i]-task.goal[i])>1e-12 ||
+      std::abs(task.start_velocity[i])+std::abs(task.start_acceleration[i])+std::abs(task.start_jerk[i])>1e-12)
+    throw std::invalid_argument("fixed-arm base motion requires identical stationary arm boundaries");
+  struct Reset {RemaniPlanner &self;~Reset(){self.fixed_arm_planning_=false;self.optimizer_.setFixedManipulator(false);}} reset{*this};
+  fixed_arm_planning_=true;optimizer_.setFixedManipulator(true);
+  auto result=solve(task,{},0.);result.mode="arm_first_base";return result;
+}
 Plan RemaniPlanner::replan(const Task& task,std::shared_ptr<const Trajectory> reference,double reference_time) {
   return solve(task,std::move(reference),reference_time);
 }
@@ -242,6 +250,14 @@ Plan RemaniPlanner::solve(const Task& task,std::shared_ptr<const Trajectory> ref
     inners.push_back(traj.getPositions().block(0,1,8,n-1));
     optimizer_.setControlPoints(i,seeds[i].getInitConstrainPoints(optimizer_.get_cps_num_prePiece_()));
   }
+  optimizer_.setCandidateTimeCheck(candidate_time_check_?
+      std::function<bool(const remani_planner::SingulTrajData&)>([this,task,start_yaw](const remani_planner::SingulTrajData &candidate){
+        std::vector<poly_traj::Trajectory<7>> segments;
+        for(const auto &segment:candidate.singul_traj)segments.push_back(segment.traj);
+        Plan check;check.task=task;
+        check.trajectory=std::make_shared<RemaniTrajectory>(std::move(segments),start_yaw,planning_yaw_in_base_);
+        return candidate_time_check_(check);
+      }):std::function<bool(const remani_planner::SingulTrajData&)>{});
   const bool source_passed=optimizer_.OptimizeTrajectory_lbfgs(heads,tails,inners,durations,directions,control,waypoints,opt_times,ee);
   result.optimization_wall_s=optimizer_.solveWallSeconds();result.source_check_wall_s=optimizer_.checkWallSeconds();
   result.cost_evaluations=optimizer_.costEvaluations();
@@ -277,6 +293,18 @@ Plan RemaniPlanner::solve(const Task& task,std::shared_ptr<const Trajectory> ref
   if(optimized.empty())return fail("original optimizer returned no trajectory");
   for(size_t i=0;i<optimized.size();++i) {
     auto trajectory=optimized[i].getTraj(directions[i]);
+    if(fixed_arm_planning_) {
+      // Equality-constrained arm rows are constant throughout the solve.
+      // Store that constant polynomial exactly, removing round-off coefficients.
+      poly_traj::Trajectory<7> fixed;
+      for(int piece=0;piece<trajectory.getPieceNum();++piece) {
+        auto coefficients=trajectory[piece].getCoeffMat();
+        coefficients.bottomRows(6).setZero();
+        for(int j=0;j<6;++j)coefficients(j+2,7)=task.start[j+3];
+        fixed.emplace_back(trajectory[piece].getDuration(),coefficients,directions[i]);
+      }
+      trajectory=std::move(fixed);
+    }
     exact_segments.push_back(trajectory);
     double duration=trajectory.getTotalDuration();
     if(!std::isfinite(duration)||duration<=0)return fail("invalid trajectory duration");

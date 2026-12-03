@@ -408,7 +408,8 @@ public:
     auto *copy=new QPushButton("Copy measured joints to targets");connect(copy,&QPushButton::clicked,this,[this]{if(initialized_)sync();});root->addWidget(copy);
     auto *goals=new QGridLayout;
     for(int i=0;i<3;++i) {
-      goal_[i]=new QDoubleSpinBox;goal_[i]->setDecimals(4);goal_[i]->setRange(i==2?-M_PI:-11.,i==2?M_PI:11.);
+      goal_[i]=new QDoubleSpinBox;goal_[i]->setDecimals(4);
+      if(i==2)goal_[i]->setRange(-M_PI,M_PI);
       goal_[i]->setSingleStep(i==2?.1:.05);goals->addWidget(new QLabel(i==0?"World X (m)":i==1?"World Y (m)":"Front heading (rad)"),0,i);goals->addWidget(goal_[i],1,i);
       connect(goal_[i],qOverload<double>(&QDoubleSpinBox::valueChanged),this,[this](double){goal_dirty_=true;});
     }
@@ -424,6 +425,12 @@ public:
     node_->get_parameter_or("world_metadata_file",metadata_file,bringup+"/worlds/"+world_name+".json");
     node_->get_parameter_or("task_goals_file",goals_file,bringup+"/config/goal_presets.yaml");
     const auto metadata=YAML::LoadFile(metadata_file);
+    const auto bounds=metadata["map_bounds"].as<std::vector<double>>();
+    if(bounds.size()!=6)throw std::runtime_error("selected world requires six map bounds");
+    for(int i=0;i<3;++i)
+      if(!std::isfinite(bounds[2*i]) || !std::isfinite(bounds[2*i+1]) || bounds[2*i]>=bounds[2*i+1])
+        throw std::runtime_error("selected world bounds must be finite and ordered");
+    for(int i=0;i<2;++i)goal_[i]->setRange(bounds[2*i],bounds[2*i+1]);
     task_goals_=risk_mm::loadTaskGoals(goals_file,world_name,metadata["world_sha256"].as<std::string>());
     for(const auto &preset:task_goals_)for(int i=0;i<9;++i) {
       const auto *box=i<3?goal_[i]:boxes_[i-3];

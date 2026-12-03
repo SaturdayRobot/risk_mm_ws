@@ -65,15 +65,19 @@ class RemaniPlanner final : public Planner {
   std::uint32_t search_seed_{0};
   bool fixed_search_seed_{false},forward_only_{false};
   bool capture_diagnostics_{false};
+  bool fixed_arm_planning_{false};
+  std::function<bool(const Plan&)> candidate_time_check_;
   Plan solve(const Task&,std::shared_ptr<const Trajectory>,double);
  public:
   RemaniPlanner(rclcpp::Node::SharedPtr node, const std::shared_ptr<GridMap>& map,
                 const std::shared_ptr<remani_planner::MMConfig>& model, double sample_s=0.02);
   Plan plan(const Task& task) override;
+  Plan planFixedArm(const Task& task);
   Plan replan(const Task&,std::shared_ptr<const Trajectory> reference,double reference_time);
   void setComputeBudgetMs(double value) {optimizer_.setComputeBudgetMs(value);}
   void setForwardOnly(bool enabled,double radius=.55) {forward_only_=enabled;optimizer_.kino_a_star_->setForwardOnly(enabled,radius);}
   void setExternalKinematicValidation(bool value) {optimizer_.setExternalKinematicValidation(value);}
   void setCaptureDiagnostics(bool enabled) {capture_diagnostics_=enabled;}
+  void setCandidateTimeCheck(std::function<bool(const Plan&)> check) {candidate_time_check_=std::move(check);}
 };
 } // namespace risk_mm
