@@ -111,10 +111,21 @@ def assemble(context):
     coupled['patrol_file'] = str(patrol)
     runtime = Node(package='mm_bringup', executable='simulation_runtime',
                    parameters=[str(bringup / 'config/remani.yaml'), str(bringup / 'config/coupled_execution.yaml'), str(bringup/'config/arm_first.yaml'), coupled], output='screen')
-    server = ExecuteProcess(cmd=['gzserver', '--verbose', temporary_world, '-s', 'libgazebo_ros_init.so',
-                                 '-s', 'libgazebo_ros_factory.so', '--ros-args',
-                                 '--params-file', str(bringup / 'config/gazebo.yaml')],
-                            additional_env=env, output='screen')
+    server_command = ['gzserver', '--verbose', temporary_world, '-s', 'libgazebo_ros_init.so',
+                      '-s', 'libgazebo_ros_factory.so']
+    if get('disturbance_services') == 'true':
+        server_command += ['-s', 'libgazebo_ros_force_system.so']
+    server_env = dict(env)
+    if get('record_physics_response') == 'true':
+        observer = Path(get_package_prefix('mm_bringup'))/'lib/libphysics_response_observer.so'
+        trace = Path(get('report_directory')).resolve()/'physics_response.jsonl.gz'
+        if not observer.is_file() or trace.exists():
+            raise ValueError('Physics observer requires its installed library and a new trace path')
+        server_env['RISK_MM_PHYSICS_RESPONSE'] = str(trace)
+        server_command += ['-s', str(observer)]
+    server_command += ['--ros-args', '--params-file', str(bringup / 'config/gazebo.yaml')]
+    server = ExecuteProcess(cmd=server_command,
+                            additional_env=server_env, output='screen')
     spawn = Node(package='gazebo_ros', executable='spawn_entity.py', output='screen',
                  arguments=['-topic', 'robot_description', '-entity', 'rangermini',
                             '-x', get('x'), '-y', get('y'), '-z', '.003', '-Y', get('yaw'), '-timeout', '120'])
@@ -168,6 +179,8 @@ def generate_launch_description():
         DeclareLaunchArgument('gui_initial_goal', default_value='[]'),
         DeclareLaunchArgument('record_images', default_value='true'),
         DeclareLaunchArgument('record_response', default_value='false'),
+        DeclareLaunchArgument('record_physics_response', default_value='false'),
+        DeclareLaunchArgument('disturbance_services', default_value='false'),
         DeclareLaunchArgument('world', default_value='s6_factory_inspection_v1'),
         DeclareLaunchArgument('world_file', default_value=''),
         DeclareLaunchArgument('world_metadata_file', default_value=''),

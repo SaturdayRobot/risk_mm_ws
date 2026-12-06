@@ -1,4 +1,5 @@
 #include "risk_mm_runtime/response_model.hpp"
+#include "response_samples.hpp"
 #include <yaml-cpp/yaml.h>
 #include <array>
 #include <fstream>
@@ -8,74 +9,18 @@
 #include <sstream>
 #include <filesystem>
 #include <map>
+#include <cstdint>
 
 using risk_mm::ResponseSet;
+using namespace response_data;
 namespace {
-struct Sample{double y,next;std::vector<double> u;};
-using Channels=std::array<std::vector<Sample>,14>;
-std::vector<std::string> owners(const std::string& value){
-  std::istringstream stream(value);std::vector<std::string> result;std::string token;
-  while(std::getline(stream,token,',')){if(token.empty())throw std::invalid_argument("empty calibration owner");result.push_back(token);}
-  if(result.empty())throw std::invalid_argument("missing calibration owners");
+YAML::Node mismatchWitness(const Sample &sample,ResponseSet::Interval prediction,double excess){
+  auto result=YAML::Clone(sample.context);
+  result["measured_current"]=sample.y;result["measured_next"]=sample.next;
+  result["applied_input_history_newest_first"]=sample.u;
+  result["prediction_lower"]=prediction.lower;result["prediction_upper"]=prediction.upper;
+  result["excess"]=excess;
   return result;
-}
-Channels read(const std::string& file,const std::string& owner,YAML::Node info,const std::string& scope){
-  std::ifstream stream(file);if(!stream)throw std::runtime_error("response log missing: "+file);
-  std::vector<YAML::Node> rows;std::string line,signature;auto selected=owners(owner);
-  std::size_t line_number=0;
-  while(std::getline(stream,line)){
-    ++line_number;YAML::Node n;
-    try{n=YAML::Load(line);}catch(const YAML::ParserException&){
-      if(!stream.eof())throw;
-      info["incomplete_final_record_rejected_at_line"]=line_number;break;
-    }
-    if(!n["valid"].as<bool>()||std::find(selected.begin(),selected.end(),n["owner_plan"].as<std::string>())==selected.end())continue;
-    if(signature.empty())signature=n["model_signature"].as<std::string>();
-    if(signature!=n["model_signature"].as<std::string>())throw std::runtime_error("mixed model signatures");
-    rows.push_back(n);
-  }
-  Channels out;std::size_t rejected=0;
-  std::map<std::string,std::vector<std::pair<double,std::string>>> events;
-  if(scope=="fixed_base")for(const auto &id:selected){
-    const auto path=std::filesystem::path(file).parent_path()/"arm_first"/id/"execution.yaml";
-    auto execution=YAML::LoadFile(path.string());
-    if(!execution["execution_completed"].as<bool>()||!execution["success"].as<bool>())throw std::runtime_error("incomplete phase-scoped execution");
-    for(auto event:execution["phase_events"])events[id].push_back({event["ros_s"].as<double>(),event["phase"].as<std::string>()});
-  }
-  auto y=[](const YAML::Node& n,unsigned c){
-    return c<6?n["measured_state"][c+3].as<double>():c<10?n["measured_steer"][c-6].as<double>():n["measured_wheel_velocity"][c-10].as<double>();};
-  auto u=[](const YAML::Node& n,unsigned c){
-    return c<6?n["applied_arm"][c].as<double>():c<10?n["applied_steer"][c-6].as<double>():n["applied_wheel_velocity"][c-10].as<double>();};
-  for(std::size_t i=3;i+1<rows.size();++i){
-    if(scope=="fixed_base"){
-      auto phase_at=[&](std::size_t index){std::string phase;double stamp=rows[index]["ros_s"].as<double>();
-        for(const auto &event:events.at(rows[index]["owner_plan"].as<std::string>()))if(event.first<=stamp)phase=event.second;
-        return phase;};
-      auto fixed=[](const std::string& phase){return phase=="RETRACTING"||phase=="STOW_HOLD";};
-      if(!fixed(phase_at(i))||!fixed(phase_at(i+1)))continue;
-      if(std::abs(rows[i]["base_velocity_reference"].as<double>())>1e-8||
-         std::abs(rows[i]["base_yaw_rate_reference"].as<double>())>1e-8)
-        throw std::runtime_error("fixed-base scope contains a moving reference");
-    }
-    bool good=true;
-    for(std::size_t j=i-3;j<=i;++j){
-      double dt=rows[j+1]["ros_s"].as<double>()-rows[j]["ros_s"].as<double>();
-      double stamp=rows[j]["joint_stamp_ros_s"].as<double>();
-      good=good&&std::abs(dt-.02)<.002&&rows[j]["ros_s"].as<double>()-stamp>=-1e-8&&
-        rows[j]["ros_s"].as<double>()-stamp<=.04&&
-        std::abs(rows[j+1]["joint_stamp_ros_s"].as<double>()-stamp-.02)<.002;
-      good=good&&rows[j]["owner_plan"].as<std::string>()==rows[j+1]["owner_plan"].as<std::string>();
-    }
-    if(!good){++rejected;continue;}
-    for(unsigned c=0;c<14;++c){Sample s{y(rows[i],c),y(rows[i+1],c),{}};
-      for(unsigned d=0;d<=3;++d)s.u.push_back(u(rows[i-d],c));
-      out[c].push_back(s);
-    }
-  }
-  info["source"]=file;info["owner"]=owner;info["model_signature"]=signature;
-  info["scope"]=scope;
-  info["rows"]=rows.size();info["accepted_pairs"]=out[0].size();info["rejected_timing_pairs"]=rejected;
-  return out;
 }
 struct Fit{double alpha,bias,max_error,sse;unsigned delay;};
 Fit fit(const std::vector<Sample>& samples,double bias_limit){
@@ -163,10 +108,16 @@ int main(int argc,char** argv){try{
     auto frozen=m;unsigned misses=0,online_misses=0;double width0=0,width1=0,max_excess=0;
     for(const auto &s:test[c]){
       auto p=frozen.predict(s.y,s.u);width0+=p.upper-p.lower;
-      double excess=std::max({0.,p.lower-s.next,s.next-p.upper});if(excess>1e-12){++misses;max_excess=std::max(max_excess,excess);}
+      double excess=std::max({0.,p.lower-s.next,s.next-p.upper});
+      if(excess>1e-12){
+        if(misses==0)n["frozen_first_miss"]=mismatchWitness(s,p,excess);
+        if(excess>max_excess)n["frozen_worst_miss"]=mismatchWitness(s,p,excess);
+        ++misses;max_excess=std::max(max_excess,excess);
+      }
       if(m.valid()){auto a=m.predict(s.y,s.u);width1+=a.upper-a.lower;
         if(s.next<a.lower-1e-12||s.next>a.upper+1e-12)++online_misses;
-        m.update(s.y,s.next,s.u);
+        if(!m.update(s.y,s.next,s.u))
+          n["feedback_first_conflict"]=mismatchWitness(s,a,std::max({0.,a.lower-s.next,s.next-a.upper}));
       }
     }
     n["frozen_holdout_misses"]=misses;n["frozen_holdout_max_excess"]=max_excess;

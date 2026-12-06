@@ -49,4 +49,5 @@ foreach(target sim_model prepare_sim sim_control_adapter sim_control simulation_
 endforeach()
 install(TARGETS prepare_sim sim_control simulation_runtime sim_control_gui inspection_visualization moving_image_recorder DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY config launch worlds rviz meshes DESTINATION share/${PROJECT_NAME})
+add_subdirectory(src/physics_observer)
 ament_package()

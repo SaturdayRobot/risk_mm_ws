@@ -87,4 +87,18 @@ RViz显示接口：Gazebo的独立C++ `inspection_visualization` 将实际规划
 
 - [实测同基座臂姿几何对照](../../scripts/validation/audit_patrol_arm_geometry.py)：从完成任务中按固定ROS-time bin取移动帧，保留实测根姿态/轮态及完整库身份；不测试固定臂其他路径，不作连续安全或实测速率保证。
 
-- C++响应辨识与条件预测计算：`risk_mm_runtime/response_model.hpp`及`response_identification`，验证入口`test_response_identification.py`。区分经验留出覆盖、顺序参数集合一致性、保持判据与完整第三章控制器；实际范围见当前进度。
+- C++响应辨识与条件预测计算：`risk_mm_runtime/response_model.hpp`及`response_identification`，验证入口`test_response_identification.py`。区分经验留出覆盖、顺序参数集合一致性、保持判据与完整第三章控制器；失配报告包含可回查原始JSONL的首/最坏预测越界及首次集合冲突，实际范围见当前进度。
+
+- 整机终端集合计算内核：`risk_mm_runtime/terminal_sets.hpp`及`terminal_sets_check`；按完整误差外包的条件构造耦合不变盒。接续交集须另验等待不变性或有界等待，见第三章设计第九节；平台整机证书状态仍见当前进度。
+
+- 带运动记忆的响应模型：`memory_response.hpp`与独立`memory_identification`；`test_memory_response.py`分离校准冻结/新会话验证，局部R/H协议检查声明域；`audit_memory_parameter_feasibility.py`仅作离线相关条带LP与可行点直接核对。外盒覆盖、固定点误差、精确可行性和保持许可分开报告，所有运行控制仍须另接入。
+
+- 恒定H的细时间响应：同一C++辨识工具的`--calibrate-hold/--validate-hold`由`test_hold_response.py`组装实际阶段/原始JointState manifest，`audit_hold_restoration.py`核对独立link扭矩、恒定stow和无外力恢复。2ms模型与原20ms模型分别冻结；当前主执行器50Hz提交目标、驱动500Hz推进已知10ms滤波/速率状态；位置增量、瞬时速度及整机保持许可各有证据要求。
+
+- 固定参数齐次稳定性：`audit_memory_stability.py`复用相关条带，以向外舍入核对a、1−g、2−a+2g的非负对偶下界；四项独立特征值正负例用于核对实现。其结论不提供扰动保持半径，不能替代整机/阶段守卫，推导见第三章设计9.11。
+
+- 固定任务基座反馈：`base_hold.hpp`由R/H执行共用，验收入口`audit_base_hold_feedback.py`；有限等待模型管在`memory_response.hpp`，`memory_identification --hold-tube`检查臂候选，`audit_finite_memory_wait.py`精确核对指定恒定输入反例。新增`test_memory_response_pool.py`保持冻结模型/ELF，检查运行版本、可逆owner命名与原始行映射，合并经验审计不覆盖原单会话失败。
+
+- ROS通信专项：`test_ros_transport.py`使用独立进程检查预先发布的大消息完整传输与相邻domain隔离，无机器人运动接口。`scripts/in_env`允许显式选择系统已安装的RMW；试验启动身份及响应校准/留出须保持相同RMW和运行ELF，实际结果见当前进度。
+
+- 六关节联合观察状态：`affine_state_response.hpp`与`joint_response_identification`复用原`MemoryResponseSet::contract`条带内核；验证入口`test_joint_response.py`在原H阶段/输入/速度审计后冻结18维位置误差、报告速度与effort。GetForce与真实PID积分分别处理，域、经验界、参数外盒与整机许可分开。理论见第三章设计9.12，实际状态查进度。

@@ -68,8 +68,15 @@ def check_static_consumers(ws, targets=None):
             # Installation may rewrite RPATH, so whole-file hashes can differ.
             if ids[0] != ids[1]:
                 raise RuntimeError('build/install ELF mismatch; reinstall consumer: '+name)
+            dynamic = subprocess.check_output(['readelf', '-d', str(installed)], text=True)
+            ompl_needed = re.findall(r'\(NEEDED\).*\[(libompl\.so[^\]]*)\]', dynamic)
+            link_inputs = shlex.split(recipe.read_text())
+            ompl_inputs = sorted({str(Path(token).resolve()) for token in link_inputs
+                                  if Path(token).name.startswith('libompl.so')})
+            if len(set(ompl_needed)) > 1 or len(ompl_inputs) > 1:
+                raise RuntimeError('mixed OMPL ABI in '+name+': '+', '.join(ompl_inputs or ompl_needed)+'; rebuild with one imported OMPL target')
             archives = {}
-            for token in shlex.split(recipe.read_text()):
+            for token in link_inputs:
                 if not token.endswith('.a'):
                     continue
                 archive = (directory/token).resolve()
@@ -85,6 +92,8 @@ def check_static_consumers(ws, targets=None):
             if not archives:
                 raise RuntimeError('no workspace static link evidence: '+name)
             result[package+'/'+name] = {'elf_build_id': ids[0], 'static_archives_sha256': archives,
+                                       'ompl_needed': ompl_needed,
+                                       'ompl_link_inputs': ompl_inputs,
                                        'compiled_objects_checked': sum(compiled[ws/path] for path in archives)}
     return result
 
@@ -125,6 +134,8 @@ def main():
     parser.add_argument('--runtime-prefix', default='', help='explicit diagnostic prefix for simulation_runtime only; recorded in the session command')
     parser.add_argument('--debug-runtime', action='store_true', help='run only simulation_runtime under batch GDB for an explicit isolated diagnosis')
     parser.add_argument('--record-response', action='store_true', help='record requested, limited and measured actuator response without sending extra motion')
+    parser.add_argument('--record-physics-response', action='store_true', help='explicit passive 1ms phase-labelled Gazebo state recorder; no commands')
+    parser.add_argument('--disturbance-services', action='store_true', help='explicit validation only: load the existing Gazebo force-system services')
     parser.add_argument('--domain', type=int)
     parser.add_argument('--port', type=int)
     parser.add_argument('--restore-state', type=Path, help='restore measured base pose and staged GUI target when reloading the backend')
@@ -262,7 +273,37 @@ def main():
     if args.headless:
         command += ['gui:=false', 'rviz:=false', 'controls:=false']
     if args.record_response: command.append('record_response:=true')
-    identities={'installed_executables':{},'sources':{},'static_consumers':linked_inputs}
+    physics_observer={}
+    if args.record_physics_response:
+        observer=ws/'install/mm_bringup/lib/libphysics_response_observer.so'
+        if not observer.is_file():
+            raise RuntimeError('Physics observer is not built and installed')
+        physics_observer={'path':str(observer.resolve()),'sha256':hashlib.sha256(observer.read_bytes()).hexdigest(),
+                          'trace_file':str(folder/'physics_response.jsonl.gz')}
+        command.append('record_physics_response:=true')
+    disturbance_plugin={}
+    if args.disturbance_services:
+        plugin=Path('/opt/ros/humble/lib/libgazebo_ros_force_system.so')
+        if not plugin.is_file():
+            raise RuntimeError('Gazebo force-system plugin is not installed')
+        disturbance_plugin={'path':str(plugin),'sha256':hashlib.sha256(plugin.read_bytes()).hexdigest(),
+            'package_manifest_sha256':hashlib.sha256(Path('/opt/ros/humble/share/gazebo_ros/package.xml').read_bytes()).hexdigest()}
+        command.append('disturbance_services:=true')
+    rmw=os.environ.get('RMW_IMPLEMENTATION','rmw_fastrtps_cpp')
+    rmw_manifest=Path('/opt/ros/humble/share')/rmw/'package.xml'
+    if not rmw_manifest.is_file():
+        raise RuntimeError('selected RMW is not installed: '+rmw)
+    identities={'installed_executables':{},'sources':{},'static_consumers':linked_inputs,
+                'rmw_implementation':rmw,
+                'rmw_package_manifest_sha256':hashlib.sha256(rmw_manifest.read_bytes()).hexdigest()}
+    transport_profile={}
+    if rmw=='rmw_cyclonedds_cpp':
+        profile=Path(os.environ['CYCLONEDDS_URI']).resolve()
+        transport_profile={'path':str(profile),'sha256':hashlib.sha256(profile.read_bytes()).hexdigest()}
+        shutil.copy2(profile,folder/'inputs/cyclonedds_local.xml')
+    identities['transport_profile']=transport_profile
+    identities['disturbance_plugin']=disturbance_plugin
+    identities['physics_observer']=physics_observer
     for package,names in [('mm_bringup',['simulation_runtime','sim_control_gui','inspection_visualization','prepare_sim','moving_image_recorder']),
                           ('risk_mm_runtime',['coupled_probe','scene_state_probe','observation_goal_probe'])]:
         for name in names:
@@ -280,10 +321,14 @@ def main():
     record = {'pid': process.pid, 'pgid': process.pid, 'domain_id': domain, 'headless': args.headless,
               'gazebo_master_uri': environment['GAZEBO_MASTER_URI'], 'command': command,
               'report_dir': str(folder), 'status': 'running', 'returncode': None,
+              'rmw_implementation':rmw,
+              'transport_profile':transport_profile,
+              'disturbance_plugin':disturbance_plugin,
               'initial_world_yaw_rad': restored['base_pose'][2] if restored else (args.pose[2] if args.pose else 3.141592653589793),
               'explicit_spawn_pose':args.pose,'selected_inputs':selected,
               'contact_mesh_assets':contact_assets,
               'record_response':args.record_response,
+              'physics_observer':physics_observer,
               'arm_sampling':args.arm_sampling or 'configured_default','arm_extension_fraction':args.arm_extension_fraction,
               'arm_soft_margin_m':args.arm_soft_margin_m,'arm_search_budget_ms':args.arm_search_budget_ms,
               'code_identity_file':str(identity_file),

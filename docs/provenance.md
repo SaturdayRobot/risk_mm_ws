@@ -128,3 +128,7 @@ DEV-20261130-01机械臂节点保留：正式源复放显示38搜索节点合法
 2026-12-02T16:53:00+08:00：scene_state_probe显式实测根姿态和audit_patrol_arm_geometry属于本仓库离线验收扩展，复用未改变的完整网格库；不是REMANI原算法或新增规划方法。原实际诊断程序与后补诊断程序身份分别归档，执行库SHA逐项相同。
 
 2026-12-03T09:32:50+08:00 · A01工程扩展：固定底盘收臂调用OMPL RRTConnect（Kuffner/LaValle 2000，https://ompl.kavrakilab.org/classompl_1_1geometric_1_1RRTConnect.html）并以本仓库MoveIt网格校验；底盘段为现有Kino和多项式目标的固定stow子空间，六关节决策自由度消除，C默认分支保持。此为本仓库A方法移植/装配，不称REMANI原有方式决策或作者已完成全部调度；patch23项已核对，原文/许可保留。
+
+2026-12-03 OMPL依赖统一：原系统OMPL1.5与ROS安装的OMPL1.7具有不同RRTConnect对象布局，新增A运行层的1.7头与历史搜索包导出的1.5库产生ABI冲突，已由原正式二进制Valgrind析构非法读取及ELF依赖核对确认。构建改为共同使用ROS已安装的OMPL≥1.7配置和ompl::ompl imported target，保留原OMPL RRTConnect与搜索方法、种子和硬约束；不修改third_party。新版本随机搜索行为和实际效果须新报告，不能把依赖修复称为规划算法提速。
+
+2026-12-06T01:26:05+08:00 · 搜索起步数值边界适配：Kino初始切向向量转标量时，将距原非奇异阈值4个相对machine-epsilon内的norm归一到原阈值，避免一个ULP导致多走一个栅格初始步并跨过近距目标。原速度向量仍用于多项式边界和公共物理检查，原速度/几何硬限制、搜索代价/预算及算法保留。此为本仓库数值适配，third_party原文不改，差异记录于remani_ros2.patch；实际效果以对应构建/回放/仿真报告为准。

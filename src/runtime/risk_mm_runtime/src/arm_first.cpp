@@ -1,5 +1,7 @@
 #include "risk_mm_runtime/arm_first.hpp"
 #include "risk_mm_runtime/time_scaling.hpp"
+#include "risk_mm_runtime/base_hold.hpp"
+#include <mm_model/wheel_kinematics.hpp>
 #include <ompl/base/ScopedState.h>
 #include <ompl/base/spaces/RealVectorStateSpace.h>
 #include <ompl/geometric/SimpleSetup.h>
@@ -126,7 +128,7 @@ ArmFirstPlan ArmFirstPlanner::plan(const Task &task,const RobotFeedback &measure
   result.validated=true;return finish("");
 }
 ArmFirstExecutor::ArmFirstExecutor(std::shared_ptr<ActuatorPort> actuator,std::shared_ptr<MeshScene> scene,
-    ValidationLimits limits,ArmFirstSettings settings):actuator_(actuator),scene_(scene),phase_executor_(actuator,scene,limits,ExecutionLimits{}),settings_(settings) {}
+    ValidationLimits limits,ArmFirstSettings settings):actuator_(actuator),scene_(scene),phase_executor_(actuator,scene,limits,ExecutionLimits{}),settings_(settings),model_limits_(limits) {}
 bool ArmFirstExecutor::prepare(std::shared_ptr<const Plan>,std::string,std::string &reason) {reason="ARM_FIRST requires both separately validated phases";return false;}
 void ArmFirstExecutor::enter(const std::string &phase) {report_.phase=phase;events_.push_back({phase,actuator_->rosTime(),actuator_->feedback().position});}
 bool ArmFirstExecutor::prepare(std::shared_ptr<const ArmFirstPlan> plan,std::string id,std::string &reason) {
@@ -138,7 +140,7 @@ void ArmFirstExecutor::cancel(const std::string &reason) {phase_executor_.cancel
 void ArmFirstExecutor::tick(bool environment_current) {
   if(!plan_)return;
   const auto measured=actuator_->feedback();const double now=actuator_->rosTime();
-  if(!environment_current || !measured.valid || measured.model_signature!=plan_->task.model_signature || now<prepared_s_ || measured.owner_plan!=id_) {cancel("ARM_FIRST environment, feedback or ownership invalid");return;}
+  if(!environment_current || !measured.valid || measured.model_signature!=plan_->task.model_signature || now<prepared_s_ || measured.owner_plan!=id_ || !measured.owner_fault.empty()) {cancel("ARM_FIRST environment, feedback or ownership invalid");return;}
   report_.elapsed_ros_s=now-prepared_s_;
   if(report_.phase=="RETRACTING" || report_.phase=="STOW_HOLD") {
     if(std::hypot(measured.position[0]-plan_->task.start[0],measured.position[1]-plan_->task.start[1])>.025 ||
@@ -146,16 +148,32 @@ void ArmFirstExecutor::tick(bool environment_current) {
   }
   if(report_.phase=="STOW_HOLD") {
     std::string reason;
+    if(now-hold_begin_s_>5.){cancel("measured stow/stop hold confirmation timed out");return;}
     if(!scene_->valid(measured.position,measured.steer,measured.wheel_position,reason,measured.base_z,measured.roll,measured.pitch)){cancel("measured stow hold: "+reason);return;}
-    ActuatorCommand command;command.plan_id=id_;command.model_signature=plan_->task.model_signature;command.map_revision=plan_->task.map_revision;command.arm=settings_.stow;command.steer=plan_->task.start_steer;command.wheel_velocity.fill(0.);
+    ActuatorCommand command;command.plan_id=id_;command.model_signature=plan_->task.model_signature;command.map_revision=plan_->task.map_revision;command.arm=settings_.stow;
+    const auto speed=plan_->task.speed_limits;
+    const auto feedback=stationaryBaseFeedback(
+        {plan_->task.start[0],plan_->task.start[1],plan_->task.start[2]},
+        {measured.position[0],measured.position[1],measured.position[2]},
+        speed[0]>0?std::min(speed[0],model_limits_.base_velocity):model_limits_.base_velocity,
+        speed[1]>0?std::min(speed[1],model_limits_.base_yaw_rate):model_limits_.base_yaw_rate);
+    command.base_velocity_reference=feedback.velocity;command.base_yaw_rate_reference=feedback.yaw_rate;
+    const auto wheels=mm_model::inverse(feedback.velocity,0.,feedback.yaw_rate,model_limits_.wheel_positions,
+        model_limits_.wheel_radius,model_limits_.wheel_velocity,measured.steer);
+    command.steer=wheels.steer;command.wheel_velocity=wheels.speed;
     if(!actuator_->apply(command,reason)){cancel(reason);return;}
     bool ready=stopped(measured);for(int i=0;i<6;++i)ready=ready && std::abs(measured.position[i+3]-settings_.stow[i])<=settings_.stow_tolerance;
     if(!ready)hold_first_stamp_=-1.;
     else if(measured.stamp_ros_s>hold_last_stamp_) {if(hold_first_stamp_<0.)hold_first_stamp_=measured.stamp_ros_s;hold_last_stamp_=measured.stamp_ros_s;}
     if(ready && hold_first_stamp_>=0. && hold_last_stamp_-hold_first_stamp_>=settings_.hold_s) {
-      if(!phase_executor_.prepare(std::make_shared<const Plan>(plan_->transit),id_,reason)){cancel("stow-to-transit entry: "+reason);return;}
+      if(!phase_executor_.prepare(std::make_shared<const Plan>(plan_->transit),id_,reason)){
+        if(phase_executor_.preparationState()==PreparationState::AwaitingStop) {
+          hold_first_stamp_=hold_last_stamp_=-1.;return;
+        }
+        cancel("stow-to-transit entry: "+reason);return;
+      }
       enter("TRANSIT_ALIGNING");
-    }else if(now-hold_begin_s_>5.)cancel("measured stow/stop hold confirmation timed out");
+    }
     return;
   }
   const bool retracting=report_.phase=="RETRACTING";

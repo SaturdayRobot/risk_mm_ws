@@ -1,6 +1,6 @@
 # 当前配置与实际加载
 
-核对日期：2026-11-29。本页描述源码与安装事实，运行按冻结快照解释。以下SHA为2026-11-26历史验收版本；最新提速配置身份以reports/speed_sync_20261129_01/verification.json为准；此前运动验收使用reports/active_world_speed_20261129_01/source_install_identity_final.json。历史 patrol.yaml 源/安装 SHA256 均为 `8efb9f54b41d4fe35efc5866f6b7cd3a97f1efe049775030ba842bec7f15174c`（优化预算100 ms），remani.yaml 均为 `0d32414a81b6585beb9e3921b5111bd72c4835b46fc7cdc737e523f720d7bfee`（seed42）。DEV-27数值/执行结果见[固定简单路线验收汇总](../../reports/patrol_numerics_20261124_01/numerical_model_acceptance_dev27.json)，DEV-29独立显示层的适用范围见本页末节；最新服务要求、已通过范围和未达总目标的差距统一见[当前进度](../current_work_progress.md)，不把固定路线成功解释为复杂环境或泛化完成。
+核对日期：2026-12-06。本页描述源码与安装事实，运行按冻结快照解释。以下SHA为2026-11-26历史验收版本；最新提速配置身份以reports/speed_sync_20261129_01/verification.json为准；此前运动验收使用reports/active_world_speed_20261129_01/source_install_identity_final.json。历史 patrol.yaml 源/安装 SHA256 均为 `8efb9f54b41d4fe35efc5866f6b7cd3a97f1efe049775030ba842bec7f15174c`（优化预算100 ms），remani.yaml 均为 `0d32414a81b6585beb9e3921b5111bd72c4835b46fc7cdc737e523f720d7bfee`（seed42）。DEV-27数值/执行结果见[固定简单路线验收汇总](../../reports/patrol_numerics_20261124_01/numerical_model_acceptance_dev27.json)，DEV-29独立显示层的适用范围见本页末节；最新服务要求、已通过范围和未达总目标的差距统一见[当前进度](../current_work_progress.md)，不把固定路线成功解释为复杂环境或泛化完成。
 
 ## 配置责任
 
@@ -9,7 +9,7 @@
 | 来源 | 负责内容 | 不应混入的责任 |
 | --- | --- | --- |
 | [robot.yaml](../../src/mm_bringup/config/robot.yaml) | 模型名、六关节顺序、唯一 stow 和展示初态 | 模式姿态库、动态限速 |
-| [manual_control.yaml](../../src/mm_bringup/config/manual_control.yaml) | 控制方向标定、GUI 默认速度、手动限速/超时 | 公共规划安全结论 |
+| [manual_control.yaml](../../src/mm_bringup/config/manual_control.yaml) | 控制方向标定、GUI 默认速度、驱动频率/自动臂因果滤波、手动限速/超时 | 公共规划安全结论 |
 | [remani.yaml](../../src/mm_bringup/config/remani.yaml) | 原搜索/优化、显式可复现随机 seed、软代价、ESDF 与四轮模型扩展 | 执行器硬限制、应用巡检调度 |
 | [coupled_execution.yaml](../../src/mm_bringup/config/coupled_execution.yaml) | 公共验证硬限制、单目标显式时间策略 | 原算法收敛保证 |
 | [patrol.yaml](../../src/mm_bringup/config/patrol.yaml) | 世界身份、显式巡检点、通过速度、预算、前进约束 | 自动模式切换、已验证路线声明 |
@@ -27,7 +27,7 @@
 
 核对实际效果要区分：`src` 的意图 → `install` 的已安装值 → `reports/<session>/inputs` 与任务目录的冻结输入 → 进程启动参数/实际反馈。只改源码 YAML 不会更新已运行节点；只看某份 YAML 也不能确定有效值。
 
-`model_signature` 由 URDF、robot/remani/simulation_collision/coupled_execution/manual_control 配置、SRDF 和导出数据组成。当前 patrol 输入另在任务目录保存快照；模型/地图版本不匹配时旧候选与执行代号不可复用。
+`model_signature` 由 URDF、robot/remani/simulation_collision/coupled_execution/manual_control/arm_first 配置、SRDF 和导出数据组成。当前 patrol 输入另在任务目录保存快照；模型/地图版本不匹配时旧候选与执行代号不可复用。
 
 核对记录中的DEV-27会话已冻结安装输入，见 `reports/gazebo_20261124_192255/inputs`；DEV-29显示配置另存该会话的 `rviz_display/20261124_194750/inputs`，不回写原启动快照。服务存活与是否允许运行按进度和用户最新指令判断，源码/安装一致不能替代实际进程和输入身份。
 
@@ -45,7 +45,7 @@
 
 URDF 与上述三层不同：臂 3.14 rad/s、轮 10 rad/s、转向 2 rad/s。MoveIt 单独收臂服务为 2.0 rad/s、3.0 rad/s²。不要把某层的低值或通过结果移作另一层的保证。
 
-手动控制频率 50 Hz，命令超时 0.30 s，反馈超时 0.50 s；方向标定为 pi。耦合驱动另有 0.15 s ROS 时间命令看门狗，见 `src/mm_bringup/src/sim_control.cpp`。
+驱动（自动/手动）ROS timer频率500 Hz，Gazebo clock发布500 Hz，主执行器20 ms提交目标；自动臂目标在原速率限制前使用10 ms因果滤波。命令超时0.30 s，反馈超时0.50 s；方向标定为pi。耦合驱动另有 0.15 s ROS 时间命令看门狗，见 `src/mm_bringup/src/sim_control.cpp`。
 
 ## 地图、碰撞与原算法参数
 
@@ -338,3 +338,65 @@ reachable搜索边保留原check_num=5样点，以关节0.01rad、底盘粗段0.
 2026-12-03底层响应事实核对：原URDF中六臂关节pos_kp/ki/kd依次为1500/30/10、2000/50/15、1200/40/6、600/20/0.5、400/20/0.3、100/10/0.04；pos_max/min_integral_error为±2。实际105212日志明确Found position PIDs，未改这些参数。预测执行模型需核对插件实际积分/饱和语义及记忆状态，不能由一阶留出通过推出该物理模型已完整辨识。
 
 2026-12-03响应数据规则：控制采样和关节反馈采样均须20ms±2ms，反馈龄≤40ms且严格递增，owner跨越/时间跳变重置可用输入窗口；fixed_base只取实际RETRACTING/STOW_HOLD且下一观测也在同域。原始末条无换行截断被拒绝并在报告计数，中间损坏报错，不修改日志。诊断GDB默认关闭，正常收尾传递SIGINT，ASAN为临时构建须恢复。
+
+2026-12-03T16:34:38+08:00 · A05依赖修复待构建：固定A原崩溃已由Valgrind定位到OMPL对象析构非法读取。原path_searching导出系统1.5绝对头/库，arm_first使用ROS1.7头，链接命令同时列出两版库，链接器丢弃未使用的1.7，最终ELF实际加载1.5而头为1.7。两处CMake现要求OMPL≥1.7 CONFIG并统一PUBLIC ompl::ompl imported target，移除全局绝对头/库导出；重建五包显式-Dompl_DIR=/opt/ros/humble/share/ompl/cmake，原Release/三空诊断标志保持。启动7消费者检查同时核对OMPL链接输入和NEEDED；仅查NEEDED不足，第二版链接输入负例已通过。此为依赖/ABI修复，搜索随机流可能随版本改变，旧C/A实测不迁移新ELF，正式结果见进度。
+
+2026-12-03T16:43:55+08:00 · A05统一OMPL五包构建/7消费者通过：实际编译头路径只有/opt/ros/humble/include/ompl-1.7，runtime/probe动态依赖libompl.so.18，唯一实际链接库为ROS1.7.0。CMake中历史OMPL_LIBRARIES缓存变量不作为有效链接依据，当前采用imported target的真实flags/link/ELF证据。冻结回放与实际执行仍待验。
+
+2026-12-03失配见证报告待构建：独立response_identification携带原始JSONL一基行号、零基有效样本对索引、owner、前后ROS/JointState/steady_ns及最新在前的输入历史行号，记录首/最坏冻结预测越界和首次反馈参数集合冲突。原校准、epsilon冻结、时延假设、20ms筛选和保持判据不改；不进入机器人实时链，实测/回放范围见当前进度。
+
+2026-12-03T17:16:53+08:00 · 失配见证已构建/离线验收：仅独立辨识工具更新，机器人8个执行/显示/几何ELF与实际165020完全相同。原两组模型数值逐项不变；wheel_1第二组冲突位于A25/ROS167.88→167.90、日志4724→4725行，命令历史0而实测轮速.02407449→.16900662rad/s，冻结预测上界.11557755。模型与界未改，整机保持/在线切换许可未授予；正式证据见当前进度和mismatch_witness_validation.json。
+
+2026-12-03 PRED04待构建：record_response schema2新增measured_wheel_position，与measured_wheel_velocity来自同一JointState快照；其他字段和控制完全不变，用于离线积分/瞬时反馈核对。旧schema1缺少位置证据，不自动回填。
+
+2026-12-03T17:26:47+08:00 · PRED04已构建/实际：schema2轮位置记录与7消费者通过，172026实际12A/13C+STOP通过并停止。只增加日志字段，无控制/模型配置修改；新原始记录支持同JointState时标轮位移差分。瞬时轮速与20ms平均转速分别统计，不能无滑移逆解当底盘真值。原集合模型两组13/14，增广点模型未获保持许可；报告reports/response_audit_20261203_01。
+
+2026-12-03 TERM01待构建：新增独立terminal_sets_check与header内核，消费已冻结响应模型作必要臂投影条件审计，不更改运行配置或控制。通用盒构造所需M/d必须另有完整状态/几何外包依据，默认不存在整机切换许可；非空接续交集也须核对等待不变性。
+
+2026-12-03T17:46:31+08:00 · TERM01内核已构建/离线通过：真实响应必要条件审计不通过，arm2/3/6含alpha=0正扰动的允许漂移反例；未确认整机集合或授予在线切换许可。独立新工具不改变8个运行ELF，旧实际证据范围保持。
+
+2026-12-03 RESP05：独立memory_identification使用dy=alpha*(u延迟-y)+gamma*(y-y前态)+bias+w，先验alpha[-2,3]、gamma[-2,2]、位置bias±.1/轮速bias±1，0～3采样延迟。经验epsilon规则不变，参数条带外盒不证明精确可行；校准与新会话验证分离、哈希/冻结时间门控。无控制器或运行配置修改，不授予整机保持/在线切换许可。插件安装0.4.10位置PID实际computeCommand误差→SetForce，仍需额外处理积分记忆/饱和和全状态余项。
+
+2026-12-03 RESP07：独立记忆辨识工具增加schema2输入差分项kappa*(u[k-d]-u[k-d-1])，参数顺序alpha/gamma/bias/kappa、kappa先验[-3,3]；0～2步延迟使用原四拍命令历史。schema1三参数与0～3延迟仍可回放。实验scope保持fixed_base且检查stow局部域；epsilon仍仅按校准数据冻结。运行控制器/驱动/唯一stow和全局硬限未更改；新模型须独立验收，不能继承旧模型许可。
+
+2026-12-03 HOLD02源码：stationaryBaseFeedback在保留base_link坐标下使用原纵向2.5/s、偏航1.2/s增益，R和H指向任务冻结start基座位姿，不设终态纠偏死区；经同一四轮逆解及原驱动限幅，不发横移。原.025m/.03rad漂移门控和速度/碰撞/STOP保持。ArmFirstExecutor增加ValidationLimits成员，必须重建所有静态消费者；当前待构建/实际，旧模型仅适用原零底盘参考控制。横向不能直接稳定，有限等待域仍须完整扰动/几何证明。
+
+2026-12-03 HOLD02已构建/实际：runtime/bringup全部消费者重建，7静态/OMPL检查通过，183232实际正负.006m/.006rad位姿阶跃与STOP/C恢复通过；反馈误差下降证据见当前进度和base_hold_feedback_20261203_03。仿真实体名rangermini与model_id不同；GetEntityState响应未带name，验证SetEntityState需显式实体/世界帧。phase_hold辨识域新增名义底盘参考固定但允许非零纠偏，需核对retract候选基座恒定；原fixed_base仍要求零执行参考。新闭环不能继承旧校准。
+
+2026-12-04 TUBE02：MemoryResponseSet新增位置/增量/完整输入历史区间传播及有限rollout；--hold-tube当前候选初始位置±.001rad/增量±.0001rad，恒定参考且历史为参考，10步×.02s检查位置/增量±.03rad。这些是独立候选审计参数，不是运行许可或新的机器人限值。phase_hold声明数据域仍stow位置/命令±.12rad、增量≤.03rad；基座XY≤.025m、yaw≤.03rad、roll/pitch≤.12rad及高度≤.03m，验证已消费，未来预测仍须证实域保持。
+
+2026-12-05T19:16:10+08:00 · ROS通信执行环境：scripts/in_env保持独立环境与ROS_LOCALHOST_ONLY=1，支持外部显式RMW_IMPLEMENTATION（默认rmw_fastrtps_cpp）。当前宿主FastDDS最小双进程消息试验异常，CycloneDDS 1.3.6大消息/跨域专项通过，试验需显式RMW_IMPLEMENTATION=rmw_cyclonedds_cpp。start_gazebo记录RMW与package.xml SHA，响应校准/留出检查同一RMW及8运行ELF；后端改变后的响应数据独立冻结，不迁移旧参数。未改机器人配置或控制律。
+
+2026-12-05T19:29:31+08:00 · CycloneDDS配置：显式选择rmw_cyclonedds_cpp时，scripts/in_env固定加载scripts/config/cyclonedds_local.xml，保留ROS_LOCALHOST_ONLY=1，仅127.0.0.1定向发现，MaxMessageSize=1400B/FragmentSize=1200B。ROS_LOCALHOST_ONLY由RMW添加lo，XML不重复指定接口。默认仍FastDDS。启动复制XML并记录路径/SHA，响应校准/留出比对冻结SHA；已知205域Cyclone参与者创建失败，85域最小通信通过。完整机器人验收另看进度。
+
+2026-12-05T19:39:33+08:00 · 执行时基修正待构建：CoupledRuntime tick与SimControl tick改用各自ROS clock的20ms/配置50Hz timer。源原因是仿真变速下墙钟timer使响应记录形成10/20ms ROS间隔，旧529候选窗只4窗有效。计算预算与耗时仍单调墙钟；原ROS时间看门狗/跳变门控及限幅不变。新旧执行ELF的数据需分别冻结，不修改20ms±2ms时间筛选。
+
+2026-12-05T19:51:46+08:00 · 自动驱动时序修正待构建：apply()将自动限幅/发布与请求接收放在同一调用，背景ROS timer保留手动、反馈队列、故障看门狗。首自动dt=.02，之后由上次自动发布ROS时间计算并保持原[0,.05]上界，同刻不重复时间额度；自动响应日志改在实际发布处记录、同刻去重。原速度/加速度、STOP与.08rad保护不变。旧延迟版本标定不能直接迁移。
+
+2026-12-05T20:00:35+08:00 · 同步自动发布已构建/接口专项通过：同刻调用无额外限幅额度，背景首次命令前和过期/故障零轮条件保留；8项接口报告见进度。实际Gazebo/新校准仍待验，不能据合成消息专项签发整机证书。
+
+2026-12-05T20:04:21+08:00 · H接续门控待构建：CoupledExecutor提供PreparationState，AwaitingStop只表示最新实测速度未满足既有阈值。ARM_FIRST在该状态继续原保持反馈并重置连续确认，原hold_begin不变、总保持5秒不延长；其他拒绝仍取消。类布局变化需完整重链消费者。
+
+2026-12-05T23:32:00+08:00 · ROS时基/同步发布/类型化保持交接同版已构建：7静态消费者、11接口专项、6实际STOP/正负保持反馈以及新12校准/4留出C/A共32任务通过。H原5秒/.03停稳与臂.08跟踪不变；响应361/90样本外盒14/14、点11/14，有限恒定输入候选仍未确认，不授予整机许可。详细原始证据与当前动作见进度。
+
+2026-12-05T23:34:25+08:00 · 显式仿真外力诊断待安装：start_gazebo --disturbance-services映射launch disturbance_services:=true，默认false，仅增加系统已有libgazebo_ros_force_system.so的加载，保存库/包清单SHA。test_arm_first --hold-torque-nm（±2Nm内）/--hold-torque-joint（1..6）在H施加.08秒本地关节轴对应的link扭矩，ROS start明确在当前clock之后.02秒，结束后单列恢复窗；不替换关节PID输入。外力实验不直接并入冻结辨识，实际时窗和作用必须验收。官方接口来源https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Body-Wrench-and-Joint-Effort。
+
+2026-12-05T23:48:31+08:00 · 2ms恒定保持模型源码待构建：memory_identification新增--calibrate-hold/--validate-hold，manifest限定constant_stow_2ms，实际H且外力结束+.001秒之后，原始JointState相邻2ms±1us/至少30对；六臂模型三参数及0..3延迟（恒定输入下相同），先验a[-2,3]/g[-2,2]/b±.1，epsilon=1.2*校准最大残差+1e-5。test_hold_response.py核对恒定已发布stow、模型/运行ELF/RMW/plugin/profile/协议、全新会话且晚于冻结，并生成manifest。这里只新增离线辨识采样尺度，50Hz运行/驱动与保护不变；--hold-tube从模型读取sampling_s，旧模型缺省20ms，位置增量不当作瞬时速度。
+
+2026-12-06T00:19:02+08:00 · 验收原频速度守卫：sampled_arm_velocity.py从会话冻结URDF读取各臂速度帽（当前3.14），C/A motion期收到的原频JointState超限或无效使试验失败并在finally请求本次STOP，统计峰值/首条反例；采样通过不宣称连续上界。C验收--arm-speed显式映射PlanCoupled.speed_limits第三项，0仍为配置默认；03校准准备任务显式1.4rad/s。生产/GUI全局1/1.8/2与C++控制ELF未改，生产2rad/s物理超调尚未解决。
+
+2026-12-06T00:29:23+08:00 · PRED-20261206-03源码待构建：manual_control.rate_hz由50改500，新增automatic_arm_filter_time_s=.010；Gazebo clock publish_rate由100改500。主CoupledRuntime仍50Hz。自动输入先按1-exp(-dt/.010)因果平滑，再经原臂2/转向1.8/轮加速度5限制；apply与timer共用上次真实自动更新时间，同刻无额外额度，首dt=.002。自动所有权期核对冻结URDF臂速度3.14，超限置现有owner_fault/零轮，不宣称避免首次越限。全部速度帽/超时/物理模型不改；manual配置入模型身份，新驱动必须重新校准。
+
+2026-12-06T01:26:05+08:00 · PRED-20261206-05待构建：初始切向向量norm在原非奇异阈值附近4个相对machine-epsilon内归一为原阈值，仅用于Kino搜索标量/方向归类；多项式head原速度和全部实测速率/碰撞硬阈值不改。修复.02构造向量norm=.020000000000000004触发首步越过近距目标的问题；无新YAML/模式/回退。04的e43f模型属于改前冻结ELF，新二进制不自动继承该模型身份。当前驱动500Hz/10ms与50Hz主运行已实际6＋36任务通过，旧待构建条目按各自日期解释。
+
+2026-12-06T01:30:31+08:00 · 当前已构建数值修正：五包88秒、7消费者/23文件移植patch通过；原慢A名义同输入3/3完整公共验证，内部响应.183520～.191543秒、路径.200089201m、名义通行2.600541秒。旧02回放1.297～1.512秒及原实际2.600662秒计算/24.192245秒通行保留。新版本真实回归尚在进行；不能将该固定案例扩展为全场响应保证。
+
+2026-12-06T01:35:35+08:00 · PRED-20261206-05实际范围更新：012934六项检查6/6（5运动完成/1预期STOP），内部计算.164～.490秒、原频URDF速度/跟踪门控及正负反馈通过；500Hz/10ms/全部加载YAML与04相同，新8ELF独立冻结。服务已停，报告startup_boundary_20261206_01/acceptance.json。e43f仍属04旧ELF，不提升为当前在线预测许可；当前无待构建源码，整机/整方法未完成。
+
+2026-12-06T02:52:00+08:00 · 联合响应独立工具待构建：joint_response_identification读取归一化18维[q-stow,v,reported effort]，2ms恒定H/原URDF尺度、参数条带先验[-32,32]/偏置[-1,1]及物理噪声底限1e-5在新采集前冻结；不代表精确PID积分/整机Markov状态或安全许可。机器人配置与8运行程序不应改变，完成状态查进度。
+
+2026-12-06T09:46:18+08:00 · 联合响应已构建专项：原scalar内核数值除wall_s逐项相同，8运行ELF不变；250真参数包含/3000管采样与4负例、旧500＋500/5000通过。新协议额外冻结Gazebo load/System、control_toolbox、force-system四库与3包清单，并在首C后从自有Gazebo实际maps核对；当前只是新18维经验校准/留出流程，尚无整机或在线切换许可。
+
+2026-12-06T10:06:37+08:00 · 联合模型正式同版验收：2394校准/871新留出、点/外盒18/18，36实际任务全部完成且内部计算<1秒（p50/max .307755/.665153秒）。cf3d模型与8ELF/全部YAML/四个实际加载物理库冻结；原全局1/1.8/2与单任务辨识1.4帽保持。参数族六个位置中性方向均有严格可行见证，自动切换/整机许可未确认；无待构建源码或活动服务。
+
+2026-12-06T22:23:06+08:00 · PRED-20261206-08待构建：start_gazebo --record-physics-response显式加载libphysics_response_observer.so，launch record_physics_response默认false，仅给gzserver设置RISK_MM_PHYSICS_RESPONSE为本次新gzip路径。SystemPlugin只读beforePhysicsUpdate/worldUpdateEnd，不发ROS/运动命令；新增库/路径/SHA进入会话证据，不改URDF/PID/速度或模型指纹。运行代码身份仍须核对，默认启动不加载。

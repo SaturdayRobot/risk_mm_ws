@@ -1,5 +1,6 @@
 #include "path_searching/kino_astar.h"
 #include <chrono>
+#include <limits>
 #include <sstream>
 #include <plan_env/grid_map.h>
 #include <ompl/base/spaces/SO2StateSpace.h>
@@ -142,7 +143,15 @@ int KinoAstar::KinoAstarSearchAndGetSimplePath(const Eigen::VectorXd &start_pos,
   start_state.resize(4 + manipulator_dof_);
   start_state.head(2) = start_pos.head(2);
   start_state(2) = start_yaw;
-  start_state(3) = start_vel.head(2).norm() * start_singul;
+  double start_speed = start_vel.head(2).norm();
+  // A vector constructed at non_siguav_ can have a norm one ULP above it.
+  // Canonicalize only this search-classification scalar at that boundary;
+  // retain the original vector for the polynomial and physical validation.
+  if (std::abs(start_speed - non_siguav_) <=
+      4.0 * std::numeric_limits<double>::epsilon() * std::max(start_speed, non_siguav_)) {
+    start_speed = non_siguav_;
+  }
+  start_state(3) = start_speed * start_singul;
   start_state.tail(manipulator_dof_) = start_pos.tail(manipulator_dof_);
 
   end_state.resize(4 + manipulator_dof_);

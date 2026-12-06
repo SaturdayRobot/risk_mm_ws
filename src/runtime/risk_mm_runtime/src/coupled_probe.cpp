@@ -368,6 +368,17 @@ int main(int argc,char **argv) {
         auto candidate=arm_planner.plan(task,feedback,limits);
         YAML::Node row;row["index"]=repeat;row["validated"]=candidate.validated;row["failure"]=candidate.failure;
         row["planning_wall_s"]=candidate.planning_wall_s;row["validation_wall_s"]=candidate.validation_wall_s;
+        if(candidate.transit.trajectory)row["transit_duration_s"]=candidate.transit.trajectory->duration();
+        double path_length=0.,heading_travel=0.;
+        for(size_t i=1;i<candidate.transit.points.size();++i){
+          const auto &a=candidate.transit.points[i-1].position,&b=candidate.transit.points[i].position;
+          path_length+=std::hypot(b[0]-a[0],b[1]-a[1]);
+          heading_travel+=std::abs(std::remainder(b[2]-a[2],2*M_PI));
+        }
+        row["sampled_transit_path_length_m"]=path_length;row["sampled_transit_heading_travel_rad"]=heading_travel;
+        row["transit_search_wall_s"]=candidate.transit.search_wall_s;
+        row["transit_optimization_wall_s"]=candidate.transit.optimization_wall_s;
+        row["transit_source_check_wall_s"]=candidate.transit.source_check_wall_s;
         report["replays"].push_back(row);report["completed_replays"]=repeat+1;
         if(!output.empty()){std::ofstream file(output);file<<report<<'\n';}
         if(!candidate.validated)throw std::runtime_error("ARM_FIRST replay rejected: "+candidate.failure);

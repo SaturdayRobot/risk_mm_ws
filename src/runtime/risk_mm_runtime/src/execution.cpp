@@ -1,4 +1,5 @@
 #include "risk_mm_runtime/execution.hpp"
+#include "risk_mm_runtime/base_hold.hpp"
 #include <mm_model/wheel_kinematics.hpp>
 #include <algorithm>
 #include <cmath>
@@ -17,6 +18,7 @@ CoupledExecutor::CoupledExecutor(std::shared_ptr<ActuatorPort> actuator,std::sha
   :actuator_(std::move(actuator)),scene_(std::move(scene)),model_limits_(model_limits),limits_(limits) {}
 
 bool CoupledExecutor::prepare(std::shared_ptr<const Plan> plan,std::string id,std::string &reason) {
+  preparation_state_=PreparationState::Rejected;
   if(!plan || !plan->trajectory || !plan->failure.empty() ||
      (plan->mode!="coupled" && plan->mode!="arm_first_arm" && plan->mode!="arm_first_base")) {
     reason="missing validated motion polynomial";return false;
@@ -25,6 +27,7 @@ bool CoupledExecutor::prepare(std::shared_ptr<const Plan> plan,std::string id,st
   if(!state.valid){reason="execution feedback invalid: "+state.reason;return false;}
   if(state.model_signature!=plan->task.model_signature){reason="execution model identity mismatch";return false;}
   if(!stopped(state)) {
+    preparation_state_=PreparationState::AwaitingStop;
     reason="measured stop required; velocity=";
     for(double value:state.velocity)reason+=std::to_string(value)+",";
     return false;
@@ -38,7 +41,7 @@ bool CoupledExecutor::prepare(std::shared_ptr<const Plan> plan,std::string id,st
   alignment_steer_=initialSteeringAlignment(*plan_,model_limits_).target;
   queued_.clear();
   prepared_ros_s_=actuator_->rosTime();origin_ros_s_=-1.;settled_=0;
-  reason.clear();return true;
+  preparation_state_=PreparationState::Ready;reason.clear();return true;
 }
 
 bool CoupledExecutor::queue(std::shared_ptr<const Plan> next,std::string &reason) {
@@ -125,14 +128,16 @@ void CoupledExecutor::tick(bool environment_current) {
     const double angular_limit=plan_->task.speed_limits[1]>0.?std::min(model_limits_.base_yaw_rate,plan_->task.speed_limits[1]):model_limits_.base_yaw_rate;
     velocity=std::clamp(velocity,-linear_limit,linear_limit);
     omega=std::clamp(omega,-angular_limit,angular_limit);
+    if(plan_->mode=="arm_first_arm") {
+      const auto feedback=stationaryBaseFeedback(
+          {plan_->task.start[0],plan_->task.start[1],plan_->task.start[2]},
+          {state.position[0],state.position[1],state.position[2]},linear_limit,angular_limit);
+      velocity=feedback.velocity;omega=feedback.yaw_rate;
+    }
     command.base_velocity_reference=velocity;command.base_yaw_rate_reference=omega;
     const auto wheels=mm_model::inverse(velocity,0.,omega,model_limits_.wheel_positions,model_limits_.wheel_radius,
                                         model_limits_.wheel_velocity,state.steer);
     command.steer=wheels.steer;command.wheel_velocity=wheels.speed;
-    if(plan_->mode=="arm_first_arm") {
-      command.steer=plan_->task.start_steer;command.wheel_velocity.fill(0.);
-      command.base_velocity_reference=command.base_yaw_rate_reference=0.;
-    }
     if(!actuator_->apply(command,collision)){cancel(collision);return;}
     if(!report_.started) {
       bool moved=std::hypot(state.position[0]-plan_->task.start[0],state.position[1]-plan_->task.start[1])>.001;

@@ -17,12 +17,15 @@ from gazebo_msgs.srv import SpawnEntity, DeleteEntity
 from nav_msgs.msg import Odometry
 from sensor_msgs.msg import JointState
 from rclpy.qos import qos_profile_sensor_data
+from stationary_admission import await_stopped_admission
+from sampled_arm_velocity import SampledArmVelocity
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--distance', type=float, default=.6)
     parser.add_argument('--arm-target', choices=('delta_q1', 'display', 'stow'), default='delta_q1')
+    parser.add_argument('--arm-speed',type=float,default=0.,help='explicit per-task arm speed cap; zero uses the configured default')
     parser.add_argument('--arm-offsets', type=float, nargs=6, default=[0.]*6, help='explicit per-task calibration perturbation, not an ARM_FIRST target')
     parser.add_argument('--q1-offset', type=float, default=0., help='explicit calibration offset on the chosen arm target')
     parser.add_argument('--session', type=Path)
@@ -30,6 +33,8 @@ def main():
     args = parser.parse_args()
     if not 0. < args.distance <= 1.:
         raise ValueError('acceptance distance must be in (0, 1] m')
+    if not math.isfinite(args.arm_speed) or not 0.<=args.arm_speed<=2.:
+        raise ValueError('arm speed cap must be finite and within [0,2] rad/s')
     ws = Path(__file__).resolve().parents[2]
     session = json.loads((args.session or ws / 'reports/gazebo_latest.json').read_text())
     folder = Path(session['report_dir'])
@@ -45,6 +50,10 @@ def main():
     clients = []
     probe_spawned = False
     measured = {}
+    velocity_audit=SampledArmVelocity(folder)
+    watch_motion=False
+    report['sampled_arm_velocity']=velocity_audit.report
+    report['requested_arm_speed_rad_s']=args.arm_speed
     try:
         assert int(os.environ['ROS_DOMAIN_ID']) == session['domain_id']
         rclpy.init()
@@ -53,6 +62,9 @@ def main():
         def receive(message):
             nonlocal latest
             latest = message
+            if message.plan_id==report.get('plan_id'):
+                report['execution_started']=message.execution_started
+                report['execution_completed']=message.execution_completed
             if not report['phases'] or report['phases'][-1]['phase'] != message.phase:
                 report['phases'].append({'phase': message.phase, 'wall_s': time.monotonic()-started,
                     'reason': message.reason, 'candidate': message.candidate_generated,
@@ -60,46 +72,85 @@ def main():
                     'completed': message.execution_completed})
 
         subscription = node.create_subscription(CoupledStatus, '/coupled/status', receive, 10)
-        joints = node.create_subscription(JointState, '/joint_states', lambda m: measured.update(joints=m), qos_profile_sensor_data)
+        def receive_joints(message):
+            measured.update(joints=message)
+            if watch_motion:velocity_audit.observe(message)
+        joints = node.create_subscription(JointState, '/joint_states', receive_joints, qos_profile_sensor_data)
         odom = node.create_subscription(Odometry, '/ground_truth/odom', lambda m: measured.update(odom=m), qos_profile_sensor_data)
+        stop_audit = report['stop_observation'] = {
+            'future_waits': 0, 'stale_rejections': 0, 'moving_observations': 0,
+            'accepted_intervals_s': [], 'age_range_s': [None, None]}
         def measured_stopped():
             if 'joints' not in measured or 'odom' not in measured:
                 return False
             joint = measured['joints']
+            now = node.get_clock().now().nanoseconds*1e-9
+            stamps = [m.header.stamp.sec+m.header.stamp.nanosec*1e-9
+                      for m in (joint, measured['odom'])]
+            ages = [now-stamp for stamp in stamps]
+            if any(not math.isfinite(age) or age < -.5 or age > .04 for age in ages):
+                stop_audit['stale_rejections'] += 1
+                return False
+            if any(age < -1e-8 for age in ages):
+                stop_audit['future_waits'] += 1
+                return None  # Await the matching clock; do not accumulate time.
+            low, high = stop_audit['age_range_s']
+            stop_audit['age_range_s'] = [min(ages) if low is None else min(low, *ages),
+                                       max(ages) if high is None else max(high, *ages)]
             arm = [abs(v) for name, v in zip(joint.name, joint.velocity) if name.startswith('xarm6_joint')]
             twist = measured['odom'].twist.twist
-            return len(arm) == 6 and max(arm) < .01 and math.hypot(twist.linear.x, twist.linear.y) < .005 and abs(twist.angular.z) < .01
-        def stable_stop():
+            stopped = (len(arm) == 6 and all(math.isfinite(v) and v < .01 for v in arm)
+                       and math.hypot(twist.linear.x, twist.linear.y) < .005
+                       and abs(twist.angular.z) < .01)
+            if not stopped:
+                stop_audit['moving_observations'] += 1
+            return stopped
+        def stable_stop(timeout=15.):
             stable = None
+            last = None
             def condition():
-                nonlocal stable
-                now = node.get_clock().now().nanoseconds*1e-9
-                if not measured_stopped():
+                nonlocal stable, last
+                stopped = measured_stopped()
+                if stopped is None:
+                    return False
+                if not stopped:
                     stable = None
                     return False
+                joint = measured['joints']
+                now = joint.header.stamp.sec+joint.header.stamp.nanosec*1e-9
+                if last is not None and (now < last or now-last > .04):
+                    stable = None
+                if last == now:
+                    return False
+                last = now
                 if stable is None:
                     stable = now
-                return now-stable > .3
-            wait(condition, 15.)
+                if now-stable > .3:
+                    stop_audit['accepted_intervals_s'].append(now-stable)
+                    return True
+                return False
+            wait(condition, timeout)
 
         def wait(condition, timeout=30.):
             deadline = time.monotonic()+timeout
             while time.monotonic() < deadline:
                 rclpy.spin_once(node, timeout_sec=.03)
+                if watch_motion:velocity_audit.check()
                 if condition():
                     return
             raise TimeoutError(f'condition timed out; last phase={latest.phase if latest else None}, reason={latest.reason if latest else None}')
 
-        def call(kind, topic, request):
+        def call(kind, topic, request, timeout_s=15.):
+            deadline = time.monotonic()+timeout_s
             client = node.create_client(kind, topic)
             clients.append(client)
-            if not client.wait_for_service(timeout_sec=5.):
+            if not client.wait_for_service(timeout_sec=min(5., timeout_s)):
                 raise RuntimeError('service missing: '+topic)
             future = client.call_async(request)
-            wait(future.done, 15.)
+            wait(future.done, max(0., deadline-time.monotonic()))
             return future.result()
 
-        wait(lambda: latest and latest.map_ready and latest.feedback_ready)
+        wait(lambda: latest and latest.map_ready and latest.feedback_ready, 150.)
         stable_stop()
         initial = list(latest.state)
         report['initial_state'] = initial
@@ -111,6 +162,7 @@ def main():
         assert report['initial_yaw_error_rad'] < .02, 'whole robot heading differs from the frozen spawn heading'
         request = PlanCoupled.Request(task_id='coupled_acceptance', model_signature=latest.model_signature,
                                      map_revision=latest.map_revision, goal=initial)
+        request.speed_limits=[0.,0.,args.arm_speed]
         manual = folder/'inputs/mm_bringup/config/manual_control.yaml'
         if not manual.exists():
             manual = ws/'src/mm_bringup/config/manual_control.yaml'
@@ -143,7 +195,7 @@ def main():
         assert not call(PlanCoupled, '/coupled/plan', request).accepted
         report['wrong_map_rejected'] = True
         request.map_revision = latest.map_revision
-        accepted = call(PlanCoupled, '/coupled/plan', request)
+        accepted = await_stopped_admission(call, stable_stop, report, PlanCoupled, '/coupled/plan', request)
         assert accepted.accepted, accepted.reason
         plan_id = accepted.plan_id
         wait(lambda: latest.plan_id == plan_id and latest.phase != 'PLANNING', 150.)
@@ -159,6 +211,8 @@ def main():
         assert not call(ExecutePlan, '/coupled/execute', request_execute).accepted
         report['wrong_plan_rejected'] = True
         request_execute.plan_id = plan_id
+        stable_stop()
+        watch_motion=True
         executed = call(ExecutePlan, '/coupled/execute', request_execute)
         assert executed.accepted, executed.reason
         if not args.abort_on_first:
@@ -167,6 +221,7 @@ def main():
                           execution_success=latest.execution_success, actual_mode=latest.actual_mode or None,
                           final_state=list(latest.state), execution_reason=latest.reason)
             assert latest.execution_completed and latest.execution_success, latest.reason
+            assert velocity_audit.report['observed_samples']>0, 'no measured velocity during execution'
             final = list(latest.state)
             report['endpoint_error_m'] = math.hypot(final[0]-request.goal[0], final[1]-request.goal[1])
             report['arm_endpoint_error_rad'] = max(abs(final[i]-request.goal[i]) for i in range(3, 9))
@@ -213,6 +268,7 @@ def main():
     except Exception as error:
         report['reason'] = str(error)
     finally:
+        watch_motion=False
         if node:
             try:
                 if probe_spawned:

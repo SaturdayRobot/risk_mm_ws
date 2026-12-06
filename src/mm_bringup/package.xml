@@ -30,6 +30,8 @@
   <depend>visualization_msgs</depend>
   <depend>tf2_ros</depend>
   <exec_depend>gazebo_ros</exec_depend>
+  <build_depend>gazebo_dev</build_depend>
+  <depend>zlib</depend>
   <exec_depend>gazebo_ros2_control</exec_depend>
   <exec_depend>controller_manager</exec_depend>
   <exec_depend>joint_state_broadcaster</exec_depend>

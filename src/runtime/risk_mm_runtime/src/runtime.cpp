@@ -3,6 +3,7 @@
 #include "risk_mm_runtime/time_scaling.hpp"
 #include "risk_mm_runtime/patrol.hpp"
 #include "risk_mm_runtime/arm_first.hpp"
+#include <rclcpp/create_timer.hpp>
 #include <risk_mm_interfaces/msg/coupled_status.hpp>
 #include <risk_mm_interfaces/srv/plan_coupled.hpp>
 #include <risk_mm_interfaces/srv/execute_plan.hpp>
@@ -490,7 +491,9 @@ class CoupledRuntime::Implementation {
     stop_service_=node_.create_service<std_srvs::srv::Trigger>("/simulation/stop",[this](std_srvs::srv::Trigger::Request::SharedPtr,std_srvs::srv::Trigger::Response::SharedPtr response) {
       invalidate("operator stop");response->success=true;response->message="motion held; prepared execution token invalidated";
     });
-    timer_=node_.create_wall_timer(std::chrono::milliseconds(20),[this] {try{tick();}catch(const std::exception &error){invalidate(error.what());}});
+    timer_=rclcpp::create_timer(node_.get_node_base_interface(),node_.get_node_timers_interface(),
+        node_.get_clock(),rclcpp::Duration::from_seconds(.02),
+        [this] {try{tick();}catch(const std::exception &error){invalidate(error.what());}});
   }
   void stop(){if(actuator_)invalidate("runtime shutdown");}
 };

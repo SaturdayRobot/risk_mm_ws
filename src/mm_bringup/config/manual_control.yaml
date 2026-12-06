@@ -1,5 +1,7 @@
 # Simulator manual interface; these do not replace planner/executor constraints.
-rate_hz: 50.0
+rate_hz: 500.0
+# Causal smoothing of automatic arm targets before the unchanged rate limiter.
+automatic_arm_filter_time_s: 0.010
 # User-confirmed chassis front, expressed relative to the retained CAD/model
 # base_link. This transform is also used for the GUI planning goal heading.
 control_frame_yaw_in_base_rad: 3.141592653589793

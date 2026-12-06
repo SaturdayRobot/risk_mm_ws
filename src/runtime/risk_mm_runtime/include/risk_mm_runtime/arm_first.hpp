@@ -34,6 +34,7 @@ class ArmFirstExecutor final : public Executor {
   std::shared_ptr<MeshScene> scene_;
   CoupledExecutor phase_executor_;
   ArmFirstSettings settings_;
+  ValidationLimits model_limits_;
   std::shared_ptr<const ArmFirstPlan> plan_;
   std::string id_;
   ExecutionReport report_;

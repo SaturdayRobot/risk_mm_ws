@@ -1,4 +1,5 @@
 #include <rclcpp/rclcpp.hpp>
+#include <rclcpp/create_timer.hpp>
 #include <ament_index_cpp/get_package_share_directory.hpp>
 #include <geometry_msgs/msg/twist_stamped.hpp>
 #include <geometry_msgs/msg/transform_stamped.hpp>
@@ -31,6 +32,7 @@ class SimControl final : public rclcpp::Node, public ActuatorPort {
   using Array=std_msgs::msg::Float64MultiArray;
   std::vector<std::string> arm_,steer_,wheels_;
   std::vector<std::pair<double,double>> bounds_;
+  std::vector<double> arm_velocity_limits_;
   std::array<double,8> positions_{};
   std::array<double,4> steer_applied_{},wheel_applied_{};
   std::vector<double> arm_applied_;
@@ -57,9 +59,46 @@ class SimControl final : public rclcpp::Node, public ActuatorPort {
   std::array<double,3> base_velocity_{};
   bool base_velocity_valid_{false},coupled_received_{false};
   double coupled_command_ros_s_{0};
+  double last_auto_apply_ros_s_{-1},last_response_ros_s_{-1};
   ActuatorCommand coupled_command_;
   double auto_arm_rate_{.35},auto_steer_rate_{M_PI_2},auto_wheel_rate_{10.},auto_wheel_accel_{5.};
   std::ofstream response_log_;
+  void publishActuators() {
+    if(!arm_applied_.empty())arm_pub_->publish(array(arm_applied_));
+    steer_pub_->publish(array(steer_applied_));wheel_pub_->publish(array(wheel_applied_));
+  }
+  void advanceAutomatic(const RobotFeedback &state,double dt) {
+    if(dt<=0.)return;
+    for(size_t i=0;i<6;++i) {
+      const double target=coupled_command_.arm[i];
+      const double filtered=arm_applied_[i]+(target-arm_applied_[i])*
+          -std::expm1(-dt/parameter("automatic_arm_filter_time_s"));
+      const double previous=arm_applied_[i];
+      arm_applied_[i]=approach(previous,filtered,auto_arm_rate_*dt);
+      if(std::abs(target-arm_applied_[i])<1e-9&&std::abs(target-previous)<=auto_arm_rate_*dt)
+        arm_applied_[i]=target;
+      arm_hold_[i]=arm_applied_[i];
+    }
+    for(size_t i=0;i<4;++i) {
+      steer_applied_[i]=approach(steer_applied_[i],coupled_command_.steer[i],auto_steer_rate_*dt);
+      const double rolling_rate=coupled_command_.wheel_velocity[i]*
+          std::cos(coupled_command_.steer[i]-state.steer[i]);
+      wheel_applied_[i]=approach(wheel_applied_[i],rolling_rate,auto_wheel_accel_*dt);
+    }
+  }
+  bool automaticVelocityCurrent(const RobotFeedback &state) {
+    for(size_t i=0;i<6;++i)if(std::abs(state.velocity[i+3])>arm_velocity_limits_[i]) {
+      owner_fault_="measured URDF arm velocity exceeded: "+arm_[i]+"="+std::to_string(state.velocity[i+3]);
+      wheel_applied_.fill(0.);publishActuators();return false;
+    }
+    return true;
+  }
+  void publishAutomatic(const RobotFeedback &state,double stamp) {
+    const double dt=last_auto_apply_ros_s_<0.?1./parameter("rate_hz"):
+        std::clamp(stamp-last_auto_apply_ros_s_,0.,.05);
+    advanceAutomatic(state,dt);last_auto_apply_ros_s_=stamp;publishActuators();
+    if(stamp>last_response_ros_s_){recordResponse(stamp);last_response_ros_s_=stamp;}
+  }
   template<class Values> void responseArray(const char *name,const Values &values) {
     response_log_<<",\""<<name<<"\":[";bool first=true;
     for(double value:values){if(!first)response_log_<<',';first=false;response_log_<<value;}
@@ -68,10 +107,10 @@ class SimControl final : public rclcpp::Node, public ActuatorPort {
   void recordResponse(double stamp) {
     if(!response_log_.is_open() || owner_plan_.empty() || !coupled_received_)return;
     const auto state=snapshot();
-    response_log_<<std::setprecision(17)<<std::boolalpha<<"{\"schema\":1,\"ros_s\":"<<stamp
+    response_log_<<std::setprecision(17)<<std::boolalpha<<"{\"schema\":2,\"ros_s\":"<<stamp
       <<",\"steady_ns\":"<<std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count()
       <<",\"model_signature\":"<<std::quoted(model_signature_)<<",\"owner_plan\":"<<std::quoted(owner_plan_)
-      <<",\"command_ros_s\":"<<coupled_command_ros_s_<<",\"valid\":"<<state.valid;
+      <<",\"command_ros_s\":"<<coupled_command_ros_s_<<",\"owner_fault\":"<<std::quoted(owner_fault_)<<",\"valid\":"<<state.valid;
     if(state.valid) {
       response_log_<<",\"joint_stamp_ros_s\":"<<rclcpp::Time(feedback_->header.stamp).seconds()
         <<",\"odom_stamp_ros_s\":"<<rclcpp::Time(odom_->header.stamp).seconds()
@@ -82,6 +121,7 @@ class SimControl final : public rclcpp::Node, public ActuatorPort {
       responseArray("requested_wheel_velocity",coupled_command_.wheel_velocity);responseArray("applied_wheel_velocity",wheel_applied_);
       responseArray("measured_state",state.position);responseArray("measured_velocity",state.velocity);
       responseArray("measured_steer",state.steer);responseArray("measured_wheel_velocity",state.wheel_velocity);
+      responseArray("measured_wheel_position",state.wheel_position);
       const auto &p=odom_->pose.pose.position;const auto &q=odom_->pose.pose.orientation;
       const auto &v=odom_->twist.twist.linear;const auto &w=odom_->twist.twist.angular;
       responseArray("truth_pose_xyzw",std::array<double,7>{{p.x,p.y,p.z,q.x,q.y,q.z,q.w}});
@@ -104,7 +144,7 @@ class SimControl final : public rclcpp::Node, public ActuatorPort {
                          std::deque<std::shared_ptr<Message>> &pending) {
     const auto delta=now().nanoseconds()-rclcpp::Time(message->header.stamp).nanoseconds();
     if(delta>=0)return false;
-    // DDS topics may arrive before the corresponding 100 Hz /clock update.
+    // DDS topics may arrive before the corresponding configured /clock update.
     // Such data waits in a bounded queue; it is never accepted as current.
     if(delta>=-static_cast<int64_t>(parameter("feedback_timeout_s")*1e9)) {
       pending.push_back(message);
@@ -198,7 +238,7 @@ class SimControl final : public rclcpp::Node, public ActuatorPort {
     t.transform.translation.x=p.x;t.transform.translation.y=p.y;t.transform.translation.z=p.z;t.transform.rotation=q;tf_->sendTransform(t);
   }
   void tick() {
-    const double stamp=now().seconds();double dt=last_tick_<0?.02:std::clamp(stamp-last_tick_,0.,.05);
+    const double stamp=now().seconds();double dt=last_tick_<0?1./parameter("rate_hz"):std::clamp(stamp-last_tick_,0.,.05);
     if(last_tick_>=0 && stamp<last_tick_){feedback_.reset();odom_.reset();base_velocity_valid_=false;pending_feedback_.clear();pending_odom_.clear();pending_arm_.clear();pending_base_.clear();base_.reset();target_.reset();last_status_=-1.;if(!owner_plan_.empty())owner_fault_="ROS clock moved backwards";}
     last_tick_=stamp;
     if(auto message=available(pending_feedback_))receive_state(message);
@@ -211,24 +251,11 @@ class SimControl final : public rclcpp::Node, public ActuatorPort {
     if(ready && !owner_plan_.empty()) {
       if(coupled_received_ && stamp-coupled_command_ros_s_>.15)owner_fault_="coupled command timeout";
       if(coupled_received_ && owner_fault_.empty()) {
-        std::map<std::string,double> measured;
-        for(size_t i=0;i<feedback_->name.size();++i)measured[feedback_->name[i]]=feedback_->position[i];
-        for(size_t i=0;i<6;++i) {
-          arm_applied_[i]=approach(arm_applied_[i],coupled_command_.arm[i],auto_arm_rate_*dt);
-          arm_hold_[i]=arm_applied_[i];
-        }
-        for(size_t i=0;i<4;++i) {
-          steer_applied_[i]=approach(steer_applied_[i],coupled_command_.steer[i],auto_steer_rate_*dt);
-        }
-        for(size_t i=0;i<4;++i) {
-          // Least-squares rolling component along the measured wheel heading.
-          // Startup alignment is handled by the coupled executor; steering
-          // lag during motion must not brake every wheel discontinuously.
-          const double rolling_rate=coupled_command_.wheel_velocity[i]*
-              std::cos(coupled_command_.steer[i]-measured[steer_[i]]);
-          wheel_applied_[i]=approach(wheel_applied_[i],rolling_rate,auto_wheel_accel_*dt);
-        }
-      } else wheel_applied_.fill(0.);
+        const auto state=snapshot();
+        if(state.valid && automaticVelocityCurrent(state))publishAutomatic(state,stamp);
+        else if(!state.valid){wheel_applied_.fill(0.);publishActuators();}
+      }
+      if(!owner_fault_.empty())wheel_applied_.fill(0.);
     } else if(ready) {
       std::map<std::string,double> measured;for(size_t i=0;i<feedback_->name.size();++i)measured[feedback_->name[i]]=feedback_->position[i];
       for(size_t i=0;i<6;++i) {
@@ -251,9 +278,7 @@ class SimControl final : public rclcpp::Node, public ActuatorPort {
       for(size_t i=0;i<4;++i)wheel_applied_[i]=base_active?
         approach(wheel_applied_[i],aligned?wheel_goal[i]:0.,parameter("wheel_accel_rad_s2")*dt):0.;
     } else wheel_applied_.fill(0.);
-    if(!arm_applied_.empty())arm_pub_->publish(array(arm_applied_));
-    steer_pub_->publish(array(steer_applied_));wheel_pub_->publish(array(wheel_applied_));
-    recordResponse(stamp);
+    if(!ready || owner_plan_.empty() || !coupled_received_ || !owner_fault_.empty())publishActuators();
     if(stamp-last_status_>=.1) {
       std::ostringstream out;out<<std::boolalpha<<"{\"ready\":"<<ready<<",\"arm_command_active\":"<<arm_active
         <<",\"base_command_active\":"<<base_active<<",\"owner_plan\":\""<<owner_plan_<<"\",\"reason\":\""<<(ready?(owner_plan_.empty()?"manual Gazebo control":"coupled actuator ownership"):"missing/stale joint feedback")<<"\",\"wheel_applied\":[";
@@ -292,6 +317,7 @@ public:
     if(std::hypot(state.velocity[0],state.velocity[1])>.02 || std::abs(state.velocity[2])>.03) {reason="measured base stop required";return false;}
     for(int i=3;i<9;++i)if(std::abs(state.velocity[i])>.03){reason="measured arm stop required";return false;}
     owner_plan_=id;owner_map_revision_=revision;owner_fault_.clear();coupled_received_=false;
+    last_auto_apply_ros_s_=last_response_ros_s_=-1.;
     base_.reset();target_.reset();pending_base_.clear();pending_arm_.clear();wheel_applied_.fill(0.);
     // Keep the published position target continuous across ownership changes.
     // Gravity deflection in measured joints is not a new position command.
@@ -305,9 +331,14 @@ public:
     if(!owner_fault_.empty()) {reason="coupled actuator fault: "+owner_fault_+"; command age_s="+std::to_string(rosTime()-coupled_command_ros_s_);return false;}
     const auto state=snapshot();
     if(!state.valid) {reason="coupled command feedback invalid: "+state.reason;return false;}
+    if(!automaticVelocityCurrent(state)){reason=owner_fault_;return false;}
     for(size_t i=0;i<6;++i)if(!std::isfinite(command.arm[i]) || command.arm[i]<bounds_[i].first || command.arm[i]>bounds_[i].second){reason="invalid coupled arm command";return false;}
     for(size_t i=0;i<4;++i)if(!std::isfinite(command.steer[i]) || std::abs(command.steer[i])>M_PI_2+1e-6 || !std::isfinite(command.wheel_velocity[i]) || std::abs(command.wheel_velocity[i])>auto_wheel_rate_+1e-6){reason="invalid coupled wheel command";return false;}
-    coupled_command_=command;coupled_command_ros_s_=rosTime();coupled_received_=true;reason.clear();return true;
+    const double stamp=rosTime();
+    if(last_auto_apply_ros_s_>=0. && stamp<last_auto_apply_ros_s_) {reason="ROS clock moved backwards during automatic command";return false;}
+    coupled_command_=command;coupled_command_ros_s_=stamp;coupled_received_=true;
+    publishAutomatic(state,stamp);
+    reason.clear();return true;
   }
   void hold(const std::string &) override {
     std::lock_guard<std::mutex> lock(mutex_);owner_plan_.clear();owner_fault_.clear();coupled_received_=false;
@@ -326,6 +357,9 @@ public:
     }
     auto share=[](const std::string &p){return ament_index_cpp::get_package_share_directory(p);};
     config_=YAML::LoadFile(share("mm_bringup")+"/config/manual_control.yaml");
+    if(!std::isfinite(parameter("rate_hz"))||parameter("rate_hz")<=0.||
+       !std::isfinite(parameter("automatic_arm_filter_time_s"))||parameter("automatic_arm_filter_time_s")<=0.)
+      throw std::runtime_error("finite positive drive rate and automatic arm filter time required");
     arm_hold_=YAML::LoadFile(share("mm_bringup")+"/config/robot.yaml")["display_arm"].as<std::vector<double>>();
     if(arm_hold_.size()!=6)throw std::runtime_error("Initial arm hold requires six joints");
     get_parameter_or("validation.arm_velocity",auto_arm_rate_,.35);
@@ -338,7 +372,12 @@ public:
     for(int i=1;i<=6;++i)arm_.push_back("xarm6_joint"+std::to_string(i));
     for(auto *w:{"fl","fr","rl","rr"}){steer_.push_back(std::string("joint_steer_")+w);wheels_.push_back(std::string("joint_wheel_")+w);}
     for(const auto &name:arm_)for(auto *j=doc.RootElement()->FirstChildElement("joint");j;j=j->NextSiblingElement("joint"))if(name==j->Attribute("name")) {
-      auto *l=j->FirstChildElement("limit");bounds_.emplace_back(l->DoubleAttribute("lower"),l->DoubleAttribute("upper"));
+      auto *l=j->FirstChildElement("limit");
+      if(!l)throw std::runtime_error("Missing arm joint limits");
+      bounds_.emplace_back(l->DoubleAttribute("lower"),l->DoubleAttribute("upper"));
+      const double velocity=l->DoubleAttribute("velocity");
+      if(!std::isfinite(velocity)||velocity<=0.)throw std::runtime_error("Invalid URDF arm velocity limit");
+      arm_velocity_limits_.push_back(velocity);
     }
     for(size_t i=0;i<4;++i) {
       std::array<double,3> steer_position{},wheel_position{},steer_rpy{};
@@ -357,7 +396,7 @@ public:
       positions_[2*i]=steer_position[0]+c*wheel_position[0]-s*wheel_position[1];
       positions_[2*i+1]=steer_position[1]+s*wheel_position[0]+c*wheel_position[1];
     }
-    if(bounds_.size()!=6)throw std::runtime_error("Incomplete arm joint limits");
+    if(bounds_.size()!=6||arm_velocity_limits_.size()!=6)throw std::runtime_error("Incomplete arm joint limits");
     tf_=std::make_unique<tf2_ros::TransformBroadcaster>(*this);
     arm_pub_=create_publisher<Array>("/arm_position_controller/commands",10);
     steer_pub_=create_publisher<Array>("/steer_position_controller/commands",10);
@@ -367,7 +406,9 @@ public:
     arm_sub_=create_subscription<Joints>("/simulation/arm_command",10,[this](Joints::SharedPtr m){std::lock_guard<std::mutex> lock(mutex_);receive_arm(m);});
     base_sub_=create_subscription<Twist>("/simulation/cmd_vel",10,[this](Twist::SharedPtr m){std::lock_guard<std::mutex> lock(mutex_);receive_base(m);});
     odom_sub_=create_subscription<nav_msgs::msg::Odometry>("/ground_truth/odom",rclcpp::SensorDataQoS(),[this](nav_msgs::msg::Odometry::SharedPtr m){std::lock_guard<std::mutex> lock(mutex_);receive_odom(m);});
-    timer_=create_wall_timer(std::chrono::duration<double>(1./parameter("rate_hz")),[this]{std::lock_guard<std::mutex> lock(mutex_);tick();});
+    timer_=rclcpp::create_timer(get_node_base_interface(),get_node_timers_interface(),get_clock(),
+        rclcpp::Duration::from_seconds(1./parameter("rate_hz")),
+        [this]{std::lock_guard<std::mutex> lock(mutex_);tick();});
     RCLCPP_INFO(get_logger(),"C++ Gazebo actuator adapter ready; manual control and exclusive coupled plan ownership");
   }
 };

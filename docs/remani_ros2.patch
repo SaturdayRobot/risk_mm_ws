@@ -2506,7 +2506,7 @@
 +}
 --- /dev/null
 +++ src/planning/path_searching/CMakeLists.txt
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,24 @@
 +cmake_minimum_required(VERSION 3.16)
 +project(path_searching)
 +set(CMAKE_CXX_STANDARD 17)
@@ -2518,17 +2518,12 @@
 +find_package(plan_env REQUIRED)
 +find_package(mm_config REQUIRED)
 +find_package(traj_utils REQUIRED)
-+find_package(ompl REQUIRED)
-+include_directories(${OMPL_INCLUDE_DIRS})
-+link_libraries(${OMPL_LIBRARIES})
-+ament_export_include_directories(${OMPL_INCLUDE_DIRS})
-+ament_export_libraries(${OMPL_LIBRARIES})
++find_package(ompl 1.7 CONFIG REQUIRED)
 +ament_export_dependencies(ompl)
 +
 +add_library(path_searching src/kino_astar.cpp src/rrt.cpp src/sample_mani_RRT.cpp)
 +target_include_directories(path_searching PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:include>)
-+target_include_directories(path_searching SYSTEM PUBLIC ${OMPL_INCLUDE_DIRS})
-+target_link_libraries(path_searching Eigen3::Eigen)
++target_link_libraries(path_searching Eigen3::Eigen ompl::ompl)
 +ament_target_dependencies(path_searching rclcpp mm_utils plan_env mm_config traj_utils)
 +install(TARGETS path_searching EXPORT export_path_searching LIBRARY DESTINATION lib ARCHIVE DESTINATION lib)
 +install(DIRECTORY include/ DESTINATION include)
@@ -2730,9 +2725,10 @@
 +</package>
 --- remani_planner/path_searching/src/kino_astar.cpp
 +++ src/planning/path_searching/src/kino_astar.cpp
-@@ -1,13 +1,24 @@
+@@ -1,13 +1,25 @@
  #include "path_searching/kino_astar.h"
 +#include <chrono>
++#include <limits>
  #include <sstream>
  #include <plan_env/grid_map.h>
 +#include <ompl/base/spaces/SO2StateSpace.h>
@@ -2757,7 +2753,7 @@
    sdf_map_ = env;
    Eigen::Vector3i map_size;
    sdf_map_->getVoxelNum(map_size);
-@@ -20,40 +31,39 @@
+@@ -20,40 +32,39 @@
    mobile_base_wheel_base_ = mm_config_->getBaseWheelBase();
  
    double yaw_resolution;
@@ -2821,7 +2817,7 @@
  
    use_node_num_ = 0;
    iter_num_ = 0;
-@@ -65,9 +75,7 @@
+@@ -65,9 +76,7 @@
    // shotptr_list_.push_back(std::make_shared<ompl::base::DubinsStateSpace>(0.1));
    // shotptr_list_.push_back(std::make_shared<ompl::base::DubinsStateSpace>(0.05));
    
@@ -2832,7 +2828,7 @@
  
    mani_sample_.reset(new mani_sample::SampleMani);
    mani_sample_->setParam(nh, mm_config_);
-@@ -109,11 +117,21 @@
+@@ -109,11 +118,21 @@
    }
  }
  
@@ -2854,7 +2850,22 @@
    simple_path_container.clear();
    yaw_list_container.clear();
    singul_container.clear();
-@@ -133,20 +151,26 @@
+@@ -124,5 +143,13 @@
+   start_state.resize(4 + manipulator_dof_);
+   start_state.head(2) = start_pos.head(2);
+   start_state(2) = start_yaw;
+-  start_state(3) = start_vel.head(2).norm() * start_singul;
++  double start_speed = start_vel.head(2).norm();
++  // A vector constructed at non_siguav_ can have a norm one ULP above it.
++  // Canonicalize only this search-classification scalar at that boundary;
++  // retain the original vector for the polynomial and physical validation.
++  if (std::abs(start_speed - non_siguav_) <=
++      4.0 * std::numeric_limits<double>::epsilon() * std::max(start_speed, non_siguav_)) {
++    start_speed = non_siguav_;
++  }
++  start_state(3) = start_speed * start_singul;
+   start_state.tail(manipulator_dof_) = start_pos.tail(manipulator_dof_);
+@@ -133,20 +160,26 @@
    end_state(3) = 0.0;
    end_state.tail(manipulator_dof_) = end_pos.tail(manipulator_dof_);
  
@@ -2887,7 +2898,7 @@
    
    if(has_path_){
      getKinoNode();
-@@ -196,7 +220,7 @@
+@@ -196,7 +229,7 @@
        }
        
        if(i == piece_singul_num - 1){
@@ -2896,7 +2907,7 @@
          car_statelist.push_back(pos);
          car_statelist_check.push_back(pos);
        }
-@@ -205,18 +229,43 @@
+@@ -205,18 +238,43 @@
  
      car_statept_disp.push_back(car_statelist);
      car_statelist_disp.push_back(car_statelist_check);
@@ -2942,7 +2953,7 @@
      std::vector<Eigen::Vector3d> car_statelist, car_statelist_check;
      std::vector<double> init_t_list;
      Eigen::Vector3d start_state_temp, end_state_temp;
-@@ -233,6 +282,9 @@
+@@ -233,6 +291,9 @@
      car_statelist_check.push_back(end_state_temp);
      init_t_list.push_back((start_state_temp - end_state_temp).head(2).norm() / max_vel_);
      singul_container_temp.push_back(1);
@@ -2952,7 +2963,7 @@
      sample_succ = mani_sample_->sampleManiSearch(false,
          start_pos.tail(manipulator_dof_), end_pos.tail(manipulator_dof_), 
          car_statelist, car_statelist_check, // x, y, yaw
-@@ -241,7 +293,9 @@
+@@ -241,7 +302,9 @@
          yaw_list_container, t_list_container);
    }
  
@@ -2963,7 +2974,7 @@
    bool achieve_hori = false;
    for(unsigned int trajid = 0; trajid < simple_path_container.size(); ++trajid){
      for(unsigned int i = 0; i < simple_path_container[trajid].size() - 1; ++i){
-@@ -272,111 +326,22 @@
+@@ -272,111 +335,22 @@
    }
  }
  
@@ -3081,7 +3092,7 @@
      return GOAL_COLLISION;
    }
  
-@@ -403,7 +368,7 @@
+@@ -403,7 +377,7 @@
      if((cur_node->state.head(2) - end_state_.head(2)).norm() < oneshot_range_ && initsearch){
        int last_dir;
        if(cur_node->parent != NULL){
@@ -3090,7 +3101,7 @@
          last_dir = is_forward ? 1 : -1;
        }else{
          last_dir = 0;
-@@ -417,8 +382,8 @@
+@@ -417,8 +391,8 @@
        }
      }
      
@@ -3101,7 +3112,7 @@
        has_path_ = false;
        return NO_PATH;
      }
-@@ -454,6 +419,7 @@
+@@ -454,6 +428,7 @@
        initsearch = true;
      }else{
        for (double arc = -max_arc_; arc <= max_arc_ + 1e-3; arc += res_arc * max_arc_){
@@ -3109,7 +3120,7 @@
          if(fabs(arc) < 1.0e-2){
            continue;
          }
-@@ -498,7 +464,7 @@
+@@ -498,7 +473,7 @@
          tmpctrl << input[0], tmparc;
          stateTransit(cur_state, tmpctrl, xt);
          if(fabs(tmparc) >= 1e-4){
@@ -3118,7 +3129,7 @@
          }
          if(isocc){break;}
        }
-@@ -576,6 +542,13 @@
+@@ -576,6 +551,13 @@
    return singul;
  }
  
@@ -3132,7 +3143,7 @@
  inline double KinoAstar::getHeu(const Eigen::Vector3d &x1, const Eigen::Vector3d &x2){
    return (x1 - x2).head(2).norm();
  }
-@@ -593,6 +566,8 @@
+@@ -593,6 +575,8 @@
      from[0] = state1[0]; from[1] = state1[1]; from[2] = state1[2];
      to[0]   = state2[0]; to[1]   = state2[1]; to[2]   = state2[2];
      std::vector<double> reals;
@@ -3141,7 +3152,7 @@
      len = shotptr->distance(from(), to());
  
      for (double l = 0.0; l <= len; l += oneshot_check_len_ / 2.0){
-@@ -605,13 +580,13 @@
+@@ -605,13 +589,13 @@
      double min_dist;
      int traj_pieces = 0;
      double traj_len = 0;
@@ -3157,7 +3168,7 @@
          int dir_now = is_forward ? 1 : -1;
          if(dir_last != dir_now){
            traj_len = 0.0;
-@@ -624,7 +599,7 @@
+@@ -624,7 +608,7 @@
            traj_len += (path_list[j + 1] - path_list[j]).head(2).norm();
          }
        }
@@ -3166,7 +3177,7 @@
          is_occ = true;
          break;
        }
-@@ -648,6 +623,8 @@
+@@ -648,6 +632,8 @@
    from[0] = state1[0]; from[1] = state1[1]; from[2] = state1[2];
    to[0]   = state2[0]; to[1]   = state2[1]; to[2]   = state2[2];
    std::vector<double> reals;
@@ -3175,7 +3186,7 @@
    len = shotptr->distance(from(), to());
    double sum_T = len / max_vel_;
  
-@@ -700,7 +677,7 @@
+@@ -700,7 +686,7 @@
    }
    Eigen::Vector3d end_state = node_path.back();
    std::vector<Eigen::Vector3d> SampleList_temp;
@@ -3184,7 +3195,7 @@
    for(unsigned int i = 0; i < node_path.size() - 1; ++i){ // from
      SampleList.push_back(node_path[i]);
      bool shot_succ = false;
-@@ -713,6 +690,8 @@
+@@ -713,6 +699,8 @@
      for(j = node_path.size() - 1; j > i + 1; --j){
        if(i == 0) break;
        to[0] = node_path[j][0]; to[1] = node_path[j][1]; to[2] = node_path[j][2];
@@ -3193,7 +3204,7 @@
        double shotLength = shotptr->distance(from(), to());//oneshot的距离
        std::vector<double> reals;
        piece_num_temp = std::max(ceil(shotLength / oneshot_check_len_), 2.0);
-@@ -723,7 +702,7 @@
+@@ -723,7 +711,7 @@
          shotptr->interpolate(from(), to(), l / shotLength, s());
          reals = s.reals();
          SampleList_temp.push_back(Eigen::Vector3d(reals[0], reals[1], normalize_angle(reals[2])));
@@ -3202,7 +3213,7 @@
            shot_succ = false;
            break;
          }
-@@ -778,6 +757,8 @@
+@@ -778,6 +766,8 @@
      state2 = end_state_.head(3);
      from[0] = state1[0]; from[1] = state1[1]; from[2] = state1[2];
      to[0] = state2[0]; to[1] = state2[1]; to[2] = state2[2];
@@ -3211,7 +3222,7 @@
      double shotLength = shotptr->distance(from(), to());
      shotptr->validSegmentCount(from(), to());
      std::vector<double> reals;
-@@ -908,7 +889,7 @@
+@@ -908,7 +898,7 @@
          }
        }
      }
@@ -3220,7 +3231,7 @@
      thetas.push_back(localTraj.back()[2]);
      // flat_trajs_
      Eigen::MatrixXd startS;
-@@ -934,7 +915,9 @@
+@@ -934,7 +924,9 @@
    Eigen::Vector2d diff = state2 - state1;
    double EuDis = diff.norm();
    double siny = sin(yaw1), cosy = cos(yaw1);
@@ -3231,7 +3242,7 @@
      return EuDis;
    }
    
-@@ -957,7 +940,7 @@
+@@ -957,7 +949,7 @@
  double KinoAstar::evaluateDuration(const double &length, const double &startV, const double &endV){
    double critical_len; 
    if(startV > max_vel_ || endV > max_vel_){
@@ -3240,7 +3251,7 @@
    }
    double temp_max_acc = max_acc_ * 0.7;
    double temp_max_vel = max_vel_ * 1.0;
-@@ -975,33 +958,36 @@
+@@ -975,33 +967,36 @@
  }
  
  double KinoAstar::evaluateLength(const double &curt, const double &locallength, const double &localtime, const double &startV, const double &endV){
@@ -3287,7 +3298,7 @@
      }
    }
  }
-@@ -1031,7 +1017,7 @@
+@@ -1031,7 +1026,7 @@
  Eigen::Vector3d KinoAstar::evaluatePos(const double &input_t){
    double t = input_t;
    if(t < 0 || t > totalTrajTime){

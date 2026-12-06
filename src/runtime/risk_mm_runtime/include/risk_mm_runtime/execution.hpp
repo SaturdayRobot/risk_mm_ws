@@ -43,6 +43,7 @@ struct ExecutionLimits {
   double max_base_error{.10},max_yaw_error{.35},max_arm_error{.08};
   double alignment_timeout_s{8.},settle_timeout_s{5.};
 };
+enum class PreparationState {Rejected,AwaitingStop,Ready};
 class Executor {
  public:
   virtual ~Executor()=default;
@@ -60,6 +61,7 @@ class CoupledExecutor final : public Executor {
   std::deque<std::shared_ptr<const Plan>> queued_;
   std::string plan_id_;
   ExecutionReport report_;
+  PreparationState preparation_state_{PreparationState::Rejected};
   std::array<double,4> alignment_steer_{};
   double prepared_ros_s_{0},origin_ros_s_{-1};
   int settled_{0};
@@ -73,5 +75,6 @@ class CoupledExecutor final : public Executor {
   void tick(bool environment_current) override;
   void cancel(const std::string &reason) override;
   const ExecutionReport &report() const override {return report_;}
+  PreparationState preparationState() const {return preparation_state_;}
 };
 }
